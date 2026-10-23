@@ -19,6 +19,7 @@ Always-apply rules (no `paths:` frontmatter) load in every session; keep them fe
 | `no-defensive-null-checks.md` | `Assets/**/*.cs` | Wire SerializeFields; no Find/Camera.main fallbacks |
 | `unity-component-wiring.md` | `Assets/**/*.cs` | Same-hierarchy refs via SerializeField; no Find* |
 | `singleton-instance-cache.md` | `Assets/**/*.cs` | Cache singleton `.Instance` in `InitInstance` when used 2+ times |
+| `aa-base-classes.md` | `Assets/**/*.cs` | `AAMonoBehaviour` call order and hook pitfalls; `AAMonoSingleton<T>` access, duplicates, persistence, static reset |
 | `controller-tree-hierarchy.md` | `**/*.cs` | Parent knows only direct children; no upward deps |
 | `unity-low-level-dependencies.md` | `**/*.cs` | Dependency direction between modules/controllers |
 | `unity-ui-gameplay-boundaries.md` | `**/*.cs` | UI decoupled from gameplay controllers/state |

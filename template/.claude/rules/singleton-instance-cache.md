@@ -74,6 +74,7 @@ public class FeatureController : AAMonoBehaviour
 ## Rules of thumb
 
 - Count usages **per singleton type** inside the class (including methods, lambdas, nested local functions).
+- The cached field is still null during the first `RegisterEvent` (it runs in `OnEnable`, before `InitInstance`). Do not use it there — see `aa-base-classes.md`.
 - Field naming: `_camelCase` of the type or role (`_featureManager`, `_gameManager`, `_uiManager`).
 - Always call `base.InitInstance()` first when overriding.
 - Do **not** re-fetch via `.Instance` later as a fallback (`_x ??= Type.Instance`) unless there is a documented lifecycle reason — prefer assigning once in `InitInstance`.
