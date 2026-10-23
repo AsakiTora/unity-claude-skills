@@ -70,18 +70,18 @@ Ask yourself: "What department would handle this in a real studio?"
 | Build GDExtension modules | `godot-gdextension-specialist` |
 | Plan live events and seasons | `live-ops-designer` |
 | Write patch notes for players | `community-manager` |
-| Brainstorm a new game idea | Use `/brainstorm` skill |
+| Brainstorm a new game idea | Use `/game-concept` skill |
 
 ### 3. Use Slash Commands for Common Tasks
 
 | Command | What it does |
 |---------|-------------|
 | `/start` | First-time onboarding — asks where you are, guides you to the right workflow |
-| `/help` | Context-aware "what do I do next?" — reads your current phase and artifacts |
+| `/studio-help` | Context-aware "what do I do next?" — reads your current phase and artifacts |
 | `/project-stage-detect` | Analyze project state, detect stage, identify gaps |
 | `/setup-engine` | Configure engine + version, populate reference docs |
 | `/adopt` | Brownfield audit and migration plan for existing projects |
-| `/brainstorm` | Guided game concept ideation from scratch |
+| `/game-concept` | Guided game concept ideation from scratch |
 | `/map-systems` | Decompose concept into systems, map dependencies, guide per-system GDDs |
 | `/design-system` | Guided, section-by-section GDD authoring for a single game system |
 | `/quick-design` | Lightweight spec for small changes — tuning, tweaks, minor additions |
@@ -104,7 +104,7 @@ Ask yourself: "What department would handle this in a real studio?"
 | `/story-done` | End-of-story completion review — verifies acceptance criteria |
 | `/estimate` | Produces structured effort estimates |
 | `/design-review` | Reviews a design document |
-| `/code-review` | Reviews code for quality and architecture |
+| `/unity-code-review` | Reviews code for quality and architecture |
 | `/balance-check` | Analyzes game balance data |
 | `/asset-audit` | Audits assets for compliance |
 | `/content-audit` | GDD-specified content vs. implemented — find gaps |
@@ -212,7 +212,7 @@ If you already know what you need, jump directly to the relevant path:
 
 ### Path A: "I have no idea what to build"
 
-1. **Run `/start`** (or `/brainstorm open`) — guided creative exploration:
+1. **Run `/start`** (or `/game-concept open`) — guided creative exploration:
    what excites you, what you've played, your constraints
    - Generates 3 concepts, helps you pick one, defines core loop and pillars
    - Produces a game concept document and recommends an engine
@@ -284,7 +284,7 @@ CLAUDE.md                          -- Master config (read this first, ~60 lines)
     coordination-rules.md          -- Agent coordination rules
     context-management.md          -- Context budgets and compaction instructions
     directory-structure.md         -- Project directory layout
-    workflow-catalog.yaml          -- 7-phase pipeline definition (read by /help)
+    workflow-catalog.yaml          -- 7-phase pipeline definition (read by /studio-help)
     setup-requirements.md          -- System prerequisites (Git Bash, jq, Python)
     settings-local-template.md     -- Personal settings.local.json guide
     templates/                     -- 41 document templates

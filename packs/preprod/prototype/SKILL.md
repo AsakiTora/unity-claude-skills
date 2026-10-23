@@ -1,6 +1,6 @@
 ---
 name: prototype
-description: "Concept prototype — validate the core idea is worth designing before writing GDDs. Run right after /brainstorm and /setup-engine. Routes to HTML, Engine, or Paper path based on game type. Produces a throwaway build and a PROCEED/PIVOT/KILL verdict."
+description: "Concept prototype — validate the core idea is worth designing before writing GDDs. Run right after /game-concept and /setup-engine. Routes to HTML, Engine, or Paper path based on game type. Produces a throwaway build and a PROCEED/PIVOT/KILL verdict."
 argument-hint: "[concept-description] [--path html|engine|paper] [--review full|lean|solo] [--spike]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash, Task, AskUserQuestion
@@ -14,7 +14,7 @@ isolation: worktree
 This is the **concept prototype** — a fast, throwaway build that answers one question:
 *"Is this core idea actually fun to interact with?"*
 
-**Default use** — run right after `/brainstorm` and `/setup-engine`, before writing
+**Default use** — run right after `/game-concept` and `/setup-engine`, before writing
 GDDs or architecture docs. Its verdict determines whether the concept is worth the
 investment of full design documentation.
 
@@ -466,7 +466,7 @@ the revised hypothesis for the next prototype. When `/prototype` is next run, ch
 revised hypothesis as the starting point rather than forming one from scratch.
 
 - Run `/prototype [revised-concept]` to test the adjusted direction
-- Or `/brainstorm [hint]` if the concept needs more fundamental rethinking
+- Or `/game-concept [hint]` if the concept needs more fundamental rethinking
 
 **If KILL:**
 
@@ -493,7 +493,7 @@ Ask: "May I append this concept to `prototypes/GRAVEYARD.md`?" If yes, add one e
 
 This file exists so the same mistake doesn't get made twice on the next concept.
 
-- Run `/brainstorm open` or `/brainstorm [new-hint]` to explore a different concept
+- Run `/game-concept open` or `/game-concept [new-hint]` to explore a different concept
 - The prototype report is the deliverable — no further action needed
 
 ---

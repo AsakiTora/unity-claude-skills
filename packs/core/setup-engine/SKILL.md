@@ -54,7 +54,7 @@ Version Awareness tells specialists to read `VERSION.md`, check deprecations/bre
 
 ## Completion
 
-Use this deterministic summary, then only relevant follow-ups (`VERSION.md`, `/map-systems`, `/design-system`, `/prototype`, `/brainstorm`, or `/sprint-plan new`):
+Use this deterministic summary, then only relevant follow-ups (`VERSION.md`, `/map-systems`, `/design-system`, `/prototype`, `/game-concept`, or `/sprint-plan new`):
 
 ```text
 Engine Setup Complete

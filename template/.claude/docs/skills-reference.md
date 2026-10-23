@@ -10,7 +10,7 @@ second source of truth.
 | Command | Purpose |
 |---------|---------|
 | `/start` | First-time onboarding — asks where you are, then guides you to the right workflow |
-| `/help` | Context-aware "what do I do next?" — reads current stage and surfaces the required next step |
+| `/studio-help` | Context-aware "what do I do next?" — reads current stage and surfaces the required next step |
 | `/project-stage-detect` | Full project audit — detect phase, identify existence gaps, recommend next steps |
 | `/setup-engine` | Configure engine + version, detect knowledge gaps, populate version-aware reference docs |
 | `/adopt` | Brownfield format audit — checks internal structure of existing GDDs/ADRs/stories, produces migration plan |
@@ -19,7 +19,7 @@ second source of truth.
 
 | Command | Purpose |
 |---------|---------|
-| `/brainstorm` | Guided ideation using professional studio methods (MDA, SDT, Bartle, verb-first) |
+| `/game-concept` | Guided ideation using professional studio methods (MDA, SDT, Bartle, verb-first) |
 | `/map-systems` | Decompose game concept into systems, map dependencies, prioritize design order |
 | `/design-system` | Guided, section-by-section GDD authoring for a single game system |
 | `/quick-design` | Lightweight design spec for small changes — tuning, tweaks, minor additions |
@@ -68,7 +68,7 @@ second source of truth.
 | Command | Purpose |
 |---------|---------|
 | `/design-review` | Review a game design document for completeness and consistency |
-| `/code-review` | Architectural code review for a file or changeset |
+| `/unity-code-review` | Architectural code review for a file or changeset |
 | `/balance-check` | Analyze game balance data, formulas, and config — flag outliers |
 | `/content-audit` | Audit GDD-specified content counts against implemented content |
 | `/scope-check` | Analyze feature or sprint scope against original plan, flag scope creep |
@@ -92,7 +92,6 @@ second source of truth.
 | `/test-flakiness` | Detect non-deterministic (flaky) tests from CI run logs |
 | `/skill-test` | Validate skill files for structural compliance and behavioral correctness |
 | `/skill-improve` | Improve a skill using a test-fix-retest loop — diagnose, propose fix, rewrite, verify |
-| `/create-rule` | Author a Cursor `.cursor/rules/*.mdc` rule; examples must stay generic (no project-specific class/file names) |
 | `/ponytail <lite\|full\|ultra\|review\|audit\|debt\|gain\|help>` | Select the smallest viable implementation or run a focused complexity inspection; former `ponytail-*` commands now use these modes |
 
 ## Production

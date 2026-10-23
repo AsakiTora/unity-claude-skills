@@ -1,5 +1,5 @@
 # Workflow Catalog
-# Used by /help to determine where a user is and what comes next.
+# Used by /studio-help to determine where a user is and what comes next.
 #
 # Artifact checks:
 #   glob: file glob pattern — complete if ≥1 file matches (or min_count)
@@ -23,7 +23,7 @@ phases:
     steps:
       - id: brainstorm
         name: "Brainstorm"
-        command: /brainstorm
+        command: /game-concept
         required: false
         description: "Explore the game concept using MDA, verb-first, and player psychology frameworks"
 
@@ -38,7 +38,7 @@ phases:
 
       - id: game-concept
         name: "Game Concept Document"
-        command: /brainstorm
+        command: /game-concept
         required: true
         artifact:
           glob: "design/gdd/game-concept.md"
@@ -56,7 +56,7 @@ phases:
         required: true
         artifact:
           glob: "design/art/art-bible.md"
-        description: "Author the visual identity specification (9 sections). Uses the Visual Identity Anchor produced by /brainstorm. Run after game concept is formed, before systems design."
+        description: "Author the visual identity specification (9 sections). Uses the Visual Identity Anchor produced by /game-concept. Run after game concept is formed, before systems design."
 
       - id: map-systems
         name: "Systems Map"
@@ -272,7 +272,7 @@ phases:
 
       - id: code-review
         name: "Code Review"
-        command: /code-review
+        command: /unity-code-review
         required: false
         repeatable: true
         description: "Architectural code review after each story implementation. Run after /dev-story, before /story-done."

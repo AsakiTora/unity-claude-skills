@@ -1,6 +1,6 @@
 ---
-name: code-review
-description: "Performs an architectural and quality code review on a specified file or set of files. Checks for coding standard compliance, architectural pattern adherence, SOLID principles, testability, and performance concerns."
+name: unity-code-review
+description: "Performs an architectural and quality code review of Unity C# files against this project's coding standards, rules, ADRs and story acceptance criteria. Checks architectural pattern adherence, SOLID principles, testability, and performance concerns. Use for /unity-code-review [files] [story-path]; the built-in /code-review covers generic diff bug-hunting."
 argument-hint: "[path-to-file-or-directory]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Bash, Task, AskUserQuestion
@@ -29,7 +29,7 @@ If the section reads `[TO BE CONFIGURED]`, no engine is pinned — skip engine s
 
 ## Phase 3: ADR Compliance Check
 
-**Argument:** `/code-review [file(s)]` may optionally include a story file path as the last argument (e.g., `/code-review src/combat/attack.gd production/epics/combat/story-001.md`). If a story path is provided, read it to extract the governing ADR reference.
+**Argument:** `/unity-code-review [file(s)]` may optionally include a story file path as the last argument (e.g., `/unity-code-review src/combat/attack.gd production/epics/combat/story-001.md`). If a story path is provided, read it to extract the governing ADR reference.
 
 Search for ADR references in, in priority order:
 1. The story file (if provided as argument)
@@ -38,7 +38,7 @@ Search for ADR references in, in priority order:
 
 Look for patterns like `ADR-NNN` or `docs/architecture/ADR-`.
 
-If no ADR references found, note: "No ADR references found — ADR compliance check skipped. For full ADR compliance review, provide the story path: `/code-review [files] [story-path]`."
+If no ADR references found, note: "No ADR references found — ADR compliance check skipped. For full ADR compliance review, provide the story path: `/unity-code-review [files] [story-path]`."
 
 For each referenced ADR: read the file, extract the **Decision** and **Consequences** sections, then classify any deviation:
 
@@ -176,7 +176,7 @@ Use `AskUserQuestion`:
     - `[A] Run /story-done to mark the story complete`
     - `[B] Stop here`
   - If CHANGES REQUIRED or MAJOR REVISION:
-    - `[A] Fix the issues and re-run /code-review`
+    - `[A] Fix the issues and re-run /unity-code-review`
     - `[B] Run /story-done anyway with noted exceptions`
     - `[C] Stop here`
 

@@ -138,6 +138,6 @@ Verdict: **BLOCKED** — one or more phases could not complete; partial report p
 
 ## Next Steps
 
-- Run `/code-review` on the implemented combat code before closing stories.
+- Run `/unity-code-review` on the implemented combat code before closing stories.
 - Run `/balance-check` to validate combat formulas and tuning values.
 - Run `/team-polish` if VFX, audio, or performance polish is needed.

@@ -1,6 +1,6 @@
 ---
-name: brainstorm
-description: "Guided game concept ideation — from zero idea to a structured game concept document. Uses professional studio ideation techniques, player psychology frameworks, and structured creative exploration."
+name: game-concept
+description: "Guided game concept ideation — from zero idea to a structured game concept document (design/gdd/game-concept.md). Uses professional studio ideation techniques, player psychology frameworks, and structured creative exploration. Use for a whole new game idea; for designing a single feature or change, use superpowers:brainstorming instead."
 argument-hint: "[genre or theme hint, or 'open'] [--review full|lean|solo]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, WebSearch, Task, AskUserQuestion
@@ -326,7 +326,7 @@ If yes, generate the document using the template at `.claude/docs/templates/game
    1. "Run `/setup-engine` to configure the engine"
    2. "Run `/prototype [core-mechanic]` — validate the core idea is fun before writing any GDDs (1–3 days throwaway code)"
    3. "If prototype PROCEEDS: run `/art-bible`, then continue with Path A steps 5–10 above, using prototype learnings to inform your GDDs"
-   4. "If prototype PIVOTS: return to `/brainstorm` with the learnings and reshape the concept"
+   4. "If prototype PIVOTS: return to `/game-concept` with the learnings and reshape the concept"
    5. "After full design and architecture, build the `/vertical-slice` to validate production readiness before committing to sprints"
 
 7. **Output a summary** with the chosen concept's elevator pitch, pillars,

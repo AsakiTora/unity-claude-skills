@@ -336,7 +336,7 @@ Ask: "May I append this to `prototypes/GRAVEYARD.md`?" If yes, add one entry:
 - **Next time:** [one specific change for the next time a similar concept is attempted]
 ```
 
-- Return to `/brainstorm` with what you learned
+- Return to `/game-concept` with what you learned
 - Or run `/prototype [new-concept]` to test a new direction cheaply first
 
 ---

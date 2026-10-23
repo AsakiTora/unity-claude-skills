@@ -18,7 +18,7 @@ drives implementation to completion — including writing the test.
 /qa-plan sprint           ← define test requirements before sprint begins
 /story-readiness [path]   ← validate before starting
 /dev-story [path]         ← implement it  (this skill)
-/code-review [files]      ← review it
+/unity-code-review [files]      ← review it
 /story-done [path]        ← verify and close it
 ```
 
@@ -254,7 +254,7 @@ Present a concise implementation summary:
 
 **Before running `/story-done`:** run your test suite locally and confirm the tests you wrote pass. `/story-done` will re-run them automatically, but a failing test discovered there means returning to implementation context.
 
-Ready for: `/code-review [file1] [file2]` then `/story-done [story-path]`
+Ready for: `/unity-code-review [file1] [file2]` then `/story-done [story-path]`
 ```
 
 ---
@@ -269,7 +269,7 @@ Silently append to `production/session-state/active.md`:
 - Files changed: [comma-separated list]
 - Test written: [path, or "None — Visual/Feel/Config story"]
 - Blockers: [None, or description]
-- Next: /code-review [files] then /story-done [story-path]
+- Next: /unity-code-review [files] then /story-done [story-path]
 ```
 
 Create `active.md` if it does not exist. Confirm: "Session state updated."
@@ -320,6 +320,6 @@ Common blockers:
 
 ## Recommended Next Steps
 
-- Run `/code-review [file1] [file2]` to review the implementation before closing the story
+- Run `/unity-code-review [file1] [file2]` to review the implementation before closing the story
 - Run `/story-done [story-path]` to verify acceptance criteria and mark the story complete
 - After all sprint stories are done: run `/team-qa sprint` for the full QA cycle before advancing the project stage

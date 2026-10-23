@@ -146,7 +146,7 @@ before running `/gate-check pre-production`.
 [Why the full game loop does not work at this quality level. What specifically
 prevented the player from experiencing the core fantasy. What to do instead.]
 
-**Next step:** `/brainstorm` to explore a new direction, or `/prototype [new-concept]`
+**Next step:** `/game-concept` to explore a new direction, or `/prototype [new-concept]`
 to test a different concept cheaply before investing in another vertical slice.
 
 ---

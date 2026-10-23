@@ -38,7 +38,7 @@ content. Otherwise normalize the system name to kebab-case and target
 
 Required:
 
-- `design/gdd/game-concept.md`; stop and recommend `/brainstorm` if absent.
+- `design/gdd/game-concept.md`; stop and recommend `/game-concept` if absent.
 - `design/gdd/systems-index.md`; stop and recommend `/map-systems` if absent.
 - Relevant upstream and downstream GDDs.
 - Relevant facts in `design/registry/entities.yaml`, when present.

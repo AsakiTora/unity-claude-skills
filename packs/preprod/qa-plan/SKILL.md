@@ -218,7 +218,7 @@ A story is DONE when ALL of the following are true:
 - [ ] Manual evidence document exists for all Visual/Feel and UI stories
 - [ ] Smoke check passes (run `/smoke-check sprint` before QA hand-off)
 - [ ] No regressions introduced
-- [ ] Code reviewed (via `/code-review` or documented peer review)
+- [ ] Code reviewed (via `/unity-code-review` or documented peer review)
 - [ ] Story file updated to `Status: Complete` (via `/story-done`)
 ````
 
@@ -238,7 +238,7 @@ question: "Ready to write the QA plan. Choose output options:"
 multiSelect: true
 options:
   - "Write QA plan to production/qa/qa-plan-[sprint-slug]-[date].md"
-  - "Also back-fill test case specs into each story file's ## QA Test Cases section (Recommended — enables /dev-story and /code-review traceability)"
+  - "Also back-fill test case specs into each story file's ## QA Test Cases section (Recommended — enables /dev-story and /unity-code-review traceability)"
 ```
 
 If "Write QA plan" is selected: write the plan file exactly as generated — do not truncate.

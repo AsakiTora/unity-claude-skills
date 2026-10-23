@@ -36,8 +36,8 @@ argument. This overrides the global config for that run only.
 
 Examples:
 ```
-/brainstorm space horror           → uses global mode
-/brainstorm space horror --review full   → forces full mode this run
+/game-concept space horror           → uses global mode
+/game-concept space horror --review full   → forces full mode this run
 /architecture-decision --review solo     → skips all gates this run
 ```
 
@@ -648,7 +648,7 @@ Phase 7b), or when a new architectural pattern is proposed
 ### LP-CODE-REVIEW — Lead Programmer Code Review
 
 **Trigger**: After a dev story is implemented (`/dev-story`, `/story-done`), or
-as part of `/code-review`
+as part of `/unity-code-review`
 
 **Context to pass**:
 - Implementation file paths

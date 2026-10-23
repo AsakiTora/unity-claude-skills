@@ -93,7 +93,7 @@ to adjust. Be specific about what to change, not just that something needs chang
 [Why this concept does not work — what specific signal led to this verdict.
 This report is the deliverable; no further action needed on this concept.]
 
-**Next step:** `/brainstorm [new-direction]`
+**Next step:** `/game-concept [new-direction]`
 
 ---
 

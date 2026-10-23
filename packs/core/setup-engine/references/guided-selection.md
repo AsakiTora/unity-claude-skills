@@ -1,6 +1,6 @@
 # Guided engine selection
 
-Use only for a new or engine-neutral project. First read `design/gdd/game-concept.md` when present and extract genre, scope, platforms, art style, team size, and any prior recommendation. If absent, say: "No game concept found. Consider running `/brainstorm` first to discover what you want to build — it will also recommend an engine. Or tell me about your game and I can help you pick."
+Use only for a new or engine-neutral project. First read `design/gdd/game-concept.md` when present and extract genre, scope, platforms, art style, team size, and any prior recommendation. If absent, say: "No game concept found. Consider running `/game-concept` first to discover what you want to build — it will also recommend an engine. Or tell me about your game and I can help you pick."
 
 Ask the user in this order, using the interaction mechanism available in the current environment:
 

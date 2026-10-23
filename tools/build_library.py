@@ -22,7 +22,7 @@ PACK_SKILLS = {
         "test-evidence-review", "asset-audit", "ponytail", "codebase-design",
         "improve-codebase-architecture", "domain-modeling", "resolving-merge-conflicts",
         "handoff", "help", "start", "project-stage-detect", "setup-engine", "skill-test",
-        "skill-improve", "writing-for-agents", "grill-with-docs", "research", "python-pipeline",
+        "skill-improve", "writing-for-agents", "grill-with-docs", "grilling", "research", "python-pipeline",
         "git-commit-review",
     ],
     "maintain": [
@@ -53,7 +53,7 @@ DROPPED_SKILLS = {
     "setup-matt-pocock-skills", "to-spec", "to-tickets", "to-questionnaire", "triage",
     "wayfinder", "teach", "wait-what",
     # duplicates
-    "tdd", "diagnosing-bugs", "grill-me", "grilling", "implement", "ask-matt",
+    "tdd", "diagnosing-bugs", "grill-me", "implement", "ask-matt",
 }
 
 RENAMES = {
