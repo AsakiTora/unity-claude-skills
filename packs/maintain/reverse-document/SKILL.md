@@ -32,7 +32,7 @@ appropriate design or architecture documentation. Use this when:
 
 **Path**: Directory or file to analyze
 - `src/gameplay/combat/` → All combat-related code
-- `src/core/event-system.cpp` → Specific file
+- `Assets/Scripts/Core/EventSystem.cs` → Specific file
 - `prototypes/stealth-mech/` → Prototype directory
 
 **Examples**:

@@ -29,7 +29,7 @@ If the section reads `[TO BE CONFIGURED]`, no engine is pinned — skip engine s
 
 ## Phase 3: ADR Compliance Check
 
-**Argument:** `/unity-code-review [file(s)]` may optionally include a story file path as the last argument (e.g., `/unity-code-review src/combat/attack.gd production/epics/combat/story-001.md`). If a story path is provided, read it to extract the governing ADR reference.
+**Argument:** `/unity-code-review [file(s)]` may optionally include a story file path as the last argument (e.g., `/unity-code-review Assets/Scripts/Combat/Attack.cs production/epics/combat/story-001.md`). If a story path is provided, read it to extract the governing ADR reference.
 
 Search for ADR references in, in priority order:
 1. The story file (if provided as argument)
@@ -95,14 +95,15 @@ Spawn all applicable specialists simultaneously via Task — do not wait for one
 
 ### Engine Specialists
 
-If an engine is configured, determine which specialist applies to each file and spawn in parallel:
+Determine which Unity specialist applies to each file and spawn in parallel:
 
-- Primary language files (`.gd`, `.cs`, `.cpp`) → Language/Code Specialist
-- Shader files (`.gdshader`, `.hlsl`, shader graph) → Shader Specialist
-- UI screen/widget code → UI Specialist
-- Cross-cutting or unclear → Primary Specialist
+- Shader files (`.shader`, `.hlsl`, `.shadergraph`) → `unity-shader-specialist`
+- UI code (uGUI, UI Toolkit, `.uxml`, `.uss`) → `unity-ui-specialist`
+- Addressables / asset loading code → `unity-addressables-specialist`
+- DOTS / ECS code → `unity-dots-specialist`
+- Other C# or cross-cutting → `unity-specialist`
 
-Also spawn the **Primary Specialist** for any file touching engine architecture (scene structure, node hierarchy, lifecycle hooks).
+Also spawn `unity-specialist` for any file touching engine architecture (scene structure, GameObject hierarchy, MonoBehaviour lifecycle).
 
 ### QA Testability Review
 

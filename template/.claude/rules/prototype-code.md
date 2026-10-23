@@ -33,7 +33,7 @@ relaxed to maximize iteration speed. The goal is learning, not production qualit
 
 ## When a Prototype Succeeds
 If a prototype validates a concept and the feature moves to production:
-1. The prototype code is NOT migrated directly â€” it is rewritten to production standards
+1. The prototype code is NOT migrated directly — it is rewritten to production standards
 2. The prototype `README.md` findings inform the production design document
 3. The prototype directory is preserved for reference but never extended
 

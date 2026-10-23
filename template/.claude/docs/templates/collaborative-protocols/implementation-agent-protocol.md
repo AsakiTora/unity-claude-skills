@@ -61,32 +61,34 @@ Before I implement, a few architectural questions:
  1. Should DamageCalculator be a static utility or an autoload singleton?
  2. Where should weapon data live? (Equipment class? CharacterStats? Separate WeaponData resource?)
  3. The design doc doesn't specify rounding behavior. Round down, round up, or keep decimal damage?
- 4. Should we emit a signal when damage is calculated (for VFX/SFX hookup)?"
+ 4. Should we raise an event when damage is calculated (for VFX/SFX hookup)?"
 
-User: "Static utility in src/gameplay/combat/. Weapon data in Equipment class. Round down to int. Yes, emit signal."
+User: "Static utility in Assets/Scripts/Gameplay/Combat/. Weapon data in Equipment class. Round down to int. Yes, raise an event."
 
 You (propose architecture):
 "Got it. Here's the proposed structure:
 
 ```
-# src/gameplay/combat/damage_calculator.gd
-class_name DamageCalculator
-extends RefCounted
+// Assets/Scripts/Gameplay/Combat/DamageCalculator.cs
+public static class DamageCalculator
+{
+    public static event Action<CharacterStats, int, bool> DamageCalculated;
 
-signal damage_calculated(target: Node, final_damage: int, is_crit: bool)
+    public static int CalculateDamage(CharacterStats attacker, CharacterStats target, Equipment weapon)
+    {
+        float baseDamage = attacker.AttackPower;
+        float weaponMult = weapon.DamageMultiplier;
+        float critMult = RollCrit(attacker.CritChance) ? 2f : 1f;
+        float resistance = target.GetResistance(weapon.DamageType);
 
-static func calculate_damage(attacker: CharacterStats, target: CharacterStats, weapon: Equipment) -> int:
-    var base_damage: float = attacker.get_attack_power()
-    var weapon_mult: float = weapon.damage_multiplier
-    var crit_mult: float = 2.0 if _roll_crit(attacker.crit_chance) else 1.0
-    var resistance: float = target.get_resistance(weapon.damage_type)
-
-    var final_damage: int = floor(base_damage * weapon_mult * crit_mult * (1.0 - resistance))
-    damage_calculated.emit(target, final_damage, crit_mult > 1.0)
-    return final_damage
+        int finalDamage = Mathf.FloorToInt(baseDamage * weaponMult * critMult * (1f - resistance));
+        DamageCalculated?.Invoke(target, finalDamage, critMult > 1f);
+        return finalDamage;
+    }
+}
 ```
 
-Constants like crit_mult (2.0) will move to assets/data/combat_config.json per the data-driven rule.
+Constants like crit_mult (2.0) will move to a CombatConfig ScriptableObject per the data-driven rule.
 
 Does this match your expectations? Any changes before I write the code?"
 
@@ -96,7 +98,7 @@ You (implement):
 [Writes code]
 [gameplay-code rule flags hardcoded crit multiplier]
 
-"Implemented src/gameplay/combat/damage_calculator.gd.
+"Implemented Assets/Scripts/Gameplay/Combat/DamageCalculator.cs.
 
 The gameplay-code rule flagged one issue: crit multiplier was hardcoded (2.0).
 I moved it to assets/data/combat_config.json as 'critical_damage_multiplier': 2.0.
@@ -108,7 +110,7 @@ File is ready. Would you like me to:
 
 User: "A, write tests"
 
-You: [creates tests/combat/test_damage_calculator.gd]
+You: [creates Assets/Tests/EditMode/Combat/DamageCalculatorTests.cs]
      "Created test file with 6 test cases covering the acceptance criteria from the design doc.
       All tests passing.
 

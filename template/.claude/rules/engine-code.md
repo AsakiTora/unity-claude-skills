@@ -8,9 +8,9 @@ paths:
 
 # Engine Code Rules
 
-- ZERO allocations in hot paths (update loops, rendering, physics) â€” pre-allocate, pool, reuse
+- ZERO allocations in hot paths (update loops, rendering, physics) — pre-allocate, pool, reuse
 - All engine APIs must be thread-safe OR explicitly documented as single-thread-only
-- Profile before AND after every optimization â€” document the measured numbers
+- Profile before AND after every optimization — document the measured numbers
 - Engine code must NEVER depend on gameplay code (strict dependency direction: engine <- gameplay)
 - Every public API must have usage examples in its doc comment
 - Changes to public interfaces require a deprecation period and migration guide
@@ -22,19 +22,26 @@ paths:
 
 **Correct** (zero-alloc hot path):
 
-```gdscript
-# Pre-allocated array reused each frame
-var _nearby_cache: Array[Node3D] = []
+```csharp
+// Pre-allocated buffer reused every physics step
+private readonly Collider[] _nearbyCache = new Collider[32];
 
-func _physics_process(delta: float) -> void:
-    _nearby_cache.clear()  # Reuse, don't reallocate
-    _spatial_grid.query_radius(position, radius, _nearby_cache)
+private void FixedUpdate()
+{
+    int count = Physics.OverlapSphereNonAlloc(transform.position, _radius, _nearbyCache, _enemyMask);
+    for (int i = 0; i < count; i++)
+    {
+        // ...
+    }
+}
 ```
 
 **Incorrect** (allocating in hot path):
 
-```gdscript
-func _physics_process(delta: float) -> void:
-    var nearby: Array[Node3D] = []  # VIOLATION: allocates every frame
-    nearby = get_tree().get_nodes_in_group("enemies")  # VIOLATION: tree query every frame
+```csharp
+private void FixedUpdate()
+{
+    Collider[] nearby = Physics.OverlapSphere(transform.position, 5f); // VIOLATION: allocates every step
+    var enemies = FindObjectsByType<Enemy>(FindObjectsSortMode.None);  // VIOLATION: scene query every step
+}
 ```

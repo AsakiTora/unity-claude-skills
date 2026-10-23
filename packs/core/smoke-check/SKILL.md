@@ -75,40 +75,22 @@ Report findings before proceeding: "Environment: [engine]. Test directory:
 
 ## Phase 2: Run Automated Tests
 
-Attempt to run the test suite via Bash. Select the command based on the engine
-detected in Phase 1:
+Attempt to run the Unity test suite.
 
-**Godot 4:**
+**Editor closed** — run EditMode tests in batchmode (the `-runTests` command in
+`CLAUDE.md`; it exits by itself, do not add `-quit`):
 ```bash
-godot --headless --script tests/gdunit4_runner.gd 2>&1
+"<Unity.exe>" -batchmode -projectPath . -runTests -testPlatform EditMode -testResults TestResults.xml -logFile -
 ```
-If the GDUnit4 runner script does not exist at that path, try:
-```bash
-godot --headless -s addons/gdunit4/GdUnitRunner.gd 2>&1
-```
-If neither path exists, note: "GDUnit4 runner not found — confirm the runner
-path for your test framework."
+Parse PASS/FAIL counts from `TestResults.xml` (NUnit XML: `<test-run result=... passed=... failed=...>`).
+Repeat with `-testPlatform PlayMode` when the story set includes PlayMode tests.
 
-**Unity:**
-Unity tests require the editor and cannot be run headlessly via shell in most
-environments. Check for recent test result artifacts:
-```bash
-# List most recent test results (bash) — on Windows PowerShell use the fallback below
-ls -t test-results/ 2>/dev/null | head -5 \
-  || powershell -Command "Get-ChildItem test-results/ -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending | Select-Object -First 5 -ExpandProperty Name"
-```
-If test result files exist (XML or JSON), read the most recent one and parse
-PASS/FAIL counts. If no artifacts exist: "Unity tests must be run from the
-editor or CI pipeline. Please confirm test status manually before proceeding."
+**Editor open** — batchmode cannot open a project that is already open. Run the
+tests through the Unity MCP tools if available, otherwise ask the user to run
+Window → General → Test Runner and report the result.
 
-**Unreal Engine:**
-```bash
-# List most recent Unreal automation logs (bash) — on Windows PowerShell use the fallback below
-ls -t Saved/Logs/ 2>/dev/null | grep -i "test\|automation" | head -5 \
-  || powershell -Command "Get-ChildItem Saved/Logs/ -ErrorAction SilentlyContinue | Where-Object { $_.Name -match 'test|automation' } | Sort-Object LastWriteTime -Descending | Select-Object -First 5 -ExpandProperty Name"
-```
-If no matching log found: "UE automation tests must be run via the Session
-Frontend or CI pipeline. Please confirm test status manually."
+If neither is possible, read the most recent result file under `test-results/`
+or `TestResults.xml` and note its timestamp.
 
 **Unknown engine / not configured:**
 "Engine not configured in `.claude/docs/technical-preferences.md`. Run

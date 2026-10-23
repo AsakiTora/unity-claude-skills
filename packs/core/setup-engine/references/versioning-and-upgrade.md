@@ -1,6 +1,6 @@
 # Version references, refresh, and upgrade
 
-Historical approximate May 2025 coverage: Godot ~4.3, Unity ~2023.x/early 6000.x, Unreal ~5.3/early 5.4. Treat this only as a risk signal; use current official sources for facts.
+Historical approximate May 2025 coverage: Unity ~2023.x/early 6000.x. Treat this only as a risk signal; use current official sources for facts.
 
 - Within coverage: LOW; propose only `VERSION.md` unless more is requested. Include Engine Version, Project Pinned date, LLM Knowledge Cutoff, Risk Level, and a note that full references are optional and `/setup-engine refresh` can add them later. Show the exact content and obtain a fresh approval dedicated only to creating or updating `VERSION.md`, immediately before writing it. LOW risk never bypasses this approval.
 - Near edge: MEDIUM; current references recommended.

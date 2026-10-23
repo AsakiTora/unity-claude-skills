@@ -124,7 +124,7 @@ For each acceptance criterion in the story:
 ```
 | Criterion | Test | Status |
 |-----------|------|--------|
-| AC-1: [criterion text] | Assets/Tests/EditMode/test_foo.gd::test_bar | COVERED |
+| AC-1: [criterion text] | Assets/Tests/EditMode/FooTests.cs::Bar_WhenX_ReturnsY | COVERED |
 | AC-2: [criterion text] | Manual playtest confirmation | COVERED |
 | AC-3: [criterion text] | — | UNTESTED |
 ```

@@ -142,3 +142,4 @@ Lợi ích:
 
 Số skill cuối cùng: core 31, maintain 13, preprod 32, team 9 (tổng 85). Bỏ 22. Agent: 34.
 
+- **Dọn Godot/Unreal (lần 2)**: ví dụ trong rules chuyển sang C# (`engine-code`, `gameplay-code`, `test-standards`, `shader-code`); `smoke-check` chạy test Unity bằng batchmode; template tài liệu, agent `qa-tester`, hook `detect-gaps` và statusline quét `Assets/**/*.cs`; sửa lỗi mã hoá ký tự (mojibake) trong 10 file rule.

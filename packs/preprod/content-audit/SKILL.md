@@ -61,27 +61,23 @@ For each content type found in Phase 1, scan the relevant directories to count
 what has been implemented. Use Glob and Grep to locate files.
 
 **Levels / Areas / Maps:**
-- Glob `assets/**/*.tscn`, `assets/**/*.unity`, `assets/**/*.umap`
-- Glob `src/**/*.tscn`, `src/**/*.unity`
+- Glob `Assets/**/*.unity`
 - Look for scene files in subdirectories named `levels/`, `areas/`, `maps/`,
   `worlds/`, `stages/`
 - Count unique files that appear to be level/scene definitions (not UI scenes)
 
 **Enemies / Characters / NPCs:**
-- Glob `assets/data/**/enemies/**`, `assets/data/**/characters/**`
-- Glob `src/**/enemies/**`, `src/**/characters/**`
-- Look for `.json`, `.tres`, `.asset`, `.yaml` data files defining entity stats
+- Glob `Assets/**/enemies/**`, `Assets/**/characters/**` (case-insensitive)
+- Look for `.asset` (ScriptableObject), `.json`, `.csv` data files defining entity stats
 - Look for scene/prefab files in character subdirectories
 
 **Items / Equipment / Loot:**
-- Glob `assets/data/**/items/**`, `assets/data/**/equipment/**`,
-  `assets/data/**/loot/**`
-- Look for `.json`, `.tres`, `.asset` data files
+- Glob `Assets/**/items/**`, `Assets/**/equipment/**`, `Assets/**/loot/**`
+- Look for `.asset`, `.json`, `.csv` data files
 
 **Abilities / Skills / Spells:**
-- Glob `assets/data/**/abilities/**`, `assets/data/**/skills/**`,
-  `assets/data/**/spells/**`
-- Look for `.json`, `.tres`, `.asset` data files
+- Glob `Assets/**/abilities/**`, `Assets/**/skills/**`, `Assets/**/spells/**`
+- Look for `.asset`, `.json`, `.csv` data files
 
 **Dialogue / Conversations / Cutscenes:**
 - Glob `assets/**/*.dialogue`, `assets/**/*.csv`, `assets/**/*.ink`

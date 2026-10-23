@@ -110,9 +110,9 @@ tests/            # Non-code QA records only (Unity does not compile this folder
 
 ## Test Naming
 
-- **Files**: `[system]_[feature]_test.[ext]`
-- **Functions**: `test_[scenario]_[expected]`
-- **Example**: `combat_damage_test.gd` → `test_base_attack_returns_expected_damage()`
+- **Files**: `[System]Tests.cs`
+- **Methods**: `[Method]_[Scenario]_[ExpectedResult]`
+- **Example**: `CombatDamageTests.cs` → `BaseAttack_WithNoModifiers_ReturnsExpectedDamage()`
 
 ## Story Type → Test Evidence
 
@@ -268,8 +268,8 @@ Files created:
 - .github/workflows/tests.yml
 
 Next steps:
-1. [Engine-specific install step, e.g., "Install GdUnit4 via AssetLib"]
-2. Write your first test: create Assets/Tests/EditMode/[first-system]/[system]_test.[ext]
+1. Confirm `com.unity.test-framework` is in `Packages/manifest.json` (included by default)
+2. Write your first test: create `Assets/Tests/EditMode/[FirstSystem]/[System]Tests.cs`
 3. Run `/qa-plan sprint` before your first sprint to classify stories and set
    test evidence requirements
 4. `/smoke-check` before every QA hand-off
