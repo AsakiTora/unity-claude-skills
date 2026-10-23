@@ -9,7 +9,7 @@ Behavioral, operational, and architectural standards for AI Agents and developer
 * **Communication:** Professional, humble, objective, and fact-based in both English and Vietnamese. No slang, informal phrasing, or hyperbolic superlatives ("perfectly", "flawlessly").
 * **Planning & Scopes:** State assumptions before minor edits. For major architectural changes (Singletons, DataManager, Scene roots), provide a detailed plan before coding.
 * **Surgical Modifications:** Touch only mandatory files and lines. Use C# Allman style `{}` and match exact folder namespaces (e.g. `AA.UI`). Do not edit third-party code in `Assets/Plugins/`.
-* **Simplicity & Zero Speculation:** Implement the minimum code required. Adhere strictly to **"No abstractions for single-use code"** (do not extract helpers/classes unless reused 2–3 times).
+* **Simplicity:** see `.claude/rules/ponytail.md`. No abstractions for single-use code (extract helpers only when reused 2–3 times).
 * **Native MCP Execution:** Call workspace MCP tools directly via native execution. Do NOT use `unity-mcp-cli`.
 * **Self-Healing Loop:** If compilation fails on asset refresh, proactively inspect logs (`console-get-logs`, `dotnet build`, or `Editor.log`), surgically fix the exact compile errors, and verify down to 0 errors.
 * **Verification Workflow:**
@@ -64,8 +64,7 @@ Behavioral, operational, and architectural standards for AI Agents and developer
 * **Attributes:** Use `[SerializeField]`, `[FoldoutGroup]`, `[Button]`, `[ReadOnly]`, `[AAPolymorphic]`.
 
 ### 4.2. Null-Checking & Lifecycle Rules
-* **`[SerializeField]`:** Must be assigned in Inspector. Do NOT write defensive fallback runtime lookups (e.g., `if (x == null) x = GetComponent<T>();`).
-* **Singletons:** Cache instance references into a private field in `Awake()` or `InitInstance()`. Do not call `.Instance` continuously in hot loops.
+* **`[SerializeField]` and singletons:** see `.claude/rules/no-defensive-null-checks.md`, `unity-component-wiring.md` and `singleton-instance-cache.md` (loaded when editing `Assets/**/*.cs`).
 * **Injected Dependencies:** Pass via `Initialize(...)`/`Setup(...)` before component behaviors run.
 * **Transient Variables:** Explicitly null-check and terminate active `Tween`, `Sequence`, or `Coroutine` instances before resetting (`_activeTween?.Kill()`).
 * **Symmetric Subscriptions:** Every event subscribed (`+=`) in `RegisterEvent()` / `OnEnable()` MUST be unsubscribed (`-=`) in `UnregisterEvent()` / `OnDisable()`.

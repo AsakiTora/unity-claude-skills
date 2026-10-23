@@ -1,3 +1,8 @@
+---
+paths:
+  - "Assets/**/*.cs"
+---
+
 # No Hardcoding — Config in Inspector, Constants in Static Classes
 
 Do not bury magic numbers, magic strings, easing formulas, durations, layer names, or button ids as literals inside `MonoBehaviour` / `AAMonoBehaviour` methods.

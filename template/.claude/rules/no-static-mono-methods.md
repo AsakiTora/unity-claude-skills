@@ -1,3 +1,8 @@
+---
+paths:
+  - "Assets/**/*.cs"
+---
+
 # No Static Methods on Mono Classes
 
 Do not declare `static` methods (or `static` local helpers) on classes that inherit `MonoBehaviour` / `AAMonoBehaviour` / `AAMonoSingleton<T>`.

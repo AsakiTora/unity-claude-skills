@@ -177,3 +177,4 @@ Số skill cuối cùng: core 31, maintain 13, preprod 32, team 9 (tổng 85). B
 - `milestone-review` / `retrospective` / `gate-check` cùng ra báo cáo đánh giá (mô tả mới đã tách vai trò).
 - `tech-debt` scan ≈ `ponytail` debt mode; `grill-with-docs` = `grilling` + `domain-modeling`.
 - `skill-improve` ≈ `superpowers:writing-skills`.
+- **Gọn rule và docs luôn nạp (2026-10-23)**: 5 rule C# chỉ nạp khi sửa `Assets/**/*.cs`; bỏ `ccgs-studio.md` (trùng `CLAUDE.md` và `unity-dev-guide.md`); thay đoạn trùng trong `unity-dev-guide.md` và `coding-standards.md` bằng dòng trỏ tới rule; viết gọn `context-management.md` và `coordination-rules.md` (bỏ tên model cũ, sửa danh sách tier cho khớp frontmatter thật); sửa mâu thuẫn "DI thay cho singleton" với `AAMonoSingleton`. Nạp sẵn mỗi phiên: 45,6KB xuống 22,3KB. Đo bằng `tools/measure_always_loaded.sh`.

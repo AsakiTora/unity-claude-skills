@@ -1,3 +1,8 @@
+---
+paths:
+  - "Assets/**/*.cs"
+---
+
 # Unity Component Wiring (Read This Before Writing Mono Code)
 
 ## 0. Mental model (Unity is not a service locator)

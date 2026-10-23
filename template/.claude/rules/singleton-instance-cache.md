@@ -1,3 +1,8 @@
+---
+paths:
+  - "Assets/**/*.cs"
+---
+
 # Singleton Access — Cache via InitInstance
 
 When a class uses a singleton’s `.Instance` **two or more times**, do not keep writing `SomeSingleton.Instance` at every call site.

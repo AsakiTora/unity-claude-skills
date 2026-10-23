@@ -1,3 +1,8 @@
+---
+paths:
+  - "Assets/**/*.cs"
+---
+
 # Null Policy: SerializeField vs Runtime
 
 ## `[SerializeField]` / Inspector refs (required wiring)

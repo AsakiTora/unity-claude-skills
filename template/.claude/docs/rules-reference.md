@@ -1,7 +1,7 @@
 # Path-Specific Rules
 
 Rules in `.claude/rules/` are automatically enforced when editing files in matching paths.
-Always-apply rules (no `paths:` frontmatter) load for every edit.
+Always-apply rules (no `paths:` frontmatter) load in every session; keep them few and short.
 
 
 ## Always apply
@@ -9,17 +9,16 @@ Always-apply rules (no `paths:` frontmatter) load for every edit.
 | Rule File | Enforces |
 | ---- | ---- |
 | `ponytail.md` | Prefer the smallest viable implementation |
-| `ccgs-studio.md` | Studio hierarchy and collaborative protocol |
-| `no-hardcoding.md` | Tunable values in Inspector/SO; constants in static holders |
-| `no-static-mono-methods.md` | No static methods on MonoBehaviour types |
-| `no-defensive-null-checks.md` | Wire SerializeFields; no Find/Camera.main fallbacks |
-| `unity-component-wiring.md` | Same-hierarchy refs via SerializeField; no Find* |
-| `singleton-instance-cache.md` | Cache singleton `.Instance` in `InitInstance` when used 2+ times |
 
 ## Path-specific
 
 | Rule File | Path Pattern | Enforces |
 | ---- | ---- | ---- |
+| `no-hardcoding.md` | `Assets/**/*.cs` | Tunable values in Inspector/SO; constants in static holders |
+| `no-static-mono-methods.md` | `Assets/**/*.cs` | No static methods on MonoBehaviour types |
+| `no-defensive-null-checks.md` | `Assets/**/*.cs` | Wire SerializeFields; no Find/Camera.main fallbacks |
+| `unity-component-wiring.md` | `Assets/**/*.cs` | Same-hierarchy refs via SerializeField; no Find* |
+| `singleton-instance-cache.md` | `Assets/**/*.cs` | Cache singleton `.Instance` in `InitInstance` when used 2+ times |
 | `controller-tree-hierarchy.md` | `**/*.cs` | Parent knows only direct children; no upward deps |
 | `unity-low-level-dependencies.md` | `**/*.cs` | Dependency direction between modules/controllers |
 | `unity-ui-gameplay-boundaries.md` | `**/*.cs` | UI decoupled from gameplay controllers/state |

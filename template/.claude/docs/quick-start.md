@@ -271,7 +271,7 @@ CLAUDE.md                          -- Master config (read this first, ~60 lines)
     technical-preferences.md       -- Project-specific standards (populated by /setup-engine)
     coding-standards.md            -- Coding and design doc standards
     coordination-rules.md          -- Agent coordination rules
-    context-management.md          -- Context budgets and compaction instructions
+    context-management.md          -- Session state file and compaction instructions
     directory-structure.md         -- Project directory layout
     workflow-catalog.yaml          -- 7-phase pipeline definition (read by /studio-help)
     setup-requirements.md          -- System prerequisites (Git Bash, jq, Python)
