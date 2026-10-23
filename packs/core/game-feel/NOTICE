@@ -1,0 +1,9 @@
+This skill is adapted from skills/disciplines/game-feel in awesome-gamedev-agent-skills
+Copyright 2026 Abhishek Barali and the awesome-gamedev-agent-skills contributors
+Source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Modified for this library (2026-10-23): Unity-only; all code examples rewritten for
+DOTween and AAMonoBehaviour; tunable values moved to the Inspector and ScriptableObject
+presets; Godot, web and other-engine material removed; references/feedback-recipes.md
+rewritten for Unity.

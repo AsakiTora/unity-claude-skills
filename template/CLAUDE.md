@@ -31,6 +31,7 @@ Each agent owns a specific domain, enforcing separation of concerns and quality.
 
 - **`.meta` files**: every asset move, rename or delete carries its `.meta` file.
   Never hand-write or regenerate GUIDs; let the Editor create `.meta` files.
+  After moving, renaming or deleting files outside the Editor, run `/unity-project-check`.
 - **Scenes and prefabs**: change them through the Unity Editor (`unity:unity-cli`
   or the Unity MCP tools), not by editing the YAML directly.
 - **No git worktrees**: a new worktree forces a full `Library/` reimport and two

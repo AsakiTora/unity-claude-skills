@@ -1,0 +1,7 @@
+scripts/check_unity_project.py
+Copyright 2026 Abhishek Barali and the awesome-gamedev-agent-skills contributors
+Source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+        skills/unity/unity-csharp-scripting/scripts/check_unity_project.py
+Licensed under the Apache License, Version 2.0 (see LICENSE). Not modified.
+
+SKILL.md in this folder is new work written for this library around that script.
