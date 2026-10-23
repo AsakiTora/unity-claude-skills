@@ -126,7 +126,7 @@ Ask qa-lead to determine: **Is a targeted smoke check sufficient, or do any fixe
 
 Run the required QA scope:
 - **Targeted smoke check** — run `/smoke-check [affected-systems]`
-- **Broader regression** — run targeted tests in `tests/unit/` and `tests/integration/` for affected systems
+- **Broader regression** — run targeted tests in `Assets/Tests/EditMode/` and `Assets/Tests/PlayMode/` for affected systems
 
 QA verdict must be PASS or PASS WITH WARNINGS before proceeding. If FAIL: scope the failing fix out of the day-one patch and defer to 1.1.
 

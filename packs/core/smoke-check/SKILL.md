@@ -149,7 +149,7 @@ For each story in scope:
 
 1. Extract the system slug from the story's file path
    (e.g., `production/epics/combat/story-001.md` → `combat`)
-2. Glob `tests/unit/[system]/` and `tests/integration/[system]/` for files
+2. Glob `Assets/Tests/EditMode/[system]/` and `Assets/Tests/PlayMode/[system]/` for files
    whose name contains the story slug or a closely related term
 3. Check the story file itself for a `Test file:` header field or a
    "Test Evidence" section
@@ -300,7 +300,7 @@ will determine whether the automated test row contributes to a FAIL verdict."
 
 | Story | Type | Test File | Coverage Status |
 |-------|------|-----------|----------------|
-| [title] | Logic | `tests/unit/[system]/[slug]_test.[ext]` | COVERED |
+| [title] | Logic | `Assets/Tests/EditMode/[system]/[slug]_test.[ext]` | COVERED |
 | [title] | Visual/Feel | `tests/evidence/[slug]-screenshots.md` | MANUAL |
 | [title] | Logic | — | MISSING ⚠ |
 | [title] | Config/Data | — | EXPECTED |
@@ -326,7 +326,7 @@ Stories that must have test evidence before they can be marked COMPLETE via
 `/story-done`:
 
 - **[story title]** (`[path]`) — Logic story has no test file.
-  Expected location: `tests/unit/[system]/[story-slug]_test.[ext]`
+  Expected location: `Assets/Tests/EditMode/[system]/[story-slug]_test.[ext]`
 
 [If none:] "All Logic and Integration stories have test coverage."
 

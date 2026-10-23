@@ -60,8 +60,8 @@ If it does not exist: note "No regression suite found — will create one."
 
 Glob all test files:
 ```
-tests/unit/**/*_test.*
-tests/integration/**/*_test.*
+Assets/Tests/EditMode/**/*_test.*
+Assets/Tests/PlayMode/**/*_test.*
 tests/regression/**/*
 ```
 
@@ -94,7 +94,7 @@ For `audit` mode only:
 
 For each GDD acceptance criterion, determine whether a test exists:
 
-1. Grep `tests/unit/[system]/` and `tests/integration/[system]/` for file names
+1. Grep `Assets/Tests/EditMode/[system]/` and `Assets/Tests/PlayMode/[system]/` for file names
    and function names related to the criterion's key noun/verb
 2. Assign coverage:
 
@@ -115,7 +115,7 @@ For each GDD acceptance criterion, determine whether a test exists:
 For each closed bug:
 
 1. Extract the system slug from the bug's metadata
-2. Grep `tests/unit/[system]/` and `tests/integration/[system]/` for a test
+2. Grep `Assets/Tests/EditMode/[system]/` and `Assets/Tests/PlayMode/[system]/` for a test
    that references the bug ID or the specific failure scenario
 3. Assign:
    - **HAS REGRESSION TEST** — a test was found that would catch this bug
@@ -123,7 +123,7 @@ For each closed bug:
 
 For MISSING REGRESSION TEST items:
 - Flag them as regression gaps
-- Suggest the test file path: `tests/unit/[system]/[bug-slug]_regression_test.[ext]`
+- Suggest the test file path: `Assets/Tests/EditMode/[system]/[bug-slug]_regression_test.[ext]`
 - Note: "Without this test, this bug can silently return in a future sprint."
 
 ---
@@ -173,8 +173,8 @@ Check for drift indicators:
 ### Recommended New Regression Tests
 | Priority | System | Suggested Test File | Covers |
 |----------|--------|---------------------|--------|
-| HIGH | [system] | `tests/unit/[system]/[slug]_regression_test.[ext]` | BUG-NNN / AC-[N] |
-| MEDIUM | [system] | `tests/unit/[system]/[slug]_test.[ext]` | [criterion] |
+| HIGH | [system] | `Assets/Tests/EditMode/[system]/[slug]_regression_test.[ext]` | BUG-NNN / AC-[N] |
+| MEDIUM | [system] | `Assets/Tests/EditMode/[system]/[slug]_test.[ext]` | [criterion] |
 ```
 
 ### Suite manifest format (`tests/regression-suite.md`)
@@ -199,7 +199,7 @@ of which tests should always pass before a release:
 
 | Test File | Test Function (if known) | Covers | Added |
 |-----------|--------------------------|--------|-------|
-| `tests/unit/[system]/[file]_test.[ext]` | `test_[scenario]` | AC-N / BUG-NNN | [date] |
+| `Assets/Tests/EditMode/[system]/[file]_test.[ext]` | `test_[scenario]` | AC-N / BUG-NNN | [date] |
 
 ## Known Gaps
 
@@ -207,7 +207,7 @@ Tests that should exist but don't yet:
 
 | Priority | System | Suggested Path | Covers | Reason Not Yet Written |
 |----------|--------|----------------|--------|------------------------|
-| HIGH | [system] | `tests/unit/[system]/[path]` | BUG-NNN | Bug fixed without test |
+| HIGH | [system] | `Assets/Tests/EditMode/[system]/[path]` | BUG-NNN | Bug fixed without test |
 
 ## Quarantined Tests
 

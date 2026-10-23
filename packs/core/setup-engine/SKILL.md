@@ -1,23 +1,23 @@
 ---
 name: setup-engine
-description: "Configure and version-pin a game engine, Unity-first for this workspace, with guided selection and routed refresh or upgrade workflows."
+description: "Configure and version-pin Unity for this project (technical preferences, engine reference docs), with refresh and upgrade workflows."
 ---
 
 # Setup Engine
 
-Configure the project engine without guessing versions or silently changing files. In this workspace, Unity is the default when user intent and project evidence do not contradict it.
+Configure Unity for the project without guessing versions or silently changing files. This library supports Unity only.
 
 ## Route
 
-- `unity|godot|unreal [version]`: configure that engine; verify the latest stable official release when version is omitted.
-- No arguments: inspect project files and `design/gdd/game-concept.md`. Preserve Unity for an existing Unity project. For a new or engine-neutral project, read [guided-selection.md](references/guided-selection.md).
+- `unity [version]`: configure Unity; verify the latest stable official release when version is omitted.
+- No arguments: read the Editor version from `ProjectSettings/ProjectVersion.txt` when present, otherwise ask which Unity version to pin.
 - `refresh`: read Refresh in [versioning-and-upgrade.md](references/versioning-and-upgrade.md).
 - `upgrade <new>`: exactly one version token after `upgrade`; read the old version from the pinned `VERSION.md`.
 - `upgrade <old> <new>`: exactly two version tokens after `upgrade`; use the first as the old version and the second as the new version.
 
 Do not infer omitted positions or reinterpret extra tokens. Reject `upgrade` with zero or more than two version tokens, or any version expression that cannot be assigned unambiguously to the forms above. Read Upgrade in [versioning-and-upgrade.md](references/versioning-and-upgrade.md) and follow it exactly.
 
-Read only the selected engine details: [unity.md](references/unity.md) for Unity (primary/default), or [other-engines.md](references/other-engines.md) for Godot/Unreal.
+Read the Unity details in [unity.md](references/unity.md).
 
 ## Setup workflow
 
@@ -79,4 +79,3 @@ Use `COMPLETE` only after requested and approved work is finished.
 - Show proposed configuration edits before writing.
 - Do not edit source in upgrade mode; migration is separate work.
 - Do not add dependencies not actively being integrated.
-- Unity is the workspace default, not permission to replace an explicit Godot or Unreal choice.

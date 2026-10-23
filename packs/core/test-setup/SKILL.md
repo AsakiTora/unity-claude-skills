@@ -31,10 +31,10 @@ A test framework installed at sprint four costs 3 sprints.
 
 2. **Check for existing test infrastructure**:
    - Glob `tests/` — does the directory exist?
-   - Glob `tests/unit/` and `tests/integration/` — do subdirectories exist?
+   - Glob `Assets/Tests/EditMode/` and `Assets/Tests/PlayMode/` — do subdirectories exist?
    - Glob `.github/workflows/` — does a CI workflow file exist?
-   - Glob `tests/gdunit4_runner.gd` (Godot) or `tests/EditMode/` (Unity) or
-     `Source/Tests/` (Unreal) for engine-specific artifacts.
+   - Glob `Assets/Tests/EditMode/`, `Assets/Tests/PlayMode/` and test `.asmdef` files
+     for existing Unity Test Framework artifacts.
 
 3. **Report findings**:
    - "Engine: [engine]. Test directory: [found / not found]. CI workflow: [found / not found]."
@@ -88,16 +88,18 @@ After approval, create the following files:
 # Test Infrastructure
 
 **Engine**: [engine name + version]
-**Test Framework**: [GdUnit4 | Unity Test Framework | UE Automation]
+**Test Framework**: Unity Test Framework
 **CI**: `.github/workflows/tests.yml`
 **Setup date**: [date]
 
 ## Directory Layout
 
 ```
-tests/
-  unit/           # Isolated unit tests (formulas, state machines, logic)
-  integration/    # Cross-system and save/load tests
+Assets/Tests/
+  EditMode/       # Unit tests (formulas, state machines, logic) + EditModeTests.asmdef
+  PlayMode/       # Cross-system, scene and save/load tests + PlayModeTests.asmdef
+  Helpers/        # Shared factories and assertions
+tests/            # Non-code QA records only (Unity does not compile this folder)
   smoke/          # Critical path test list for /smoke-check gate
   evidence/       # Screenshot logs and manual test sign-off records
 ```
@@ -116,8 +118,8 @@ tests/
 
 | Story Type | Required Evidence | Location |
 |---|---|---|
-| Logic | Automated unit test — must pass | `tests/unit/[system]/` |
-| Integration | Integration test OR playtest doc | `tests/integration/[system]/` |
+| Logic | Automated unit test — must pass | `Assets/Tests/EditMode/[system]/` |
+| Integration | Integration test OR playtest doc | `Assets/Tests/PlayMode/[system]/` |
 | Visual/Feel | Screenshot + lead sign-off | `tests/evidence/` |
 | UI | Manual walkthrough OR interaction test | `tests/evidence/` |
 | Config/Data | Smoke check pass | `production/qa/smoke-*.md` |
@@ -131,56 +133,22 @@ A failed test suite blocks merging.
 
 ### Engine-specific files
 
-#### Godot 4 (`Engine: Godot`)
-
-Create `tests/gdunit4_runner.gd`:
-
-```gdscript
-# GdUnit4 test runner — invoked by CI and /smoke-check
-# Usage: godot --headless --script tests/gdunit4_runner.gd
-extends SceneTree
-
-func _init() -> void:
-    var runner := load("res://addons/gdunit4/GdUnitRunner.gd")
-    if runner == null:
-        push_error("GdUnit4 not found. Install via AssetLib or addons/.")
-        quit(1)
-        return
-    var instance = runner.new()
-    instance.run_tests()
-    quit(0)
-```
-
-Create `tests/unit/.gdignore_placeholder` with content:
-`# Unit tests go here — one subdirectory per system (e.g., tests/unit/combat/)`
-
-Create `tests/integration/.gdignore_placeholder` with content:
-`# Integration tests go here — one subdirectory per system`
-
-Note in the README: **Installing GdUnit4**
-```
-1. Open Godot → AssetLib → search "GdUnit4" → Download & Install
-2. Enable the plugin: Project → Project Settings → Plugins → GdUnit4 ✓
-3. Restart the editor
-4. Verify: res://addons/gdunit4/ exists
-```
-
 #### Unity (`Engine: Unity`)
 
-Create `tests/EditMode/` placeholder file `tests/EditMode/README.md`:
+Create `Assets/Tests/EditMode/` placeholder file `Assets/Tests/EditMode/README.md`:
 ```markdown
 # Edit Mode Tests
 Unit tests that run without entering Play Mode.
 Use for pure logic: formulas, state machines, data validation.
-Assembly definition required: `tests/EditMode/EditModeTests.asmdef`
+Assembly definition required: `Assets/Tests/EditMode/EditModeTests.asmdef`
 ```
 
-Create `tests/PlayMode/README.md`:
+Create `Assets/Tests/PlayMode/README.md`:
 ```markdown
 # Play Mode Tests
 Integration tests that run in a real game scene.
 Use for cross-system interactions, physics, and coroutines.
-Assembly definition required: `tests/PlayMode/PlayModeTests.asmdef`
+Assembly definition required: `Assets/Tests/PlayMode/PlayModeTests.asmdef`
 ```
 
 Note in the README: **Enabling Unity Test Framework**
@@ -189,63 +157,10 @@ Window → General → Test Runner
 (Unity Test Framework is included by default in Unity 2019+)
 ```
 
-#### Unreal Engine (`Engine: Unreal` or `Engine: UE5`)
-
-Create `Source/Tests/README.md`:
-```markdown
-# Unreal Automation Tests
-Tests use the UE Automation Testing Framework.
-Run via: Session Frontend → Automation → select "MyGame." tests
-Or headlessly: UnrealEditor -nullrhi -ExecCmds="Automation RunTests MyGame.; Quit"
-
-Test class naming: F[SystemName]Test
-Test category naming: "MyGame.[System].[Feature]"
-```
 
 ---
 
 ## Phase 4: Create CI/CD Workflow
-
-### Godot 4
-
-Create `.github/workflows/tests.yml`:
-
-```yaml
-name: Automated Tests
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
-jobs:
-  test:
-    name: Run GdUnit4 Tests
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          lfs: true
-
-      - name: Run GdUnit4 Tests
-        uses: MikeSchulze/gdUnit4-action@v1
-        with:
-          godot-version: '[VERSION FROM docs/engine-reference/godot/VERSION.md]'
-          paths: |
-            tests/unit
-            tests/integration
-          report-name: test-results
-
-      - name: Upload Test Results
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: test-results
-          path: reports/
-```
 
 ### Unity
 
@@ -298,49 +213,6 @@ jobs:
 Note: Unity CI requires a `UNITY_LICENSE` secret. Add to GitHub repository
 secrets before the first CI run.
 
-### Unreal Engine
-
-Create `.github/workflows/tests.yml`:
-
-```yaml
-name: Automated Tests
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-
-jobs:
-  test:
-    name: Run UE Automation Tests
-    runs-on: self-hosted  # UE requires a local runner with the editor installed
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          lfs: true
-
-      - name: Run Automation Tests
-        run: |
-          "$UE_EDITOR_PATH" "${{ github.workspace }}/[ProjectName].uproject" \
-            -nullrhi -nosound \
-            -ExecCmds="Automation RunTests MyGame.; Quit" \
-            -log -unattended
-        shell: bash
-
-      - name: Upload Logs
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: test-logs
-          path: Saved/Logs/
-```
-
-Note: UE CI requires a self-hosted runner with Unreal Editor installed.
-Set the `UE_EDITOR_PATH` environment variable on the runner.
-
 ---
 
 ## Phase 5: Create Smoke Test Seed
@@ -388,8 +260,8 @@ Test infrastructure created for [engine].
 
 Files created:
 - tests/README.md
-- tests/unit/ (directory)
-- tests/integration/ (directory)
+- Assets/Tests/EditMode/ (directory)
+- Assets/Tests/PlayMode/ (directory)
 - tests/smoke/critical-paths.md
 - tests/evidence/ (directory)
 [engine-specific files]
@@ -397,7 +269,7 @@ Files created:
 
 Next steps:
 1. [Engine-specific install step, e.g., "Install GdUnit4 via AssetLib"]
-2. Write your first test: create tests/unit/[first-system]/[system]_test.[ext]
+2. Write your first test: create Assets/Tests/EditMode/[first-system]/[system]_test.[ext]
 3. Run `/qa-plan sprint` before your first sprint to classify stories and set
    test evidence requirements
 4. `/smoke-check` before every QA hand-off

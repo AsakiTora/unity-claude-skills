@@ -58,11 +58,11 @@ For each story, collect:
 
 For each story, find the evidence:
 
-**Logic stories**: Glob `tests/unit/[system]/[story-slug]_test.*`
-  - If not found, also try: Grep in `tests/unit/[system]/` for files
+**Logic stories**: Glob `Assets/Tests/EditMode/[system]/[story-slug]_test.*`
+  - If not found, also try: Grep in `Assets/Tests/EditMode/[system]/` for files
     containing the story slug
 
-**Integration stories**: Glob `tests/integration/[system]/[story-slug]_test.*`
+**Integration stories**: Glob `Assets/Tests/PlayMode/[system]/[story-slug]_test.*`
   - Also check `production/session-logs/` for playtest records mentioning the story
 
 **Visual/Feel and UI stories**: Glob `production/qa/evidence/[story-slug]-evidence.*`

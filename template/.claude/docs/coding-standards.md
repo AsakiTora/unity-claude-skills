@@ -33,8 +33,8 @@ All stories must have appropriate test evidence before they can be marked Done:
 
 | Story Type | Required Evidence | Location | Gate Level |
 |---|---|---|---|
-| **Logic** (formulas, AI, state machines) | Automated unit test — must pass | `tests/unit/[system]/` | BLOCKING |
-| **Integration** (multi-system) | Integration test OR documented playtest | `tests/integration/[system]/` | BLOCKING |
+| **Logic** (formulas, AI, state machines) | Automated unit test — must pass | `Assets/Tests/EditMode/[system]/` | BLOCKING |
+| **Integration** (multi-system) | Integration test OR documented playtest | `Assets/Tests/PlayMode/[system]/` | BLOCKING |
 | **Visual/Feel** (animation, VFX, feel) | Screenshot + lead sign-off | `production/qa/evidence/` | ADVISORY |
 | **UI** (menus, HUD, screens) | Manual walkthrough doc OR interaction test | `production/qa/evidence/` | ADVISORY |
 | **Config/Data** (balance tuning) | Smoke check pass | `production/qa/smoke-[date].md` | ADVISORY |
@@ -60,7 +60,4 @@ All stories must have appropriate test evidence before they can be marked Done:
 - Automated test suite runs on every push to main and every PR
 - No merge if tests fail — tests are a blocking gate in CI
 - Never disable or skip failing tests to make CI pass — fix the underlying issue
-- Engine-specific CI commands:
-  - **Godot**: `godot --headless --script tests/gdunit4_runner.gd`
-  - **Unity**: `game-ci/unity-test-runner@v4` (GitHub Actions)
-  - **Unreal**: headless runner with `-nullrhi` flag
+- Unity CI: `game-ci/unity-test-runner@v4` (GitHub Actions); locally use the batchmode `-runTests` command in `CLAUDE.md`

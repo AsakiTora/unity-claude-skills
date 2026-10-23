@@ -46,7 +46,7 @@ if [ -n "$CODE_FILES" ]; then
 
     # Run unit tests for modified systems
     # Uncomment and adapt for your test framework
-    # python -m pytest tests/unit/ -x --quiet || EXIT_CODE=1
+    # python -m pytest Assets/Tests/EditMode/ -x --quiet || EXIT_CODE=1
 fi
 
 exit $EXIT_CODE
