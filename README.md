@@ -7,7 +7,7 @@ Thư viện trung tâm chứa skill, agent, hook, rule và docs cho coding agent
 
 | Thư mục | Nội dung |
 |---|---|
-| `packs/core` (36) | Mọi dự án: review code, test, bug, hotfix, perf, setup-engine, điều hướng (`/start`, `/studio-help`) |
+| `packs/core` (38) | Mọi dự án: review code, test, bug, hotfix, perf, setup-engine, điều hướng (`/start`, `/studio-help`) |
 | `packs/maintain` (13) | Dự án đã phát hành: patch notes, changelog, release, balance, localize |
 | `packs/preprod` (32) | Dự án mới: concept → GDD → kiến trúc → epic/story → sprint → vertical slice |
 | `packs/team` (9) | Điều phối nhiều agent (`team-*`) |
@@ -75,7 +75,8 @@ Thư mục `tools/` (không đưa lên git) chứa script hỗ trợ trên máy 
 
 ## Mã nguồn bên thứ ba
 
-- `packs/core/unity-project-check/scripts/check_unity_project.py` (giữ nguyên), cùng `game-feel`, `unity-input-system`, `unity-animation`, `puzzle` trong `packs/core/` (đã viết lại cho Unity, DOTween, AAMonoBehaviour) lấy từ [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills), Apache License 2.0. Mỗi thư mục có `LICENSE` và `NOTICE` ghi nguồn và thay đổi; giữ nguyên hai file này khi copy.
+- `packs/core/unity-project-check/scripts/check_unity_project.py` (giữ nguyên), cùng `game-feel`, `game-ui-ux`, `unity-input-system`, `unity-animation`, `puzzle` trong `packs/core/` (đã viết lại cho Unity, DOTween, AAMonoBehaviour) lấy từ [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills), Apache License 2.0. Mỗi thư mục có `LICENSE` và `NOTICE` ghi nguồn và thay đổi; giữ nguyên hai file này khi copy.
+- `packs/core/game-ui-design` lấy từ [skills-for-antigravity](https://github.com/omer-metin/skills-for-antigravity) (Ömer Metin), Apache License 2.0: viết lại `SKILL.md` (quy trình, cấu hình uGUI/TextMeshPro, checklist review), giữ `references/patterns.md`, bỏ phần regex cho web. Có `LICENSE` và `NOTICE`.
 
 ## Skill dùng chung ở cấp user (không nằm trong thư viện)
 

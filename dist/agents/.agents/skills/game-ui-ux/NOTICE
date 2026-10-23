@@ -1,0 +1,9 @@
+This skill is adapted from skills/disciplines/game-ui-ux in awesome-gamedev-agent-skills
+Copyright 2026 Abhishek Barali and the awesome-gamedev-agent-skills contributors
+Source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Modified for this library (2026-10-23): Unity uGUI only; screen stack mapped to
+UIManager, AAPanel and AAPopup; safe-area, focus and HUD code rewritten for
+AAMonoBehaviour and ScriptableObject event channels; Godot and other-engine material
+removed; references/layout-and-flow.md rewritten for Unity.

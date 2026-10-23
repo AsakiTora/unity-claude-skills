@@ -1,0 +1,9 @@
+This skill is adapted from skills/game-ui-design in skills-for-antigravity
+Copyright 2026 Ömer Metin and the skills-for-antigravity contributors
+Source: https://github.com/omer-metin/skills-for-antigravity
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Modified for this library (2026-10-23): SKILL.md rewritten with a workflow, Unity uGUI and
+TextMeshPro mapping and a review checklist; references/validations.md (CSS/JSX regex
+checks) removed; regex "Detection Pattern" blocks and a CSS snippet removed from
+references/sharp_edges.md; references/patterns.md unchanged.
