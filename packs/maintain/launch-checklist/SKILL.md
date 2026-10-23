@@ -1,6 +1,7 @@
 ---
 name: launch-checklist
-description: "Complete launch readiness validation covering every department: code, content, store, marketing, community, infrastructure, legal, and go/no-go sign-offs."
+description: "Generates a cross-department launch readiness checklist (code health scan, content, QA, certification, store, legal, infrastructure, community, marketing, on-call ops) with go/no-go and sign-offs, saved to production/releases/launch-checklist-[date].md; supports dry-run. Explicit invocation only: run when the user asks for /launch-checklist before a commercial launch. For a per-version build and platform checklist, use /release-checklist."
+disable-model-invocation: true
 argument-hint: "[launch-date or 'dry-run']"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write

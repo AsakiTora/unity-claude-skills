@@ -143,3 +143,37 @@ Lợi ích:
 Số skill cuối cùng: core 31, maintain 13, preprod 32, team 9 (tổng 85). Bỏ 22. Agent: 34.
 
 - **Dọn Godot/Unreal (lần 2)**: ví dụ trong rules chuyển sang C# (`engine-code`, `gameplay-code`, `test-standards`, `shader-code`); `smoke-check` chạy test Unity bằng batchmode; template tài liệu, agent `qa-tester`, hook `detect-gaps` và statusline quét `Assets/**/*.cs`; sửa lỗi mã hoá ký tự (mojibake) trong 10 file rule.
+
+## 8. Lỗi nội dung skill còn tồn đọng (phát hiện khi viết lại mô tả, 2026-10-23)
+
+Chưa sửa. Không tính các chỗ chỉ do đường dẫn `src/`, `assets/`, `tests/` (đã quyết định giữ nguyên).
+
+**Sai logic / mâu thuẫn**
+- `architecture-decision`: bước cuối gợi ý viết GDD sau ADR (ngược pipeline); tự chuyển story Blocked → Ready không hỏi; ADR mới luôn là Proposed nhưng không bước nào chuyển sang Accepted, trong khi `story-readiness` và `create-control-manifest` đòi Accepted.
+- `create-control-manifest`: đọc mục "Implementation Guidelines" mà template ADR không có.
+- `map-systems`: nói `/design-system` tự chạy `/design-review`, nhưng `design-system` cấm việc đó.
+- `sprint-plan`: mode `status` trùng `sprint-status`; tạo task từ GDD thay vì đọc story file của `create-stories`.
+- `quick-design`: phạm vi tự mâu thuẫn (dưới ~4 giờ ở đầu, tới 1 tuần ở dưới).
+- `perf-profile`: tự nhận read-only nhưng Phase 5 ghi known issue; còn sót `_process()`, `Tick()`.
+- `start`: nói ghi 1 file nhưng ghi 2; Phase 3c đứng trước 3b.
+- `reverse-document`: nhãn "read-only" nhưng ghi file; còn câu hỏi về "smart pointers" (C++).
+- `test-flakiness`: còn sót `get_tree()`, `GdUnitSkip`, `@pytest.mark.skip`, `randf`.
+- `test-helpers`: tên file không thống nhất (`GameAssertions.cs` / `game_assertions.cs`).
+- `test-setup`: nói `.asmdef` bắt buộc nhưng không tạo.
+- `localize`: `rtl-check` còn grep `HBoxContainer`, `LinearLayout`, `HorizontalBox`; QA mode gọi `/validate` thay vì `/localize validate`.
+- `changelog`: hai mục "Phase 7"; `patch-notes` tìm `production/releases/[version]/changelog.md` mà không skill nào tạo.
+- `soak-test` đọc `production/playtests/` trong khi `playtest-report` ghi `production/qa/playtests/`.
+- `team-qa`: tên file và verdict ở dòng session-state không khớp phần sign-off; Phase 6 tự tham chiếu "Phases 4–6".
+- `team-audio`: gọi `accessibility-specialist` và engine specialist nhưng không có trong danh sách giao việc.
+- `team-polish`: mô tả chạy song song mâu thuẫn giữa delegation note và pipeline.
+- `team-release`: Phase 5 lấy sign-off của `technical-director` nhưng không bước nào gọi agent này.
+- `team-level`: thiếu kiểm tra khi không có tham số.
+- Mọi `team-*`: mục "Common blockers" chép từ template story, không hợp với live-ops/narrative/level.
+- `asset-audit`: kiểm tra orphan bằng tên file, bỏ qua GUID trong `.meta` nên báo sai trong Unity.
+- `hotfix`: ghi "explicit only" nhưng thiếu cờ (đã thêm `disable-model-invocation`).
+
+**Trùng lặp**
+- `launch-checklist` ≈ `release-checklist`; `changelog` ≈ `patch-notes`; `day-one-patch` ≈ `hotfix`.
+- `milestone-review` / `retrospective` / `gate-check` cùng ra báo cáo đánh giá (mô tả mới đã tách vai trò).
+- `tech-debt` scan ≈ `ponytail` debt mode; `grill-with-docs` = `grilling` + `domain-modeling`.
+- `skill-improve` ≈ `superpowers:writing-skills`.

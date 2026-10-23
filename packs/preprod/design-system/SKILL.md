@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: "Collaboratively author or retrofit one Unity game-system GDD with dependency, feasibility, registry, and verification boundaries."
+description: "Pipeline step 3 (systems -> GDDs): authors or retrofits one system GDD at design/gdd/<system>.md section by section with approval, checking the entity registry and Unity feasibility. Use after /map-systems when asked to design, spec or write the GDD for a system (combat, inventory...) or fill gaps in an existing GDD. Not for reviewing a finished GDD (design-review) or cross-GDD checks (consistency-check, review-all-gdds)."
 argument-hint: "<system-name | retrofit design/gdd/file.md> [--review full|lean|solo]"
 user-invocable: true
 ---

@@ -1,6 +1,6 @@
 ---
 name: team-combat
-description: "Orchestrate the combat team: coordinates game-designer, gameplay-programmer, ai-programmer, technical-artist, sound-designer, and qa-tester to design, implement, and validate a combat feature end-to-end."
+description: "Runs a combat feature end to end with designer, gameplay and AI programmer, technical artist, sound designer and QA agents: GDD, user-approved architecture sketch, parallel implementation, integration, test cases and a COMPLETE/NEEDS WORK sign-off. Use for a new combat mechanic spanning design, code, VFX, audio and enemy AI (e.g. a parry system). For one story use /dev-story; for numbers only, /quick-design or /balance-check."
 argument-hint: "[combat feature description] [--review full|lean|solo]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash, Task, AskUserQuestion, TodoWrite

@@ -1,6 +1,6 @@
 ---
 name: localize
-description: "Full localization pipeline: scan for hardcoded strings, extract and manage string tables, validate translations, generate translator briefings, run cultural/sensitivity review, manage VO localization, test RTL/platform requirements, enforce string freeze, and report coverage. For installing and configuring the Unity Localization package itself (locales, tables, CJK fonts), use unity:localization."
+description: "Runs the game's localization workflow by subcommand: scan hardcoded strings, extract keyed string tables, validate translations, coverage status, translator brief, cultural review, VO pipeline, RTL check, string freeze and per-locale loc QA, with reports in production/localization/. Use when preparing text for translation or checking a locale is ready to ship. To set up the Unity Localization package, locales or CJK fonts, use unity:localization."
 argument-hint: "[scan|extract|validate|status|brief|cultural-review|vo-pipeline|rtl-check|freeze|qa]"
 user-invocable: true
 agent: localization-lead

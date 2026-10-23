@@ -1,6 +1,6 @@
 ---
 name: team-qa
-description: "Coordinate QA planning, test-case preparation, smoke gates, manual execution, bug reporting, and sign-off for a sprint or feature."
+description: "Runs a full QA cycle for a sprint or feature with qa-lead and qa-tester agents: story classification and strategy, smoke-check gate, QA plan, manual test cases, guided manual execution with bug filing, and an APPROVED/NOT APPROVED sign-off in production/qa/. Use when a sprint's stories are done and need QA sign-off; expects a /smoke-check report first. For a plan only use /qa-plan; for one bug, /bug-report."
 argument-hint: "[sprint | feature: system-name] [--review full|lean|solo]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Task, AskUserQuestion

@@ -1,6 +1,6 @@
 ---
 name: test-flakiness
-description: "Detect non-deterministic (flaky) tests by reading CI run logs or test result history. Aggregates pass rates per test, identifies intermittent failures, recommends quarantine or fix, and maintains a flaky test registry. Best run during Polish phase or after multiple CI runs."
+description: "Finds flaky Unity tests by aggregating pass/fail per test across NUnit XML results or CI logs, classifies likely causes (timing, order dependency, RNG, leaks, float compares) and recommends quarantine or fix, updating the quarantine section of tests/regression-suite.md and optionally production/qa/flakiness-report-[date].md. Use when tests pass and fail intermittently or the team dismisses CI failures as flaky. Needs results from several runs. Not for debugging one deterministic failure, use superpowers:systematic-debugging."
 argument-hint: "[ci-log-path | scan | registry]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash

@@ -1,6 +1,6 @@
 ---
 name: patch-notes
-description: "Generate player-facing patch notes from git history, sprint data, and internal changelogs. Translates developer language into clear, engaging player communication."
+description: "Writes player-facing patch notes for a version in brief, detailed or full style, translating the internal changelog or git history into player language, applying any tone guide or template, and saving docs/patch-notes/[version].md. Use when preparing a public update post or patch announcement. Needs changelog data; run /changelog first if none exists."
 argument-hint: "[version] [--style brief|detailed|full]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Bash

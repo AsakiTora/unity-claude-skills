@@ -1,6 +1,6 @@
 ---
 name: milestone-review
-description: "Generates a comprehensive milestone progress review including feature completeness, quality metrics, risk assessment, and go/no-go recommendation. Use at milestone checkpoints or when evaluating readiness for a milestone deadline."
+description: "Writes production/milestones/<name>-review.md: feature completeness, bug and test metrics, TODO/FIXME/HACK debt, risks, velocity, protect/at-risk/cut scope advice and a GO, CONDITIONAL GO or NO-GO recommendation. Use at a milestone checkpoint or when asked whether the milestone deadline is achievable. Not for formal phase advancement (gate-check) or lessons learned (retrospective)."
 argument-hint: "[milestone-name|current] [--review full|lean|solo]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Task, AskUserQuestion

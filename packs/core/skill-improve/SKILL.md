@@ -1,6 +1,6 @@
 ---
 name: skill-improve
-description: Improve one Unity-development skill through a focused test-fix-retest loop while preserving behavior and compatibility.
+description: "Improves one existing skill under .claude/skills through a baseline-validate, narrow-fix, retest loop using the skill-test validator, preserving its inputs, outputs and invocation name, then reports before/after line counts and validator results. Use when the user asks to fix, tighten or shorten a specific project skill, e.g. /skill-improve tech-debt. Not for writing a new skill, use superpowers:writing-skills; not for validating the whole tree only, use /skill-test."
 argument-hint: "[skill-name]"
 user-invocable: true
 ---

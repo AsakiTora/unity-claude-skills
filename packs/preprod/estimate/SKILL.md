@@ -1,6 +1,6 @@
 ---
 name: estimate
-description: "Estimates task effort by analyzing complexity, dependencies, historical velocity, and risk factors. Produces a structured estimate with confidence levels."
+description: "Read-only effort estimate for one task: scans affected code, related GDDs and past velocity in production/sprints/, then gives optimistic, expected and pessimistic days, confidence, risks, dependencies and a sub-task breakdown. Writes no file. Use when asked how long something will take or to size a task before /sprint-plan. Not for planning a whole sprint (sprint-plan)."
 argument-hint: "[task-description]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep

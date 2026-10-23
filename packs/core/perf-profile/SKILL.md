@@ -1,6 +1,6 @@
 ---
 name: perf-profile
-description: "Structured performance profiling workflow. Identifies bottlenecks, measures against budgets, and generates optimization recommendations with priority rankings."
+description: "Static performance review of Unity code for a system or the whole project: checks per-frame Update cost, GC allocations, physics queries, rendering and asset loading against budgets from CLAUDE.md or design docs, and outputs a prioritized hotspot and optimization report in chat. Use when the user asks why the game is slow, wants a performance pass, or needs bottlenecks found before optimizing. Not for audio, web build or TextMeshPro tuning, use unity:optimize-audio, unity:optimize-web or unity:optimize-text-mesh-pro."
 argument-hint: "[system-name or 'full']"
 user-invocable: true
 agent: performance-analyst

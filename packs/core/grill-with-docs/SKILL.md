@@ -1,6 +1,6 @@
 ---
 name: grill-with-docs
-description: A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.
+description: "Runs the grilling interview and domain-modeling together: relentlessly questions a plan or design while recording sharpened terms in CONTEXT.md and decisions as ADRs as they settle. Use when the user wants a plan stress-tested and the outcome captured in docs. Not for grilling without writing docs, use grilling; not for open-ended feature ideation, use superpowers:brainstorming."
 disable-model-invocation: true
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: team-narrative
-description: "Orchestrate the narrative team: coordinates narrative-director, writer, world-builder, and level-designer to create cohesive story content, world lore, and narrative-driven level design."
+description: "Produces story content with narrative-director, writer, world-builder, art-director, level-designer and localization-lead agents: narrative brief, lore entries, localization-ready dialogue, level narrative triggers, then a consistency review. Use for cutscenes, faction intros, quest dialogue or lore that needs several disciplines at once. For a full new level layout use /team-level; for string tables and translation, /localize."
 argument-hint: "[narrative content description] [--review full|lean|solo]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Task, AskUserQuestion, TodoWrite

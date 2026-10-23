@@ -1,6 +1,6 @@
 ---
 name: improve-codebase-architecture
-description: Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.
+description: "Scans the codebase, weighted toward recently changed hot spots, for deepening opportunities (shallow modules to make deep), writes a visual HTML report with before/after diagrams to the OS temp dir, then grills through the candidate the user picks, updating CONTEXT.md and offering ADRs. Use when the user wants architecture improvement ideas or refactor candidates for testability. Not for designing one module's interface, use codebase-design; not for a standards review of files, use /unity-code-review."
 disable-model-invocation: true
 ---
 

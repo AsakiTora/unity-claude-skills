@@ -1,6 +1,7 @@
 ---
 name: release-checklist
-description: "Generates a comprehensive pre-release validation checklist covering build verification, certification requirements, store metadata, and launch readiness."
+description: "Generates a pre-release validation checklist for one version and platform target (pc, console, mobile, all): TODO/FIXME/HACK counts, build verification, quality gates, platform cert items, store metadata and a READY/NOT READY call, saved to production/releases/release-checklist-[version].md. Explicit invocation only, via /release-checklist. For the whole-studio launch checklist covering marketing, legal and ops, use /launch-checklist."
+disable-model-invocation: true
 argument-hint: "[platform: pc|console|mobile|all]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write

@@ -1,6 +1,6 @@
 ---
 name: qa-plan
-description: "Create a QA plan for a sprint or feature covering automated, integration, visual, manual, smoke, and sign-off testing."
+description: "Writes production/qa/qa-plan-<scope>-<date>.md for a sprint, feature or story: classifies stories (Logic, Integration, Visual/Feel, UI, Config/Data), lists required EditMode/PlayMode tests and edge cases from GDD formulas, manual checklists, smoke scope and playtests, and can back-fill each story's QA Test Cases. Use right after /sprint-plan, before implementation. Not for executing QA (team-qa) or smoke runs (smoke-check)."
 argument-hint: "[sprint | feature: system-name | story: path]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, AskUserQuestion

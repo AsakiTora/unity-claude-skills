@@ -1,6 +1,6 @@
 ---
 name: team-level
-description: "Orchestrate level design team: level-designer + narrative-director + world-builder + art-director + systems-designer + qa-tester for complete area/level creation."
+description: "Designs a level or area through narrative, lore, art-direction, layout, encounter and loot, accessibility and QA agents in user-gated steps, then compiles design/levels/[level-name].md with encounters, asset list and unresolved adjacent-area links. Use when creating a whole new area, dungeon or hub that needs story, layout and balance together. For story or dialogue content without a new layout, use /team-narrative."
 argument-hint: "[level name or area to design] [--review full|lean|solo]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash, Task, AskUserQuestion, TodoWrite

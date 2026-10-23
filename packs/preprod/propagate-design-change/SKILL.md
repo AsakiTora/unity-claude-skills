@@ -1,6 +1,6 @@
 ---
 name: propagate-design-change
-description: "When a GDD is revised, scans all ADRs and the traceability index to identify which architectural decisions are now potentially stale. Produces a change impact report and guides the user through resolution."
+description: "Change-impact step for a revised GDD: diffs it against git HEAD, classifies every ADR referencing it as Still Valid, Needs Review or Likely Superseded, walks you through superseding or updating each, and writes docs/architecture/change-impact-<date>-<system>.md. Use when a GDD changed after ADRs were written against it; requires the GDD path. Not for value conflicts between GDDs (use consistency-check)."
 argument-hint: "[path/to/changed-gdd.md]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Bash, Task

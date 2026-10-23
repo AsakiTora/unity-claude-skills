@@ -1,6 +1,6 @@
 ---
 name: team-ui
-description: "Orchestrate the UI team through the full UX pipeline: from UX spec authoring through visual design, implementation, review, and polish. Integrates with /ux-design, /ux-review, and studio UX templates."
+description: "Takes a UI feature through the full UX pipeline with ux-designer, art-director, Unity UI specialist, ui-programmer and accessibility agents: /ux-design spec, /ux-review gate, visual spec, implementation, parallel review and polish. Use for a new screen, menu or HUD that needs spec through implementation. For spec only use /ux-design, review only /ux-review, small UI tweaks /quick-design, Unity UI API help unity:ui."
 argument-hint: "[UI feature description] [--review full|lean|solo]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash, Task, AskUserQuestion, TodoWrite

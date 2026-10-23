@@ -1,6 +1,6 @@
 ---
 name: content-audit
-description: "Audit GDD-specified content counts against implemented content. Identifies what's planned vs built."
+description: "Compares content counts promised in GDDs (enemies, levels, items, abilities, dialogue, quests) with files found under Assets/, rating each COMPLETE, IN PROGRESS, EARLY or NOT STARTED, optionally saved as docs/content-audit-<date>.md (`--summary` prints only). Use during production when asked how much planned content is built or what is missing. Counts are approximate. Not for asset naming or size compliance (asset-audit)."
 argument-hint: "[system-name | --summary | (no arg = full audit)]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write

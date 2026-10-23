@@ -1,6 +1,6 @@
 ---
 name: asset-audit
-description: "Audits game assets for compliance with naming conventions, file size budgets, format standards, and pipeline requirements. Identifies orphaned assets, missing references, and standard violations."
+description: "Read-only audit of game asset folders against the art bible and CLAUDE.md naming conventions: naming, texture/audio format and size budgets, data file validity, orphaned (unreferenced) assets and missing referenced files, reported in chat with a COMPLIANT/WARNINGS/NON-COMPLIANT verdict. Use when the user asks to audit assets, check asset naming or budgets, or find unused or missing assets. Not for planned-vs-built content counts, use /content-audit."
 argument-hint: "[category|all]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep

@@ -1,6 +1,6 @@
 ---
 name: create-epics
-description: "Translate approved GDDs + architecture into epics — one epic per architectural module. Defines scope, governing ADRs, engine risk, and untraced requirements. Does NOT break into stories — run /create-stories [epic-slug] after each epic is created."
+description: "Pipeline step 7 (control manifest -> epics): creates one epic per architectural module at production/epics/<slug>/EPIC.md plus production/epics/index.md, listing governing ADRs, engine risk and TR-IDs without ADR coverage; run per layer (foundation, core, feature, presentation) or per system. Use after /create-control-manifest and /architecture-review. Does not write stories: run /create-stories <epic-slug> next."
 argument-hint: "[system-name | layer: foundation|core|feature|presentation | all] [--review full|lean|solo]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Task, AskUserQuestion

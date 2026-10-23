@@ -1,6 +1,6 @@
 ---
 name: gate-check
-description: Validate whether a Unity game project is ready to advance to a named development phase. Produces an evidence-backed PASS, CONCERNS, or FAIL verdict without implementing missing work.
+description: "Evidence-based PASS, CONCERNS or FAIL verdict on whether the Unity project may advance into a phase (systems-design, technical-setup, pre-production, production, polish, release), checking required artifacts, compile state, tests and traceability; never fixes gaps and asks before writing the report or production/stage.txt. Use at pipeline phase boundaries, e.g. after the systems index, architecture or epics. To only detect the current stage use project-stage-detect."
 argument-hint: "[systems-design|technical-setup|pre-production|production|polish|release] [--review full|lean|solo]"
 user-invocable: true
 ---

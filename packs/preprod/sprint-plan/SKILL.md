@@ -1,6 +1,6 @@
 ---
 name: sprint-plan
-description: "Generates a new sprint plan or updates an existing one based on the current milestone, completed work, and available capacity. Pulls context from production documents and design backlogs."
+description: "Pipeline step 9 (stories -> sprints): writes production/sprints/sprint-<N>.md (goal, capacity with buffer, must/should/nice tasks, carryover, risks, DoD) plus production/sprint-status.yaml; `update` re-scopes the current sprint, `status` prints a report. Use when starting or replanning a sprint, after stories exist or after /retrospective; prompts for /qa-plan if none exists. For a quick progress check use sprint-status."
 argument-hint: "[new|update|status] [--review full|lean|solo]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Task, AskUserQuestion

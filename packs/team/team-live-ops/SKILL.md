@@ -1,6 +1,6 @@
 ---
 name: team-live-ops
-description: "Orchestrate the live-ops team for post-launch content planning: coordinates live-ops-designer, economy-designer, analytics-engineer, community-manager, writer, and narrative-director to design and plan a season, event, or live content update."
+description: "Plans a post-launch season or live event with live-ops, economy, analytics, narrative, writer and community agents: season brief, reward track and pricing checked against an ethics policy, success metrics and telemetry, content copy and a comms calendar under design/live-ops/seasons/. Use when planning a battle pass, season or limited-time event. Design and planning only; for backend implementation use unity:build-live-game."
 argument-hint: "[season name or event description] [--review full|lean|solo]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash, Task, AskUserQuestion, TodoWrite

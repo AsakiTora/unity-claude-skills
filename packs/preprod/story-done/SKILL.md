@@ -1,6 +1,6 @@
 ---
 name: story-done
-description: "End-of-story completion review. Reads the story file, verifies each acceptance criterion against the implementation, checks for GDD/ADR deviations, prompts code review, updates story status to Complete, and surfaces the next ready story from the sprint."
+description: "Closes an implemented story: verifies each acceptance criterion, maps criteria to tests in Assets/Tests, enforces test evidence by story type, checks GDD/ADR/manifest deviations and scope, prompts code review, then with approval marks it Complete, updates production/sprint-status.yaml and surfaces the next story or sprint close-out. Use after /dev-story when a story is finished. Not for pre-start checks (story-readiness)."
 argument-hint: "[story-file-path] [--review full|lean|solo]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Bash, Write, Edit, AskUserQuestion, Task

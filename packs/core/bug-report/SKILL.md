@@ -1,6 +1,6 @@
 ---
 name: bug-report
-description: "Creates a structured bug report from a description, or analyzes code to identify potential bugs. Ensures every bug report has full reproduction steps, severity assessment, and context."
+description: "Writes a structured bug report (severity, priority, repro steps, technical context) to production/qa/bugs/BUG-NNNN.md from a description, or scans a file for likely bugs with `analyze`; `verify` and `close` modes confirm a fix and add a closure record. Use when the user reports a bug, wants one filed or documented, or needs a fixed bug verified or closed. Not for debugging the bug itself, use superpowers:systematic-debugging; not for prioritizing many bugs, use /bug-triage."
 argument-hint: "[description] | analyze [path-to-file]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write

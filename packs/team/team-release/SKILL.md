@@ -1,6 +1,6 @@
 ---
 name: team-release
-description: "Orchestrate the release team: coordinates release-manager, qa-lead, devops-engineer, and producer to execute a release from candidate to deployment."
+description: "Executes a version release with producer, release-manager, qa-lead, devops and optional security, network, analytics and community agents: release branch, quality gates, go/no-go (with recorded override), tagging, staging and production deploy, patch notes and post-release monitoring. Use when a release candidate is ready to ship. For a checklist only use /release-checklist; for a launch-day fix patch, /day-one-patch."
 argument-hint: "[version number or 'next'] [--review full|lean|solo]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash, Task, AskUserQuestion, TodoWrite

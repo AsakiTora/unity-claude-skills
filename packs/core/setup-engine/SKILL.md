@@ -1,6 +1,6 @@
 ---
 name: setup-engine
-description: "Configure and version-pin Unity for this project (technical preferences, engine reference docs), with refresh and upgrade workflows."
+description: "Pins the project's Unity version and configures it: Technology Stack in CLAUDE.md, .claude/docs/technical-preferences.md (naming, input/platform, testing, specialist routing) and docs/engine-reference/unity/VERSION.md, each written only after separate approval; also `refresh` and `upgrade <old> <new>` modes. Use when setting up or changing the Unity version, after /game-concept or when the engine shows as not configured. Not for installing the Editor or creating a project, use unity:unity-cli or unity:new-unity-project."
 ---
 
 # Setup Engine

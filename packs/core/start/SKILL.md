@@ -1,6 +1,6 @@
 ---
 name: start
-description: "First-time onboarding — asks where you are, then guides you to the right workflow. No assumptions."
+description: "First-time onboarding for a new or existing game project: silently checks project state, asks where the user is (no idea, vague idea, clear concept, existing work), shows the recommended skill path, writes production/stage.txt and production/review-mode.txt, and hands off to the first command. Use when the user is new, says start or getting started, or asks how to begin. Not for what to do next mid-project, use /studio-help; not for a project audit, use /project-stage-detect."
 argument-hint: "[no arguments]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, AskUserQuestion

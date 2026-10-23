@@ -1,6 +1,6 @@
 ---
 name: test-helpers
-description: "Generate engine-specific test helper libraries for the project's test suite. Reads existing test patterns and produces Assets/Tests/Helpers/ with assertion utilities, factory functions, and mock objects tailored to the project's systems. Reduces boilerplate in new test files."
+description: "Generates Unity NUnit test helper code in Assets/Tests/Helpers/: base GameAssertions and GameFactory classes, plus per-system factory helpers whose bounds come from the system GDD; never overwrites existing files. Use when tests repeat setup boilerplate, when starting tests for a new system, or right after /test-setup; requires the engine configured via /setup-engine. Not for scaffolding the test framework or CI, use /test-setup."
 argument-hint: "[system-name | all | scaffold]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write

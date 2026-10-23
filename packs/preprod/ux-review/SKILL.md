@@ -1,6 +1,6 @@
 ---
 name: ux-review
-description: "Validates a UX spec, HUD design, or interaction pattern library for completeness, accessibility compliance, GDD alignment, and implementation readiness. Produces APPROVED / NEEDS REVISION / MAJOR REVISION NEEDED verdict with specific gaps."
+description: "Read-only validation of a UX spec, HUD design (design/ux/hud.md) or interaction pattern library in design/ux/ for completeness, states, input coverage, accessibility tier, GDD UI requirement alignment and localization, giving APPROVED, NEEDS REVISION or MAJOR REVISION NEEDED. Use after /ux-design and before UI implementation or the production gate. Not for authoring specs (ux-design) or building Unity UI (unity:ui)."
 argument-hint: "[file-path or 'all' or 'hud' or 'patterns']"
 user-invocable: true
 allowed-tools: Read, Glob, Grep

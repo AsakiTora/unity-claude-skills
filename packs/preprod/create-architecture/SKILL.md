@@ -1,6 +1,6 @@
 ---
 name: create-architecture
-description: "Author the game's master architecture from approved GDDs, ADRs, system boundaries, and pinned engine references."
+description: "Pipeline step 4 (GDDs -> architecture): builds the master blueprint docs/architecture/architecture.md from approved GDDs and the systems index: TR-ID requirements baseline, layer map, module ownership, data flow, API boundaries, ADR audit and the list of ADRs still required. Use once MVP GDDs are approved and consistency-checked, before writing ADRs. Not for one technical decision (architecture-decision) or validating existing ADRs (architecture-review)."
 argument-hint: "[focus-area: full | layers | data-flow | api-boundaries | adr-audit] [--review full|lean|solo]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Bash, AskUserQuestion, Task

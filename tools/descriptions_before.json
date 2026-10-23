@@ -1,0 +1,682 @@
+[
+ {
+  "pack": "core",
+  "skill": "asset-audit",
+  "path": "packs/core/asset-audit/SKILL.md",
+  "weak": true,
+  "description": "Audits game assets for compliance with naming conventions, file size budgets, format standards, and pipeline requirements. Identifies orphaned assets, missing references, and standard violations.",
+  "lines": 95
+ },
+ {
+  "pack": "core",
+  "skill": "bug-report",
+  "path": "packs/core/bug-report/SKILL.md",
+  "weak": true,
+  "description": "Creates a structured bug report from a description, or analyzes code to identify potential bugs. Ensures every bug report has full reproduction steps, severity assessment, and context.",
+  "lines": 164
+ },
+ {
+  "pack": "core",
+  "skill": "codebase-design",
+  "path": "packs/core/codebase-design/SKILL.md",
+  "weak": false,
+  "description": "Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.",
+  "lines": 114
+ },
+ {
+  "pack": "core",
+  "skill": "domain-modeling",
+  "path": "packs/core/domain-modeling/SKILL.md",
+  "weak": false,
+  "description": "Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a CONTEXT.md, or recording or editing an ADR.",
+  "lines": 74
+ },
+ {
+  "pack": "core",
+  "skill": "git-commit-review",
+  "path": "packs/core/git-commit-review/SKILL.md",
+  "weak": false,
+  "description": "Review all changes since the latest git commit, analyze diffs for scripts/prefabs/scenes/configs, and generate a conventional commit message. Use when the user asks to \"review changes\", \"prepare commit\", \"tạo commit\", \"kiểm tra thay đổi\", or similar requests about committing.",
+  "lines": 128
+ },
+ {
+  "pack": "core",
+  "skill": "grill-with-docs",
+  "path": "packs/core/grill-with-docs/SKILL.md",
+  "weak": true,
+  "description": "A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.",
+  "lines": 7
+ },
+ {
+  "pack": "core",
+  "skill": "grilling",
+  "path": "packs/core/grilling/SKILL.md",
+  "weak": false,
+  "description": "Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.",
+  "lines": 28
+ },
+ {
+  "pack": "core",
+  "skill": "handoff",
+  "path": "packs/core/handoff/SKILL.md",
+  "weak": true,
+  "description": "Compact the current conversation into a handoff document for another agent to pick up.",
+  "lines": 16
+ },
+ {
+  "pack": "core",
+  "skill": "hotfix",
+  "path": "packs/core/hotfix/SKILL.md",
+  "weak": true,
+  "description": "Emergency fix workflow that bypasses normal sprint processes with a full audit trail. Creates hotfix branch, tracks approvals, and ensures the fix is backported correctly.",
+  "lines": 180
+ },
+ {
+  "pack": "core",
+  "skill": "improve-codebase-architecture",
+  "path": "packs/core/improve-codebase-architecture/SKILL.md",
+  "weak": true,
+  "description": "Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.",
+  "lines": 71
+ },
+ {
+  "pack": "core",
+  "skill": "perf-profile",
+  "path": "packs/core/perf-profile/SKILL.md",
+  "weak": true,
+  "description": "Structured performance profiling workflow. Identifies bottlenecks, measures against budgets, and generates optimization recommendations with priority rankings.",
+  "lines": 126
+ },
+ {
+  "pack": "core",
+  "skill": "ponytail",
+  "path": "packs/core/ponytail/SKILL.md",
+  "weak": false,
+  "description": "Minimize Unity/C# and general coding solutions without sacrificing correctness. Use for the simplest viable implementation, YAGNI refactoring, complexity review or audit, deferred-shortcut ledgers, and Ponytail help or impact requests. Supports lite, full, ultra, review, audit, debt, gain, and help modes. Legacy trigger names ponytail-review, ponytail-audit, ponytail-debt, ponytail-gain, and ponytail-help route to those modes. Do not use for non-coding requests.",
+  "lines": 157
+ },
+ {
+  "pack": "core",
+  "skill": "project-stage-detect",
+  "path": "packs/core/project-stage-detect/SKILL.md",
+  "weak": false,
+  "description": "Automatically analyze project state, detect stage, identify gaps, and recommend next steps based on existing artifacts. Use when user asks 'where are we in development', 'what stage are we in', 'full project audit'.",
+  "lines": 195
+ },
+ {
+  "pack": "core",
+  "skill": "python-pipeline",
+  "path": "packs/core/python-pipeline/SKILL.md",
+  "weak": false,
+  "description": "Pick Python libraries for Unity editor/tools work: sprite batching, audio convert, Excel/CSV balance data, CLI under tools/, HTTP, OpenCV asset QA. Use when writing Python next to Unity, asking which package to use, or scaffolding tools/python. Reads docs/reference/awesome-python-unity-pipeline.md.",
+  "lines": 54
+ },
+ {
+  "pack": "core",
+  "skill": "regression-suite",
+  "path": "packs/core/regression-suite/SKILL.md",
+  "weak": false,
+  "description": "Map test coverage to GDD critical paths, identify fixed bugs without regression tests, flag coverage drift from new features, and maintain tests/regression-suite.md. Run after implementing a bug fix or before a release gate.",
+  "lines": 256
+ },
+ {
+  "pack": "core",
+  "skill": "research",
+  "path": "packs/core/research/SKILL.md",
+  "weak": false,
+  "description": "Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.",
+  "lines": 14
+ },
+ {
+  "pack": "core",
+  "skill": "resolving-merge-conflicts",
+  "path": "packs/core/resolving-merge-conflicts/SKILL.md",
+  "weak": false,
+  "description": "Use when you need to resolve an in-progress git merge/rebase conflict.",
+  "lines": 14
+ },
+ {
+  "pack": "core",
+  "skill": "security-audit",
+  "path": "packs/core/security-audit/SKILL.md",
+  "weak": false,
+  "description": "Audit the game for security vulnerabilities: save tampering, cheat vectors, network exploits, data exposure, and input validation gaps. Produces a prioritised security report with remediation guidance. Run before any public release or multiplayer launch.",
+  "lines": 245
+ },
+ {
+  "pack": "core",
+  "skill": "setup-engine",
+  "path": "packs/core/setup-engine/SKILL.md",
+  "weak": true,
+  "description": "Configure and version-pin Unity for this project (technical preferences, engine reference docs), with refresh and upgrade workflows.",
+  "lines": 81
+ },
+ {
+  "pack": "core",
+  "skill": "skill-improve",
+  "path": "packs/core/skill-improve/SKILL.md",
+  "weak": true,
+  "description": "Improve one Unity-development skill through a focused test-fix-retest loop while preserving behavior and compatibility.",
+  "lines": 87
+ },
+ {
+  "pack": "core",
+  "skill": "skill-test",
+  "path": "packs/core/skill-test/SKILL.md",
+  "weak": true,
+  "description": "Validate and inventory the Unity-development skill tree with deterministic local checks.",
+  "lines": 71
+ },
+ {
+  "pack": "core",
+  "skill": "smoke-check",
+  "path": "packs/core/smoke-check/SKILL.md",
+  "weak": false,
+  "description": "Run the critical path smoke test gate before QA hand-off. Executes the automated test suite, verifies core functionality, and produces a PASS/FAIL report. Run after a sprint's stories are implemented and before manual QA begins. A failed smoke check means the build is not ready for QA.",
+  "lines": 404
+ },
+ {
+  "pack": "core",
+  "skill": "start",
+  "path": "packs/core/start/SKILL.md",
+  "weak": true,
+  "description": "First-time onboarding — asks where you are, then guides you to the right workflow. No assumptions.",
+  "lines": 245
+ },
+ {
+  "pack": "core",
+  "skill": "studio-help",
+  "path": "packs/core/studio-help/SKILL.md",
+  "weak": false,
+  "description": "Analyzes what is done and the user's query and offers advice on what to do next in the studio workflow. Use if the user says what should I do next, what do I do now, I'm stuck, or I don't know what to do. For first-time onboarding use /start; for a full project audit use /project-stage-detect.",
+  "lines": 228
+ },
+ {
+  "pack": "core",
+  "skill": "tech-debt",
+  "path": "packs/core/tech-debt/SKILL.md",
+  "weak": true,
+  "description": "Track, categorize, and prioritize technical debt across the codebase. Scans for debt indicators, maintains a debt register, and recommends repayment scheduling.",
+  "lines": 140
+ },
+ {
+  "pack": "core",
+  "skill": "test-evidence-review",
+  "path": "packs/core/test-evidence-review/SKILL.md",
+  "weak": false,
+  "description": "Quality review of test files and manual evidence documents. Goes beyond existence checks — evaluates assertion coverage, edge case handling, naming conventions, and evidence completeness. Produces ADEQUATE/INCOMPLETE/MISSING verdict per story. Run before QA sign-off or on demand.",
+  "lines": 251
+ },
+ {
+  "pack": "core",
+  "skill": "test-flakiness",
+  "path": "packs/core/test-flakiness/SKILL.md",
+  "weak": true,
+  "description": "Detect non-deterministic (flaky) tests by reading CI run logs or test result history. Aggregates pass rates per test, identifies intermittent failures, recommends quarantine or fix, and maintains a flaky test registry. Best run during Polish phase or after multiple CI runs.",
+  "lines": 203
+ },
+ {
+  "pack": "core",
+  "skill": "test-helpers",
+  "path": "packs/core/test-helpers/SKILL.md",
+  "weak": true,
+  "description": "Generate engine-specific test helper libraries for the project's test suite. Reads existing test patterns and produces Assets/Tests/Helpers/ with assertion utilities, factory functions, and mock objects tailored to the project's systems. Reduces boilerplate in new test files.",
+  "lines": 228
+ },
+ {
+  "pack": "core",
+  "skill": "test-setup",
+  "path": "packs/core/test-setup/SKILL.md",
+  "weak": true,
+  "description": "Scaffold the test framework and CI/CD pipeline for the project's engine. Creates the tests/ directory structure, engine-specific test runner configuration, and GitHub Actions workflow. Run once during Technical Setup phase before the first sprint begins.",
+  "lines": 298
+ },
+ {
+  "pack": "core",
+  "skill": "unity-code-review",
+  "path": "packs/core/unity-code-review/SKILL.md",
+  "weak": false,
+  "description": "Performs an architectural and quality code review of Unity C# files against this project's coding standards, rules, ADRs and story acceptance criteria. Checks architectural pattern adherence, SOLID principles, testability, and performance concerns. Use for /unity-code-review [files] [story-path]; the built-in /code-review covers generic diff bug-hunting.",
+  "lines": 186
+ },
+ {
+  "pack": "core",
+  "skill": "writing-for-agents",
+  "path": "packs/core/writing-for-agents/SKILL.md",
+  "weak": false,
+  "description": "Writing documents for agents. Use when creating or editing skills, or modifying CLAUDE.md or CLAUDE.md.",
+  "lines": 81
+ },
+ {
+  "pack": "maintain",
+  "skill": "adopt",
+  "path": "packs/maintain/adopt/SKILL.md",
+  "weak": false,
+  "description": "Audit an existing project for template compatibility and produce a prioritized migration plan. Use for brownfield onboarding or template upgrades.",
+  "lines": 443
+ },
+ {
+  "pack": "maintain",
+  "skill": "balance-check",
+  "path": "packs/maintain/balance-check/SKILL.md",
+  "weak": false,
+  "description": "Analyzes game balance data files, formulas, and configuration to identify outliers, broken progressions, degenerate strategies, and economy imbalances. Use after modifying any balance-related data or design. Use when user says 'balance report', 'check game balance', 'run a balance check'.",
+  "lines": 123
+ },
+ {
+  "pack": "maintain",
+  "skill": "bug-triage",
+  "path": "packs/maintain/bug-triage/SKILL.md",
+  "weak": true,
+  "description": "Read all open bugs in production/qa/bugs/, re-evaluate priority vs. severity, assign to sprints, surface systemic trends, and produce a triage report. Run at sprint start or when the bug count grows enough to need re-prioritization.",
+  "lines": 244
+ },
+ {
+  "pack": "maintain",
+  "skill": "changelog",
+  "path": "packs/maintain/changelog/SKILL.md",
+  "weak": true,
+  "description": "Auto-generates a changelog from git commits, sprint data, and design documents. Produces both internal and player-facing versions.",
+  "lines": 177
+ },
+ {
+  "pack": "maintain",
+  "skill": "day-one-patch",
+  "path": "packs/maintain/day-one-patch/SKILL.md",
+  "weak": true,
+  "description": "Prepare a day-one patch for a game launch. Scopes, prioritises, implements, and QA-gates a focused patch addressing known issues discovered after gold master but before or immediately after public launch. Treats the patch as a mini-sprint with its own QA gate and rollback plan.",
+  "lines": 226
+ },
+ {
+  "pack": "maintain",
+  "skill": "launch-checklist",
+  "path": "packs/maintain/launch-checklist/SKILL.md",
+  "weak": true,
+  "description": "Complete launch readiness validation covering every department: code, content, store, marketing, community, infrastructure, legal, and go/no-go sign-offs.",
+  "lines": 240
+ },
+ {
+  "pack": "maintain",
+  "skill": "localize",
+  "path": "packs/maintain/localize/SKILL.md",
+  "weak": true,
+  "description": "Full localization pipeline: scan for hardcoded strings, extract and manage string tables, validate translations, generate translator briefings, run cultural/sensitivity review, manage VO localization, test RTL/platform requirements, enforce string freeze, and report coverage. For installing and configuring the Unity Localization package itself (locales, tables, CJK fonts), use unity:localization.",
+  "lines": 441
+ },
+ {
+  "pack": "maintain",
+  "skill": "patch-notes",
+  "path": "packs/maintain/patch-notes/SKILL.md",
+  "weak": true,
+  "description": "Generate player-facing patch notes from git history, sprint data, and internal changelogs. Translates developer language into clear, engaging player communication.",
+  "lines": 186
+ },
+ {
+  "pack": "maintain",
+  "skill": "playtest-report",
+  "path": "packs/maintain/playtest-report/SKILL.md",
+  "weak": true,
+  "description": "Generates a structured playtest report template or analyzes existing playtest notes into a structured format. Use this to standardize playtest feedback collection and analysis.",
+  "lines": 147
+ },
+ {
+  "pack": "maintain",
+  "skill": "quick-design",
+  "path": "packs/maintain/quick-design/SKILL.md",
+  "weak": true,
+  "description": "Lightweight design spec for small changes — tuning adjustments, minor mechanics, balance tweaks. Skips full GDD authoring when a system GDD already exists or the change is too small to warrant one. Produces a Quick Design Spec that embeds directly into story files.",
+  "lines": 295
+ },
+ {
+  "pack": "maintain",
+  "skill": "release-checklist",
+  "path": "packs/maintain/release-checklist/SKILL.md",
+  "weak": true,
+  "description": "Generates a comprehensive pre-release validation checklist covering build verification, certification requirements, store metadata, and launch readiness.",
+  "lines": 182
+ },
+ {
+  "pack": "maintain",
+  "skill": "reverse-document",
+  "path": "packs/maintain/reverse-document/SKILL.md",
+  "weak": true,
+  "description": "Generate design or architecture documents from existing implementation. Works backwards from code/prototypes to create missing planning docs.",
+  "lines": 263
+ },
+ {
+  "pack": "maintain",
+  "skill": "soak-test",
+  "path": "packs/maintain/soak-test/SKILL.md",
+  "weak": true,
+  "description": "Generate a soak test protocol for extended play sessions. Defines what to observe, measure, and log during long play sessions to surface slow leaks, fatigue effects, and edge cases that only appear after sustained play. Primarily used in Polish and Release phases.",
+  "lines": 270
+ },
+ {
+  "pack": "preprod",
+  "skill": "architecture-decision",
+  "path": "packs/preprod/architecture-decision/SKILL.md",
+  "weak": true,
+  "description": "Creates an Architecture Decision Record (ADR) documenting a significant technical decision, its context, alternatives considered, and consequences. Every major technical choice should have an ADR.",
+  "lines": 456
+ },
+ {
+  "pack": "preprod",
+  "skill": "architecture-review",
+  "path": "packs/preprod/architecture-review/SKILL.md",
+  "weak": false,
+  "description": "Review Unity architecture against GDD requirements, ADR consistency, project boundaries, and the pinned Unity version. Use for coverage, conflict, engine, single-GDD, or end-to-end GDD-to-test traceability reviews.",
+  "lines": 93
+ },
+ {
+  "pack": "preprod",
+  "skill": "art-bible",
+  "path": "packs/preprod/art-bible/SKILL.md",
+  "weak": false,
+  "description": "Guided, section-by-section Art Bible authoring. Creates the visual identity specification that gates all asset production. Run after /game-concept is approved and before /map-systems or any GDD authoring begins.",
+  "lines": 249
+ },
+ {
+  "pack": "preprod",
+  "skill": "asset-spec",
+  "path": "packs/preprod/asset-spec/SKILL.md",
+  "weak": false,
+  "description": "Generate per-asset visual specifications and AI generation prompts from GDDs, level docs, or character profiles. Produces structured spec files and updates the master asset manifest. Run after art bible and GDD/level design are approved, before production begins.",
+  "lines": 352
+ },
+ {
+  "pack": "preprod",
+  "skill": "consistency-check",
+  "path": "packs/preprod/consistency-check/SKILL.md",
+  "weak": true,
+  "description": "Detect cross-GDD conflicts in entity stats, item values, formulas, and terminology using the entity registry.",
+  "lines": 308
+ },
+ {
+  "pack": "preprod",
+  "skill": "content-audit",
+  "path": "packs/preprod/content-audit/SKILL.md",
+  "weak": true,
+  "description": "Audit GDD-specified content counts against implemented content. Identifies what's planned vs built.",
+  "lines": 201
+ },
+ {
+  "pack": "preprod",
+  "skill": "create-architecture",
+  "path": "packs/preprod/create-architecture/SKILL.md",
+  "weak": true,
+  "description": "Author the game's master architecture from approved GDDs, ADRs, system boundaries, and pinned engine references.",
+  "lines": 468
+ },
+ {
+  "pack": "preprod",
+  "skill": "create-control-manifest",
+  "path": "packs/preprod/create-control-manifest/SKILL.md",
+  "weak": true,
+  "description": "After architecture is complete, produces a flat actionable rules sheet for programmers — what you must do, what you must never do, per system and per layer. Extracted from all Accepted ADRs, technical preferences, and engine reference docs. More immediately actionable than ADRs (which explain why).",
+  "lines": 288
+ },
+ {
+  "pack": "preprod",
+  "skill": "create-epics",
+  "path": "packs/preprod/create-epics/SKILL.md",
+  "weak": true,
+  "description": "Translate approved GDDs + architecture into epics — one epic per architectural module. Defines scope, governing ADRs, engine risk, and untraced requirements. Does NOT break into stories — run /create-stories [epic-slug] after each epic is created.",
+  "lines": 245
+ },
+ {
+  "pack": "preprod",
+  "skill": "create-stories",
+  "path": "packs/preprod/create-stories/SKILL.md",
+  "weak": false,
+  "description": "Break a single epic into implementable story files. Reads the epic, its GDD, governing ADRs, and control manifest. Each story embeds its GDD requirement TR-ID, ADR guidance, acceptance criteria, story type, and test evidence path. Run after /create-epics for each epic.",
+  "lines": 333
+ },
+ {
+  "pack": "preprod",
+  "skill": "design-review",
+  "path": "packs/preprod/design-review/SKILL.md",
+  "weak": false,
+  "description": "Reviews a game design document for completeness, internal consistency, implementability, and adherence to project design standards. Run this before handing a design document to programmers.",
+  "lines": 268
+ },
+ {
+  "pack": "preprod",
+  "skill": "design-system",
+  "path": "packs/preprod/design-system/SKILL.md",
+  "weak": true,
+  "description": "Collaboratively author or retrofit one Unity game-system GDD with dependency, feasibility, registry, and verification boundaries.",
+  "lines": 125
+ },
+ {
+  "pack": "preprod",
+  "skill": "dev-story",
+  "path": "packs/preprod/dev-story/SKILL.md",
+  "weak": false,
+  "description": "Implement a story from its GDD and ADR context through code, tests, and acceptance-criteria verification. Use after story-readiness.",
+  "lines": 323
+ },
+ {
+  "pack": "preprod",
+  "skill": "estimate",
+  "path": "packs/preprod/estimate/SKILL.md",
+  "weak": true,
+  "description": "Estimates task effort by analyzing complexity, dependencies, historical velocity, and risk factors. Produces a structured estimate with confidence levels.",
+  "lines": 132
+ },
+ {
+  "pack": "preprod",
+  "skill": "game-concept",
+  "path": "packs/preprod/game-concept/SKILL.md",
+  "weak": false,
+  "description": "Guided game concept ideation — from zero idea to a structured game concept document (design/gdd/game-concept.md). Uses professional studio ideation techniques, player psychology frameworks, and structured creative exploration. Use for a whole new game idea; for designing a single feature or change, use superpowers:brainstorming instead.",
+  "lines": 354
+ },
+ {
+  "pack": "preprod",
+  "skill": "gate-check",
+  "path": "packs/preprod/gate-check/SKILL.md",
+  "weak": true,
+  "description": "Validate whether a Unity game project is ready to advance to a named development phase. Produces an evidence-backed PASS, CONCERNS, or FAIL verdict without implementing missing work.",
+  "lines": 59
+ },
+ {
+  "pack": "preprod",
+  "skill": "map-systems",
+  "path": "packs/preprod/map-systems/SKILL.md",
+  "weak": true,
+  "description": "Decompose a game concept into individual systems, map dependencies, prioritize design order, and create the systems index.",
+  "lines": 364
+ },
+ {
+  "pack": "preprod",
+  "skill": "milestone-review",
+  "path": "packs/preprod/milestone-review/SKILL.md",
+  "weak": true,
+  "description": "Generates a comprehensive milestone progress review including feature completeness, quality metrics, risk assessment, and go/no-go recommendation. Use at milestone checkpoints or when evaluating readiness for a milestone deadline.",
+  "lines": 156
+ },
+ {
+  "pack": "preprod",
+  "skill": "onboard",
+  "path": "packs/preprod/onboard/SKILL.md",
+  "weak": true,
+  "description": "Generates a contextual onboarding document for a new contributor or agent joining the project. Summarizes project state, architecture, conventions, and current priorities relevant to the specified role or area.",
+  "lines": 96
+ },
+ {
+  "pack": "preprod",
+  "skill": "propagate-design-change",
+  "path": "packs/preprod/propagate-design-change/SKILL.md",
+  "weak": true,
+  "description": "When a GDD is revised, scans all ADRs and the traceability index to identify which architectural decisions are now potentially stale. Produces a change impact report and guides the user through resolution.",
+  "lines": 239
+ },
+ {
+  "pack": "preprod",
+  "skill": "prototype",
+  "path": "packs/preprod/prototype/SKILL.md",
+  "weak": false,
+  "description": "Concept prototype — validate the core idea is worth designing before writing GDDs. Run right after /game-concept and /setup-engine. Routes to HTML, Engine, or Paper path based on game type. Produces a throwaway build and a PROCEED/PIVOT/KILL verdict.",
+  "lines": 389
+ },
+ {
+  "pack": "preprod",
+  "skill": "qa-plan",
+  "path": "packs/preprod/qa-plan/SKILL.md",
+  "weak": true,
+  "description": "Create a QA plan for a sprint or feature covering automated, integration, visual, manual, smoke, and sign-off testing.",
+  "lines": 278
+ },
+ {
+  "pack": "preprod",
+  "skill": "retrospective",
+  "path": "packs/preprod/retrospective/SKILL.md",
+  "weak": true,
+  "description": "Generates a sprint or milestone retrospective by analyzing completed work, velocity, blockers, and patterns. Produces actionable insights for the next iteration.",
+  "lines": 221
+ },
+ {
+  "pack": "preprod",
+  "skill": "review-all-gdds",
+  "path": "packs/preprod/review-all-gdds/SKILL.md",
+  "weak": false,
+  "description": "Review relationships across Unity game-system GDDs for contradictions, ownership gaps, incompatible formulas, design-holism risks, and cross-system runtime failures. Use after multiple GDDs are approved or revised and before architecture; use design-review for one document's internal completeness.",
+  "lines": 92
+ },
+ {
+  "pack": "preprod",
+  "skill": "scope-check",
+  "path": "packs/preprod/scope-check/SKILL.md",
+  "weak": false,
+  "description": "Analyze a feature or sprint for scope creep by comparing current scope against the original plan. Flags additions, quantifies bloat, and recommends cuts. Use when user says 'any scope creep', 'scope review', 'are we staying in scope'.",
+  "lines": 128
+ },
+ {
+  "pack": "preprod",
+  "skill": "sprint-plan",
+  "path": "packs/preprod/sprint-plan/SKILL.md",
+  "weak": true,
+  "description": "Generates a new sprint plan or updates an existing one based on the current milestone, completed work, and available capacity. Pulls context from production documents and design backlogs.",
+  "lines": 281
+ },
+ {
+  "pack": "preprod",
+  "skill": "sprint-status",
+  "path": "packs/preprod/sprint-status/SKILL.md",
+  "weak": false,
+  "description": "Summarize sprint progress, story status, burndown health, blockers, and emerging risks. Use for sprint status or progress requests.",
+  "lines": 208
+ },
+ {
+  "pack": "preprod",
+  "skill": "story-done",
+  "path": "packs/preprod/story-done/SKILL.md",
+  "weak": true,
+  "description": "End-of-story completion review. Reads the story file, verifies each acceptance criterion against the implementation, checks for GDD/ADR deviations, prompts code review, updates story status to Complete, and surfaces the next ready story from the sprint.",
+  "lines": 459
+ },
+ {
+  "pack": "preprod",
+  "skill": "story-readiness",
+  "path": "packs/preprod/story-readiness/SKILL.md",
+  "weak": true,
+  "description": "Check whether a story has sufficient requirements, ADR and engine guidance, acceptance criteria, and resolved design decisions for implementation.",
+  "lines": 355
+ },
+ {
+  "pack": "preprod",
+  "skill": "ux-design",
+  "path": "packs/preprod/ux-design/SKILL.md",
+  "weak": false,
+  "description": "Author or retrofit Unity game UX specifications for screens, flows, HUDs, and interaction patterns. Use when translating player journeys and GDD UI requirements into implementation-ready design/ux documents; use ux-review for validation-only requests.",
+  "lines": 102
+ },
+ {
+  "pack": "preprod",
+  "skill": "ux-review",
+  "path": "packs/preprod/ux-review/SKILL.md",
+  "weak": true,
+  "description": "Validates a UX spec, HUD design, or interaction pattern library for completeness, accessibility compliance, GDD alignment, and implementation readiness. Produces APPROVED / NEEDS REVISION / MAJOR REVISION NEEDED verdict with specific gaps.",
+  "lines": 263
+ },
+ {
+  "pack": "preprod",
+  "skill": "vertical-slice",
+  "path": "packs/preprod/vertical-slice/SKILL.md",
+  "weak": false,
+  "description": "Pre-Production validation — build a production-quality end-to-end build to confirm the full game loop is achievable before committing to Production. Run after GDDs, architecture, and UX specs are complete. Produces a PROCEED/PIVOT/KILL verdict that gates the Pre-Production → Production transition.",
+  "lines": 359
+ },
+ {
+  "pack": "team",
+  "skill": "team-audio",
+  "path": "packs/team/team-audio/SKILL.md",
+  "weak": true,
+  "description": "Orchestrate audio team: audio-director + sound-designer + technical-artist + gameplay-programmer for full audio pipeline from direction to implementation.",
+  "lines": 145
+ },
+ {
+  "pack": "team",
+  "skill": "team-combat",
+  "path": "packs/team/team-combat/SKILL.md",
+  "weak": true,
+  "description": "Orchestrate the combat team: coordinates game-designer, gameplay-programmer, ai-programmer, technical-artist, sound-designer, and qa-tester to design, implement, and validate a combat feature end-to-end.",
+  "lines": 143
+ },
+ {
+  "pack": "team",
+  "skill": "team-level",
+  "path": "packs/team/team-level/SKILL.md",
+  "weak": true,
+  "description": "Orchestrate level design team: level-designer + narrative-director + world-builder + art-director + systems-designer + qa-tester for complete area/level creation.",
+  "lines": 194
+ },
+ {
+  "pack": "team",
+  "skill": "team-live-ops",
+  "path": "packs/team/team-live-ops/SKILL.md",
+  "weak": true,
+  "description": "Orchestrate the live-ops team for post-launch content planning: coordinates live-ops-designer, economy-designer, analytics-engineer, community-manager, writer, and narrative-director to design and plan a season, event, or live content update.",
+  "lines": 159
+ },
+ {
+  "pack": "team",
+  "skill": "team-narrative",
+  "path": "packs/team/team-narrative/SKILL.md",
+  "weak": true,
+  "description": "Orchestrate the narrative team: coordinates narrative-director, writer, world-builder, and level-designer to create cohesive story content, world lore, and narrative-driven level design.",
+  "lines": 126
+ },
+ {
+  "pack": "team",
+  "skill": "team-polish",
+  "path": "packs/team/team-polish/SKILL.md",
+  "weak": true,
+  "description": "Orchestrate the polish team: coordinates performance-analyst, technical-artist, sound-designer, and qa-tester to optimize, polish, and harden a feature or area for release quality.",
+  "lines": 140
+ },
+ {
+  "pack": "team",
+  "skill": "team-qa",
+  "path": "packs/team/team-qa/SKILL.md",
+  "weak": true,
+  "description": "Coordinate QA planning, test-case preparation, smoke gates, manual execution, bug reporting, and sign-off for a sprint or feature.",
+  "lines": 244
+ },
+ {
+  "pack": "team",
+  "skill": "team-release",
+  "path": "packs/team/team-release/SKILL.md",
+  "weak": true,
+  "description": "Orchestrate the release team: coordinates release-manager, qa-lead, devops-engineer, and producer to execute a release from candidate to deployment.",
+  "lines": 168
+ },
+ {
+  "pack": "team",
+  "skill": "team-ui",
+  "path": "packs/team/team-ui/SKILL.md",
+  "weak": true,
+  "description": "Orchestrate the UI team through the full UX pipeline: from UX spec authoring through visual design, implementation, review, and polish. Integrates with /ux-design, /ux-review, and studio UX templates.",
+  "lines": 186
+ }
+]

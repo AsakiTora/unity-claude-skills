@@ -1,6 +1,6 @@
 ---
 name: onboard
-description: "Generates a contextual onboarding document for a new contributor or agent joining the project. Summarizes project state, architecture, conventions, and current priorities relevant to the specified role or area."
+description: "Generates an onboarding document for a new contributor or agent in a given role or area (programmer, designer, narrative, QA, production): project summary, key directories and files, conventions, current state and sprint, pitfalls and first tasks, saved to production/onboarding/onboard-<role>-<date>.md. Use when someone joins the project and needs orientation. Not for passing a session to another agent (handoff)."
 argument-hint: "[role|area]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write

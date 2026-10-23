@@ -1,6 +1,6 @@
 ---
 name: soak-test
-description: "Generate a soak test protocol for extended play sessions. Defines what to observe, measure, and log during long play sessions to surface slow leaks, fatigue effects, and edge cases that only appear after sustained play. Primarily used in Polish and Release phases."
+description: "Generates a soak (endurance) test protocol for a human to run: timed checkpoints over 30m-4h logging Unity Profiler memory, stability and fun-fatigue observations, plus post-session analysis and a PASS/FAIL verdict, saved to production/qa/soak-test-[date]-[duration].md. Use in Polish/Release or after a leak fix to catch slow leaks, perf drift and fatigue. It does not run the test; for profiling a hotspot use /perf-profile."
 argument-hint: "[duration: 30m | 1h | 2h | 4h] [focus: memory | stability | balance | all]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write

@@ -1,6 +1,6 @@
 ---
 name: quick-design
-description: "Lightweight design spec for small changes — tuning adjustments, minor mechanics, balance tweaks. Skips full GDD authoring when a system GDD already exists or the change is too small to warrant one. Produces a Quick Design Spec that embeds directly into story files."
+description: "Writes a lightweight Quick Design Spec for a small change (tuning, tweak, small addition, or a new small system under about a week of work) against the existing GDD, with acceptance criteria, saved to design/quick-specs/ and optionally patching the GDD. Use for balance tweaks or minor mechanics too small for a full GDD; the spec feeds /story-readiness. For new or cross-system designs, use /design-system."
 argument-hint: "[brief description of the change]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, AskUserQuestion

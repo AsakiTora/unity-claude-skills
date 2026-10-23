@@ -1,6 +1,6 @@
 ---
 name: test-setup
-description: "Scaffold the test framework and CI/CD pipeline for the project's engine. Creates the tests/ directory structure, engine-specific test runner configuration, and GitHub Actions workflow. Run once during Technical Setup phase before the first sprint begins."
+description: "Scaffolds Unity test infrastructure once: Assets/Tests/EditMode and PlayMode folders, tests/README.md, tests/smoke/critical-paths.md, tests/evidence/, and a game-ci GitHub Actions workflow .github/workflows/tests.yml; creates only missing files, `force` skips the already-exists exit. Use during Technical Setup before the first sprint, or when the project has no tests or CI; requires /setup-engine first. Not for writing helper code, use /test-helpers; not for test-first coding, use superpowers:test-driven-development."
 argument-hint: "[force]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Bash, Write

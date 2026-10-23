@@ -1,6 +1,6 @@
 ---
 name: day-one-patch
-description: "Prepare a day-one patch for a game launch. Scopes, prioritises, implements, and QA-gates a focused patch addressing known issues discovered after gold master but before or immediately after public launch. Treats the patch as a mini-sprint with its own QA gate and rollback plan."
+description: "Plans and runs a fix-only day-one patch after gold master: scopes safe P1/P2 and cert fixes (about 4h each max), requires a rollback plan first, delegates fixes and a targeted QA gate to agents, and writes production/releases/day-one-patch-[version].md. Use in Polish or Release stage when known bugs or cert feedback must ship at launch. For one emergency fix on a live build, use /hotfix."
 argument-hint: "[scope: known-bugs | cert-feedback | all]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash, Task, AskUserQuestion

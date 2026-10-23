@@ -1,6 +1,7 @@
 ---
 name: hotfix
-description: "Emergency fix workflow that bypasses normal sprint processes with a full audit trail. Creates hotfix branch, tracks approvals, and ensures the fix is backported correctly."
+description: "Emergency S1/S2 fix workflow outside the sprint: confirms severity, writes a hotfix record to production/hotfixes/, creates a hotfix/ branch, applies the minimal fix, gathers lead-programmer/qa-tester/producer approvals, runs a QA gate and updates the bug file. Use only when the user explicitly runs /hotfix for a critical live or release bug. Not for S3 and lower bugs (normal fix workflow) or for root-cause debugging alone, use superpowers:systematic-debugging."
+disable-model-invocation: true
 argument-hint: "[bug-id or description]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash, Task, AskUserQuestion

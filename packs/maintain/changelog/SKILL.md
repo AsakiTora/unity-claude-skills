@@ -1,6 +1,6 @@
 ---
 name: changelog
-description: "Auto-generates a changelog from git commits, sprint data, and design documents. Produces both internal and player-facing versions."
+description: "Builds a changelog for a version or sprint from git commits since the last tag, sprint reports and GDDs: an internal changelog (commits, owners, metrics) plus a player-facing draft, optionally saved to docs/CHANGELOG.md. Use when asked for a changelog or what changed since the last tag or sprint. For polished public patch notes saved per version, use /patch-notes."
 argument-hint: "[version|sprint-number]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Bash, Write

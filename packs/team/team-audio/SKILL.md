@@ -1,6 +1,6 @@
 ---
 name: team-audio
-description: "Orchestrate audio team: audio-director + sound-designer + technical-artist + gameplay-programmer for full audio pipeline from direction to implementation."
+description: "Multi-agent pipeline producing an audio design doc for a feature or area (design/audio/audio-[feature].md): audio direction, SFX event list with accessibility captions, middleware, bus and memory plan, then audio manager and trigger code. Use when a feature needs audio taken from direction through implementation. For one sound fix, mixer routing or import settings, work directly or use unity:audio-setup-mixers or unity:optimize-audio."
 argument-hint: "[feature or area to design audio for] [--review full|lean|solo]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash, Task, AskUserQuestion, TodoWrite

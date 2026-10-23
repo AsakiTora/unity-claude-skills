@@ -1,6 +1,6 @@
 ---
 name: story-readiness
-description: "Check whether a story has sufficient requirements, ADR and engine guidance, acceptance criteria, and resolved design decisions for implementation."
+description: "Pre-implementation gate for story files: read-only checklist (traced GDD requirement, testable acceptance criteria, ADR Accepted not Proposed, valid TR-ID, current manifest version, story type, test evidence, estimate, dependencies) giving READY, NEEDS WORK or BLOCKED for one file, `sprint` or `all`. Use after /create-stories or before starting a story with /dev-story. Not for closing a finished story (story-done)."
 argument-hint: "[story-file-path or 'all' or 'sprint']"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, AskUserQuestion, Task

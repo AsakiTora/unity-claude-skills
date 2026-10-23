@@ -1,6 +1,6 @@
 ---
 name: create-control-manifest
-description: "After architecture is complete, produces a flat actionable rules sheet for programmers — what you must do, what you must never do, per system and per layer. Extracted from all Accepted ADRs, technical preferences, and engine reference docs. More immediately actionable than ADRs (which explain why)."
+description: "Pipeline step 6 (ADRs -> control manifest): extracts the flat programmer rules sheet docs/architecture/control-manifest.md (required patterns, forbidden approaches, performance guardrails per layer, naming, forbidden APIs) from Accepted ADRs, technical preferences and engine reference docs. Use after /architecture-review passes and ADRs are Accepted, and with `update` whenever ADRs change; stories embed its version date. Comes before /create-epics."
 argument-hint: "[update — regenerate from current ADRs]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Task

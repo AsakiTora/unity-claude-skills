@@ -1,6 +1,6 @@
 ---
 name: tech-debt
-description: "Track, categorize, and prioritize technical debt across the codebase. Scans for debt indicators, maintains a debt register, and recommends repayment scheduling."
+description: "Maintains the technical debt register docs/tech-debt-register.md: `scan` finds TODO/FIXME/HACK, duplication and oversized files, `add` records an item, `prioritize` re-scores by impact, frequency and effort, `report` summarizes trends. Use when the user wants to track, log, rank or review tech debt across the codebase. Not for simplifying a specific implementation or a YAGNI review, use ponytail."
 argument-hint: "[scan|add|prioritize|report]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, AskUserQuestion

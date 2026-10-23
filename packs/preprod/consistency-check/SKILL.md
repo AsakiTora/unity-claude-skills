@@ -1,6 +1,6 @@
 ---
 name: consistency-check
-description: "Detect cross-GDD conflicts in entity stats, item values, formulas, and terminology using the entity registry."
+description: "Grep-based check of all GDDs against design/registry/entities.yaml that flags conflicting entity stats, item values, formulas and constants, offers to fix stale registry entries and logs conflicts to docs/consistency-failures.md. Use after each new GDD, before /review-all-gdds and before /create-architecture, or when asked whether GDDs disagree on a value. Not for design quality or holistic cross-system review (design-review, review-all-gdds)."
 argument-hint: "[full | since-last-review | entity:<name> | item:<name>]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash, AskUserQuestion

@@ -1,6 +1,6 @@
 ---
 name: reverse-document
-description: "Generate design or architecture documents from existing implementation. Works backwards from code/prototypes to create missing planning docs."
+description: "Works backwards from existing code or a prototype to write a missing doc: a GDD section (design), an architecture/ADR-style doc (architecture) or a concept doc (concept), asking the user about intent before drafting and marking the file reverse-documented. Use when a feature was built without a design doc, inherited code is undocumented, or a prototype needs formalising. To record a new technical decision, use /architecture-decision."
 argument-hint: "<type> <path> (e.g., 'design src/gameplay/combat' or 'architecture src/core')"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash

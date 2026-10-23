@@ -1,6 +1,6 @@
 ---
 name: retrospective
-description: "Generates a sprint or milestone retrospective by analyzing completed work, velocity, blockers, and patterns. Produces actionable insights for the next iteration."
+description: "Writes a sprint or milestone retrospective production/retrospectives/retro-<sprint|milestone>-<date>.md: planned vs actual, velocity trend, estimation accuracy, blockers, carryover, TODO/FIXME debt trend, follow-up of past action items and 3-5 new actions, then can start /sprint-plan new. Use at the end of a sprint or milestone. Not for a mid-sprint check (sprint-status) or a go/no-go call (milestone-review)."
 argument-hint: "[sprint-N|milestone-name]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Bash, AskUserQuestion

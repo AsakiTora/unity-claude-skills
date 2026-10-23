@@ -1,6 +1,6 @@
 ---
 name: bug-triage
-description: "Read all open bugs in production/qa/bugs/, re-evaluate priority vs. severity, assign to sprints, surface systemic trends, and produce a triage report. Run at sprint start or when the bug count grows enough to need re-prioritization."
+description: "Re-prioritises the open bug backlog in production/qa/bugs/ by severity (S1-S4) and priority (P1-P4), assigns bugs to the current sprint or backlog, flags systemic hot spots and regressions, and writes production/qa/bug-triage-[date].md. Use at sprint start, after /team-qa files new bugs, or when open bugs pile up (10+). Modes: sprint, full, trend. Not for filing a single bug — use /bug-report."
 argument-hint: "[sprint | full | trend]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit

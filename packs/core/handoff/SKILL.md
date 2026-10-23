@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Compact the current conversation into a handoff document for another agent to pick up.
+description: "Writes a handoff document summarizing the current conversation (state, references to existing specs/plans/commits, suggested skills, sensitive data redacted) to the OS temp directory so a fresh agent or session can continue the work. Use when the user wants to hand off, wrap up for another session, or compact context for the next agent; an optional argument names what the next session will focus on."
 argument-hint: "What will the next session be used for?"
 disable-model-invocation: true
 ---

@@ -1,6 +1,6 @@
 ---
 name: architecture-decision
-description: "Creates an Architecture Decision Record (ADR) documenting a significant technical decision, its context, alternatives considered, and consequences. Every major technical choice should have an ADR."
+description: "Pipeline step 5 (architecture -> ADRs): writes one Architecture Decision Record docs/architecture/adr-NNNN-<slug>.md with engine compatibility, alternatives, consequences and GDD requirements addressed, checked against docs/registry/architecture.yaml; `retrofit <path>` adds missing sections to an old ADR. Use for each required ADR listed by /create-architecture or any significant technical choice. Not for the whole-system blueprint (create-architecture)."
 argument-hint: "[title] [--review full|lean|solo]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Task, AskUserQuestion

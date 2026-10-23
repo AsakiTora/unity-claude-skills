@@ -1,6 +1,6 @@
 ---
 name: playtest-report
-description: "Generates a structured playtest report template or analyzes existing playtest notes into a structured format. Use this to standardize playtest feedback collection and analysis."
+description: "Produces a structured playtest report: a blank template (new) or an analysis of raw playtest notes (analyze <path>) that sorts findings into design, balance, bug and polish buckets and routes each to the next skill, saved to production/qa/playtests/. Use after a playtest session or to standardise playtest feedback. For long-session leak and fatigue testing, use /soak-test."
 argument-hint: "[new|analyze path-to-notes] [--review full|lean|solo]"
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Task, AskUserQuestion

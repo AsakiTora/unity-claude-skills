@@ -1,6 +1,6 @@
 ---
 name: skill-test
-description: "Validate and inventory the Unity-development skill tree with deterministic local checks."
+description: "Runs the deterministic PowerShell validator Test-SkillTree.ps1 over the .claude/skills tree: frontmatter syntax, folder/name match, broken local links and slash-command references, duplicate content, line counts and compatibility drift, optionally writing a JSON inventory or failing on warnings with -Strict. Use when the user wants to validate, lint or inventory the skills, or after editing skills. Not for improving one skill's behavior, use /skill-improve."
 argument-hint: "[-InventoryPath <path>] [-Strict]"
 user-invocable: true
 ---
