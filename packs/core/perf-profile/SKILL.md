@@ -32,7 +32,7 @@ Check for existing performance targets in design docs or CLAUDE.md:
 ## Phase 3: Analyze Codebase
 
 **CPU Profiling Targets:**
-- `_process()` / `Update()` / `Tick()` functions — list all and estimate cost
+- `Update()` / `FixedUpdate()` / `LateUpdate()` methods — list all and estimate cost
 - Nested loops over large collections
 - String operations in hot paths
 - Allocation patterns in per-frame code
@@ -104,10 +104,10 @@ Present significant-effort items and ask the user to choose for each:
 
 - **A) Implement the optimization** (proceed with fix now or schedule it)
 - **B) Reduce feature scope** (run `/scope-check [feature]` to analyze trade-offs)
-- **C) Accept the performance hit and defer to Polish phase** (log as known issue)
+- **C) Accept the performance hit and defer to Polish phase** (noted in the report as a known issue)
 - **D) Escalate to technical-director for an architectural decision** (run `/architecture-decision`)
 
-If multiple items are deferred to Polish (choice C), record them under `### Deferred to Polish`.
+If any items are deferred to Polish (choice C), list them under a `### Deferred to Polish` heading appended to the in-chat report, so the user can carry them into `/sprint-plan update` or their backlog.
 
 This skill is read-only — no files are written. Verdict: **COMPLETE** — performance profile generated.
 

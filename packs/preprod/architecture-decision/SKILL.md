@@ -55,7 +55,10 @@ Enter **retrofit mode**:
      What specific requirement in each GDD does this ADR address?"
    - Append each missing section to the ADR file using the Edit tool.
    - **Never modify any existing section.** Only append or fill absent sections.
+   If no sections are missing, say so and skip to step 6.
 6. After adding all missing sections, update the ADR's `## Date` field if it is absent.
+   If `## Status` is `Proposed`, ask the Step 5b acceptance question and, on yes,
+   change only the Status line to `Accepted`.
 7. Suggest: "Run `/architecture-review` to re-validate coverage now that this ADR
    has its Status and Dependencies fields."
 
@@ -286,6 +289,11 @@ to implement it.]
 ### Key Interfaces
 [API contracts or interface definitions this decision creates]
 
+### Implementation Guidelines
+[Specific guidance for the programmer implementing this decision. State required
+patterns as "must" / "always" rules — `/create-control-manifest` extracts its
+Required Patterns from this section.]
+
 ## Alternatives Considered
 
 ### Alternative 1: [Name]
@@ -388,6 +396,19 @@ If no GDD sync issues:
 If yes to any write option, write the file, creating the directory if needed.
 For option [A] with GDD update: also update the GDD file(s) to use the new names.
 
+5b. **Acceptance** — New ADRs are written as `Proposed`, but `/story-readiness`
+and `/create-control-manifest` only accept ADRs with `Status: Accepted`, and
+`/architecture-review` never changes ADR status. So after the write, use
+`AskUserQuestion`:
+- "ADR-[NNNN] is written as Proposed. Mark it Accepted now?"
+  - [A] Yes — the decision is final; set `## Status` to `Accepted`
+  - [B] Keep Proposed — I'll accept it later (after `/architecture-review` in a fresh session)
+
+If [A]: edit only the `## Status` line to `Accepted`. If [B]: tell the user that
+stories depending on this ADR stay blocked and it is excluded from the control
+manifest until `## Status` is changed to `Accepted` (a one-line edit, or ask
+for it in a later session).
+
 6. **Update Architecture Registry**
 
 Scan the written ADR for new architectural stances that should be registered:
@@ -429,20 +450,21 @@ changing, set the old entry to `status: superseded_by: ADR-[NNNN]` and add the n
 After the ADR is written (and registry optionally updated), close with `AskUserQuestion`.
 
 Before generating the widget:
-1. Read `docs/registry/architecture.yaml` — check if any priority ADRs are still unwritten (look for ADRs flagged in technical-preferences.md or systems-index.md as prerequisites)
-2. Check if all prerequisite ADRs are now written. If yes, include a "Start writing GDDs" option.
-3. List ALL remaining priority ADRs as individual options — not just the next one or two.
+Pipeline order: GDDs → `/create-architecture` → ADRs (this skill) → `/architecture-review` → `/create-control-manifest` → `/create-epics`. GDDs come *before* ADRs; never suggest `/design-system` as the step after ADRs.
+
+1. Read the `## Required ADRs` list in `docs/architecture/architecture.md` (from `/create-architecture`) and scan `docs/architecture/adr-*.md` to find required ADRs still unwritten.
+2. List ALL remaining required ADRs as individual options — not just the next one or two.
+3. If all required ADRs are written, the next step is `/architecture-review` in a fresh session (see notice below), then `/create-control-manifest` once ADRs are Accepted.
 
 Widget format:
 ```
 ADR-[NNNN] written and registry updated. What would you like to do next?
-[1] Write [next-priority-adr-name] — [brief description from prerequisites list]
-[2] Write [another-priority-adr] — [brief description]  (include ALL remaining ones)
-[N] Start writing GDDs — run `/design-system [first-undesigned-system]` (only show if all prerequisite ADRs are written)
-[N+1] Stop here for this session
+[1] Write [next-required-adr-name] — [brief description from the Required ADRs list]
+[2] Write [another-required-adr] — [brief description]  (include ALL remaining ones)
+[N] Stop here for this session
 ```
 
-If there are no remaining priority ADRs and no undesigned GDD systems, offer only "Stop here" and suggest running `/architecture-review` in a fresh session.
+If there are no remaining required ADRs, offer only "Stop here" and state the next steps: `/architecture-review` in a fresh session, then `/create-control-manifest`, then `/create-epics`. If an ADR revealed a system with no GDD, flag it as an upstream gap (`/design-system [system]`, then `/create-architecture` update) rather than a next step.
 
 **Always include this fixed notice in the closing output (do NOT omit it):**
 
@@ -453,4 +475,8 @@ If there are no remaining priority ADRs and no undesigned GDD systems, offer onl
 > The reviewing agent must be independent of the authoring context to give an unbiased
 > assessment. Running it here would invalidate the review.
 
-Update any stories that were `Status: Blocked` pending this ADR to `Status: Ready`.
+**Blocked stories**: Only if this ADR is now `Accepted`, Grep `production/epics/**/story-*.md`
+for stories with `Status: Blocked` that reference this ADR. List them (path, title, blocking
+reason) and ask via `AskUserQuestion` which, if any, to change to `Status: Ready` — a story may
+still be blocked by something else. Never change a story's status without that approval. If the
+ADR is still `Proposed`, leave those stories Blocked.

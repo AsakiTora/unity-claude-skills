@@ -44,8 +44,9 @@ Store the resolved mode for use in all subsequent phases.
 Use the Task tool to spawn each team member as a subagent:
 - `subagent_type: audio-director` — Sonic identity, emotional tone, audio palette
 - `subagent_type: sound-designer` — SFX specifications, audio events, mixing groups
+- `subagent_type: accessibility-specialist` — Audio accessibility: visual alternatives, captions, sensitivity review
 - `subagent_type: technical-artist` — Audio middleware, bus structure, memory budgets
-- `subagent_type: [primary engine specialist]` — Validate audio integration patterns for the engine
+- `subagent_type: unity-specialist` — Validate audio integration patterns for Unity (primary engine specialist)
 - `subagent_type: gameplay-programmer` — Audio manager, gameplay triggers, adaptive music
 
 Always provide full context in each agent's prompt (feature description, existing audio assets, design doc references).
@@ -83,7 +84,7 @@ Spawn the `technical-artist` agent to:
 - Plan streaming vs preloaded asset strategy
 - Design any audio-reactive visual effects
 
-Spawn the **primary engine specialist** in parallel (from `.claude/docs/technical-preferences.md` Engine Specialists) to validate the integration approach:
+Spawn the **primary engine specialist** (`unity-specialist`) in parallel (from `.claude/docs/technical-preferences.md` Engine Specialists) to validate the integration approach:
 - Is the proposed audio middleware integration idiomatic for the engine? (e.g., Unity's Audio Mixer vs FMOD or Wwise)
 - Any engine-specific audio node/component patterns that should be used?
 - Known audio system changes in the pinned engine version that affect the integration plan?
@@ -139,7 +140,7 @@ If any spawned agent (via Task) returns BLOCKED, errors, or cannot complete:
 4. **Always produce a partial report** — output whatever was completed. Never discard work because one agent blocked.
 
 Common blockers:
-- Input file missing (story not found, GDD absent) → redirect to the skill that creates it
-- ADR status is Proposed → do not implement; run `/architecture-decision` first
-- Scope too large → split into two stories via `/create-stories`
-- Conflicting instructions between ADR and story → surface the conflict, do not guess
+- GDD for the feature missing (nothing in `design/gdd/`) → run `/quick-design` or `/design-system` first; audio direction needs a feature to serve
+- Gameplay state communicated by audio alone (critical accessibility gap) → resolve with sound-designer before Step 3, or log it explicitly as a known gap
+- Middleware choice not decided (Unity Audio Mixer vs FMOD/Wwise) → surface to the user; do not let technical-artist and unity-specialist plan for different stacks
+- Audio memory budget not defined in `.claude/docs/technical-preferences.md` → ask the user for a target before Step 3 finalises the plan

@@ -19,15 +19,14 @@ If no version is provided, ask the user before proceeding.
 
 ## Phase 2: Gather Change Data
 
-- Read the internal changelog at `production/releases/[version]/changelog.md` if it exists
-- Also check `docs/CHANGELOG.md` for the relevant version entry
+- Read the internal changelog entry for this version in `docs/CHANGELOG.md` (written by `/changelog`)
 - Run `git log` between the previous release tag and current tag/HEAD as a fallback
 - Read sprint retrospectives in `production/sprints/` for context
 - Read any balance change documents in `design/balance/`
 - Read bug fix records from QA if available
 
-**If no changelog data is available** (neither `production/releases/[version]/changelog.md`
-nor a `docs/CHANGELOG.md` entry for this version exists, and git log is empty or unavailable):
+**If no changelog data is available** (no `docs/CHANGELOG.md` entry for this version
+exists, and git log is empty or unavailable):
 
 > "No changelog data found for [version]. Run `/changelog [version]` first to generate the
 > internal changelog, then re-run `/patch-notes [version]`."

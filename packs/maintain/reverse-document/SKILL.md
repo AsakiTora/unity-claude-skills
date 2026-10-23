@@ -5,7 +5,7 @@ argument-hint: "<type> <path> (e.g., 'design src/gameplay/combat' or 'architectu
 user-invocable: true
 allowed-tools: Read, Glob, Grep, Write, Edit, Bash
 model: sonnet
-# Read-only diagnostic skill — no specialist agent delegation needed
+# Writes one doc (after approval) — no specialist agent delegation needed
 ---
 
 # Reverse Documentation
@@ -84,7 +84,7 @@ appropriate design or architecture documentation. Use this when:
   - Testability (mock dependencies)?
   - Decoupling (reduce hard references)?
   - Or inherited from existing code?"
-- "I see manual memory management instead of smart pointers. Performance requirement, or legacy?"
+- "I see a hand-rolled object pool instead of `Instantiate`/`Destroy` (or `UnityEngine.Pool.ObjectPool<T>`). GC/performance requirement, or legacy?"
 
 **Concept questions**:
 - "The prototype emphasizes stealth over combat. Is that the intended pillar?"
@@ -119,13 +119,13 @@ Wait for user to clarify intent before drafting.
 
 ## Phase 5: Draft Document Using Template
 
-Based on type, use appropriate template:
+Based on type, read the appropriate template from `.claude/docs/templates/`:
 
 | Type | Template | Output Path |
 |------|----------|-------------|
-| `design` | `templates/design-doc-from-implementation.md` | `design/gdd/[system-name].md` |
-| `architecture` | `templates/architecture-doc-from-code.md` | `docs/architecture/[decision-name].md` |
-| `concept` | `templates/concept-doc-from-prototype.md` | `prototypes/[name]/CONCEPT.md` or `design/concepts/[name].md` |
+| `design` | `.claude/docs/templates/design-doc-from-implementation.md` | `design/gdd/[system-name].md` |
+| `architecture` | `.claude/docs/templates/architecture-doc-from-code.md` | `docs/architecture/[decision-name].md` |
+| `concept` | `.claude/docs/templates/concept-doc-from-prototype.md` | `prototypes/[name]/CONCEPT.md` or `design/concepts/[name].md` |
 
 **Draft structure**:
 - Capture **what exists** (mechanics, patterns, implementation)
@@ -197,6 +197,8 @@ Would you like me to tackle any of these now?
 ---
 
 ## Template Selection Logic
+
+All templates below live in `.claude/docs/templates/`.
 
 | If analyzing... | Use template... | Because... |
 |----------------|-----------------|------------|

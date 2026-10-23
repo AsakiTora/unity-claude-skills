@@ -7,7 +7,10 @@ allowed-tools: Read, Glob, Grep, Write, Edit, Bash, Task, AskUserQuestion, TodoW
 model: sonnet
 ---
 
-When this skill is invoked:
+If no argument is provided, output usage guidance and exit without spawning any agents:
+> Usage: `/team-level [level name or area]` — specify the level or area to design (e.g., `tutorial`, `forest dungeon`, `hub town`, `final boss arena`). Do not use `AskUserQuestion` here; output the guidance directly.
+
+When this skill is invoked with an argument, orchestrate the level design team through a structured pipeline.
 
 **Decision Points:** At each step transition, use `AskUserQuestion` to present
 the user with the subagent's proposals as selectable options. Write the agent's
@@ -188,7 +191,7 @@ If any spawned agent (via Task) returns BLOCKED, errors, or cannot complete:
 4. **Always produce a partial report** — output whatever was completed. Never discard work because one agent blocked.
 
 Common blockers:
-- Input file missing (story not found, GDD absent) → redirect to the skill that creates it
-- ADR status is Proposed → do not implement; run `/architecture-decision` first
-- Scope too large → split into two stories via `/create-stories`
-- Conflicting instructions between ADR and story → surface the conflict, do not guess
+- Game concept or pillars missing (`design/gdd/game-concept.md` absent) → run `/game-concept` first
+- No art bible to anchor visual direction → run `/art-bible` first, or proceed with the art-director's targets marked provisional
+- Adjacent area not yet designed → mark the connection UNRESOLVED or run `/team-level [area-name]` first; do not invent it
+- Layout contradicts Step 1 narrative or visual targets → surface the conflict to the user, do not guess

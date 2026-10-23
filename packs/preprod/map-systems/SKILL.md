@@ -290,15 +290,19 @@ The `/design-system` skill handles the full GDD authoring process:
 - Cross-references existing docs to prevent contradictions
 - Routes to specialist agents for domain expertise
 - Writes each section to file as soon as it's approved
-- Runs `/design-review` when complete
-- Updates the systems index
+- Runs a self-check of the finished GDD (no placeholders, testable acceptance criteria)
+- Updates the entity registry and the systems index (each with approval)
+- Does **not** run `/design-review` — the independent review must happen outside the
+  authoring task. `/design-review design/gdd/[system].md` in a fresh session is the
+  separate next step, followed by `/consistency-check`
 
 **Do not duplicate the /design-system workflow here.** This skill owns the systems
 *index*; `/design-system` owns individual system *GDDs*.
 
 ### Step 6c: Loop or Stop
 
-After `/design-system` completes, use `AskUserQuestion`:
+After `/design-system` completes, remind the user that the GDD still needs
+`/design-review design/gdd/[system].md` in a fresh session, then use `AskUserQuestion`:
 - "Continue to the next system ([next system name])?"
 - "Pick a different system?"
 - "Stop here for this session?"

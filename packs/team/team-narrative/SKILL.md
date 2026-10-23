@@ -98,10 +98,10 @@ If any spawned agent (via Task) returns BLOCKED, errors, or cannot complete:
 4. **Always produce a partial report** — output whatever was completed. Never discard work because one agent blocked.
 
 Common blockers:
-- Input file missing (story not found, GDD absent) → redirect to the skill that creates it
-- ADR status is Proposed → do not implement; run `/architecture-decision` first
-- Scope too large → split into two stories via `/create-stories`
-- Conflicting instructions between ADR and story → surface the conflict, do not guess
+- Game concept or existing lore missing (`design/gdd/game-concept.md`, `design/narrative/` absent) → run `/game-concept` first, or have world-builder establish the baseline lore before Phase 2
+- New content contradicts existing canon → surface the contradiction to the user with both sources, do not guess which is canon
+- Character voice profiles missing → have narrative-director define them in Phase 1 before the writer drafts dialogue
+- No level exists yet for Phase 3 triggers → run `/team-level [area]` first, or skip Phase 3 and note the gap in the report
 
 ## File Write Protocol
 

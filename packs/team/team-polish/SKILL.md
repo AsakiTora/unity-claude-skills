@@ -49,7 +49,7 @@ Use the Task tool to spawn each team member as a subagent:
 - `subagent_type: tools-programmer` — Content pipeline and editor tool verification
 - `subagent_type: qa-tester` — Edge case testing, regression testing, soak testing
 
-Always provide full context in each agent's prompt (target feature/area, performance budgets, known issues). Launch independent agents in parallel where the pipeline allows it (e.g., Phases 3 and 4 can run simultaneously).
+Always provide full context in each agent's prompt (target feature/area, performance budgets, known issues). Launch independent agents in parallel where the pipeline allows it (e.g., after Phase 1, Phases 2, 3 and 4 run simultaneously; Phase 5 waits for all three).
 
 ## Pipeline
 
@@ -74,7 +74,7 @@ If Phase 1 identified engine-level root causes (rendering pipeline, resource loa
 - Fix allocation pressure in core loops
 - Output: engine-level fixes with profiler validation
 
-### Phase 3: Visual Polish (parallel with Phase 2)
+### Phase 3: Visual Polish (parallel with Phases 2 and 4)
 Delegate to **technical-artist**:
 - Review VFX for quality and consistency with art bible
 - Optimize particle systems and shader effects
@@ -82,7 +82,7 @@ Delegate to **technical-artist**:
 - Ensure effects degrade gracefully on lower settings
 - Output: polished visual effects
 
-### Phase 4: Audio Polish (parallel with Phase 2)
+### Phase 4: Audio Polish (parallel with Phases 2 and 3)
 Delegate to **sound-designer**:
 - Review audio events for completeness (are any actions missing sound feedback?)
 - Check audio mix levels — nothing too loud or too quiet relative to the mix
@@ -118,10 +118,10 @@ If any spawned agent (via Task) returns BLOCKED, errors, or cannot complete:
 4. **Always produce a partial report** — output whatever was completed. Never discard work because one agent blocked.
 
 Common blockers:
-- Input file missing (story not found, GDD absent) → redirect to the skill that creates it
-- ADR status is Proposed → do not implement; run `/architecture-decision` first
-- Scope too large → split into two stories via `/create-stories`
-- Conflicting instructions between ADR and story → surface the conflict, do not guess
+- Performance budgets not defined in `.claude/docs/technical-preferences.md` → ask the user for frame-time and memory targets before Phase 1; without them there is nothing to measure against
+- Cannot profile (no runnable build, no target hardware) → stop at Phase 1 and report; do not optimise blind
+- An optimisation changes gameplay behaviour → revert it and surface to the user, do not trade feel for frames silently
+- Polish uncovers a design problem rather than a polish issue → log it and route to `/quick-design` instead of redesigning here
 
 ## File Write Protocol
 

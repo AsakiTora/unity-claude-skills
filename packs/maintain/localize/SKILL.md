@@ -298,8 +298,10 @@ Read `.claude/docs/technical-preferences.md` to determine the engine. Then check
 - Do any text-in-image assets exist that require RTL versions?
 
 Grep patterns to check:
-- Engine-specific RTL flags in scene/prefab files
-- Any `HBoxContainer`, `LinearLayout`, `HorizontalBox` nodes — verify layout_direction settings
+- RTL flags in scene/prefab files (e.g. TextMeshPro `m_isRightToLeft` / `isRightToLeftText`)
+- Any uGUI `HorizontalLayoutGroup` components (`.prefab`/`.unity`) — verify child order / `reverseArrangement` is mirrored for RTL
+- Any UI Toolkit `flex-direction: row` in `.uss` files — verify an RTL variant uses `row-reverse`
+- Hardcoded left alignment — `TextAlignmentOptions.Left` / `TopLeft` (TMP), `TextAnchor.*Left` (uGUI), `-unity-text-align: *-left` (USS)
 - String concatenation with `+` near dialogue or UI code
 
 Report findings. Flag BLOCKING issues (content unreadable without fix) vs ADVISORY (cosmetic improvements).
@@ -364,7 +366,7 @@ When `extract` mode finds new or modified strings and `freeze-status.md` shows S
 ## Phase 2J: QA Mode
 
 Localization QA is a dedicated pass that runs after translations are delivered but
-before any locale ships. This is not the same as `/validate` (which checks completeness)
+before any locale ships. This is not the same as `/localize validate` (which checks completeness)
 — this is a structured playthrough-based quality check.
 
 Spawn `localization-lead` via Task with:

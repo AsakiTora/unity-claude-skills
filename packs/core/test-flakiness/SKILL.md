@@ -108,10 +108,11 @@ For each flaky test, classify the likely cause:
 | **Resource leak** | Fails more often later in a test run | Destroy spawned GameObjects and assets in `[TearDown]` / `[UnityTearDown]` |
 | **External state** | Fails when a file, scene, or global exists from a prior test | Isolate test from file system; use in-memory mocks |
 | **Floating point** | Fails on comparisons like `== 0.5` | Use epsilon comparison (`Assert.AreEqual(expected, actual, delta)`, `Mathf.Approximately`) |
-| **Scene/prefab load race** | Fails when scenes are not yet ready | Await one frame after instantiation; use `await get_tree().process_frame` |
+| **Scene/prefab load race** | Fails when scenes are not yet ready | In a `[UnityTest]`, `yield return null` after instantiation, or `yield return new WaitUntil(() => ready)` after `SceneManager.LoadSceneAsync` |
 
-Use Grep to check the test file for timing calls, randf, global state access,
-or equality comparisons on floats to narrow down the cause.
+Use Grep to check the test file for timing calls (`WaitForSeconds`, `Time.time`),
+`Random.Range` / `Random.value` without `Random.InitState`, static/global state
+access, or `==` comparisons on floats to narrow down the cause.
 
 ---
 
@@ -120,8 +121,8 @@ or equality comparisons on floats to narrow down the cause.
 For each flaky test:
 
 **Quarantine (High flakiness):**
-> "Quarantine this test immediately. Disable it in CI by adding
-> `@pytest.mark.skip` / `[Ignore]` / `GdUnitSkip` annotation. Log it in
+> "Quarantine this test immediately. Disable it in CI by adding an NUnit
+> `[Ignore("Flaky: [cause] - see regression-suite.md")]` attribute. Log it in
 > `tests/regression-suite.md` quarantine section. The test is now opt-in only.
 > Fix the root cause before removing quarantine."
 
@@ -181,10 +182,11 @@ engine-specific fix snippets.
 
 After writing:
 
-- For each quarantined test: "Add the engine-specific skip annotation to
+- For each quarantined test: "Add `[Ignore("reason")]` to
   disable this test in CI. Re-enable after the root cause is fixed."
 - For fix-eligible tests: "The fix for [test] is straightforward —
-  change the equality comparison on line [N] to use `is_equal_approx`."
+  change the equality comparison on line [N] to
+  `Assert.AreEqual(expected, actual, delta)` (or `Mathf.Approximately`)."
 - Summary: "Once all quarantine annotations are applied, CI should run green.
   Schedule fix work for the [N] quarantined tests before the release gate."
 

@@ -57,14 +57,17 @@ Based on the engine detected and the existing state, present a plan:
 
 I will create the following (skipping any that already exist):
 
-tests/
-  unit/           — Isolated unit tests for formulas, state, and logic
-  integration/    — Cross-system tests and save/load round-trips
+Assets/Tests/
+  EditMode/       — Isolated unit tests for formulas, state, and logic
+    EditModeTests.asmdef
+    README.md
+  PlayMode/       — Cross-system tests, scene tests and save/load round-trips
+    PlayModeTests.asmdef
+    README.md
+tests/            — Non-code QA records only
   smoke/          — Critical path test list (15-minute manual gate)
   evidence/       — Screenshot and manual test sign-off records
   README.md       — Test framework documentation
-
-[Engine-specific files — see per-engine details below]
 
 .github/workflows/tests.yml  — CI: run tests on every push to main
 
@@ -150,6 +153,60 @@ Integration tests that run in a real game scene.
 Use for cross-system interactions, physics, and coroutines.
 Assembly definition required: `Assets/Tests/PlayMode/PlayModeTests.asmdef`
 ```
+
+Create `Assets/Tests/EditMode/EditModeTests.asmdef` (Editor-only test assembly):
+```json
+{
+    "name": "EditModeTests",
+    "rootNamespace": "",
+    "references": [
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
+```
+
+Create `Assets/Tests/PlayMode/PlayModeTests.asmdef` (all platforms):
+```json
+{
+    "name": "PlayModeTests",
+    "rootNamespace": "",
+    "references": [
+        "UnityEngine.TestRunner"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
+```
+
+When the game code lives in its own assembly definition, add that assembly's
+name to each test `.asmdef`'s `references` array so the tests can see it.
 
 Note in the README: **Enabling Unity Test Framework**
 ```
@@ -260,8 +317,10 @@ Test infrastructure created for [engine].
 
 Files created:
 - tests/README.md
-- Assets/Tests/EditMode/ (directory)
-- Assets/Tests/PlayMode/ (directory)
+- Assets/Tests/EditMode/README.md
+- Assets/Tests/EditMode/EditModeTests.asmdef
+- Assets/Tests/PlayMode/README.md
+- Assets/Tests/PlayMode/PlayModeTests.asmdef
 - tests/smoke/critical-paths.md
 - tests/evidence/ (directory)
 [engine-specific files]
@@ -275,7 +334,7 @@ Next steps:
 4. `/smoke-check` before every QA hand-off
 
 Gate note: /gate-check Technical Setup → Pre-Production now requires:
-- tests/ directory with unit/ and integration/ subdirectories
+- Assets/Tests/EditMode/ and Assets/Tests/PlayMode/ with their test .asmdef files
 - .github/workflows/tests.yml
 - At least one example test file
 Run /test-setup and write one example test before advancing.

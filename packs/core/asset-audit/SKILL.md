@@ -38,7 +38,13 @@ Scan the target asset directory using Glob:
 - Audio: Correct sample rate, format (OGG for SFX, OGG/MP3 for music), within duration limits
 - Data: Valid JSON/YAML, schema-compliant
 
-**Orphaned assets:** Search code for references to each asset file. Flag any with no references.
+**Orphaned assets:** Unity references assets by GUID, not by file name, so a file-name search of code reports false orphans. For each asset:
+1. Read its GUID from the `guid:` line of the sibling `[asset].meta` file.
+2. Grep for `guid: <GUID>` across serialized files: `*.unity`, `*.prefab`, `*.asset`, `*.mat`, `*.controller`, `*.overrideController`, `*.anim`, `*.spriteatlas`, `*.playable`, `*.mixer`, `*.shadergraph`, `*.uss`, `*.uxml` and other `.meta` files (e.g. sprite atlases or importer references).
+3. Treat as referenced (never orphaned) any asset that lives under a `Resources/` or `StreamingAssets/` folder, or that is listed in an Addressables group (grep `Assets/AddressableAssetsData/**/*.asset` for its GUID), since these are loaded by path or address at runtime.
+4. Also grep code for the asset's file name or path (e.g. `Resources.Load("...")`, Addressables keys) as a secondary signal.
+
+Flag only assets with no GUID reference and no runtime-load exemption. Note in the report that assets referenced only from scenes not in Build Settings may still be effectively unused.
 
 **Missing assets:** Search code for asset references and verify the files exist.
 
@@ -70,7 +76,7 @@ Scan the target asset directory using Glob:
 | File | Expected Format | Actual Format |
 |------|----------------|---------------|
 
-## Orphaned Assets (no code references found)
+## Orphaned Assets (no GUID references found)
 | File | Last Modified | Size | Recommendation |
 |------|-------------|------|---------------|
 

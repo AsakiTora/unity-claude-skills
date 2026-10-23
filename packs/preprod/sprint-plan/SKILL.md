@@ -38,8 +38,16 @@ See `.claude/docs/director-gates.md` for the full check pattern.
 2. **Read the previous sprint** (if any) from `production/sprints/` to
    understand velocity and carryover.
 
-3. **Scan design documents** in `design/gdd/` for features tagged as ready
-   for implementation.
+3. **Read story files** from `/create-stories`: Glob `production/epics/*/story-*.md`
+   and read each story's title, `Status`, estimate, dependencies and acceptance
+   criteria. Sprint tasks are these stories — each task row and each
+   `sprint-status.yaml` entry references its story file path. Prefer stories with
+   `Status: Ready`; list `Blocked` stories separately with their blocker.
+   **Fallback — only if no story files exist:** scan `design/gdd/` for features
+   tagged as ready for implementation, build inline tasks from them, and flag
+   prominently: "No story files found — run `/create-epics` and `/create-stories`
+   first; these GDD-derived tasks have no story file, so `/story-readiness`,
+   `/dev-story` and `/story-done` cannot track them."
 
 4. **Check the risk register** at `production/risk-register/`.
 
@@ -65,16 +73,16 @@ For `new`:
 ## Tasks
 
 ### Must Have (Critical Path)
-| ID | Task | Agent/Owner | Est. Days | Dependencies | Acceptance Criteria |
-|----|------|-------------|-----------|-------------|-------------------|
+| ID | Task | Story File | Agent/Owner | Est. Days | Dependencies | Acceptance Criteria |
+|----|------|------------|-------------|-----------|-------------|-------------------|
 
 ### Should Have
-| ID | Task | Agent/Owner | Est. Days | Dependencies | Acceptance Criteria |
-|----|------|-------------|-----------|-------------|-------------------|
+| ID | Task | Story File | Agent/Owner | Est. Days | Dependencies | Acceptance Criteria |
+|----|------|------------|-------------|-----------|-------------|-------------------|
 
 ### Nice to Have
-| ID | Task | Agent/Owner | Est. Days | Dependencies | Acceptance Criteria |
-|----|------|-------------|-----------|-------------|-------------------|
+| ID | Task | Story File | Agent/Owner | Est. Days | Dependencies | Acceptance Criteria |
+|----|------|------------|-------------|-----------|-------------|-------------------|
 
 ## Carryover from Previous Sprint
 | Task | Reason | New Estimate |
@@ -114,36 +122,10 @@ Note: `update` mode does not reset story statuses. Stories already marked `in-pr
 
 For `status`:
 
-**Generate a status report**:
-
-```markdown
-# Sprint [N] Status -- [Date]
-
-## Progress: [X/Y tasks complete] ([Z%])
-
-### Completed
-| Task | Completed By | Notes |
-|------|-------------|-------|
-
-### In Progress
-| Task | Owner | % Done | Blockers |
-|------|-------|--------|----------|
-
-### Not Started
-| Task | Owner | At Risk? | Notes |
-|------|-------|----------|-------|
-
-### Blocked
-| Task | Blocker | Owner of Blocker | ETA |
-|------|---------|-----------------|-----|
-
-## Burndown Assessment
-[On track / Behind / Ahead]
-[If behind: What is being cut or deferred]
-
-## Emerging Risks
-- [Any new risks identified this sprint]
-```
+Sprint progress reporting is owned by `/sprint-status`. Do not generate a report
+here and do not run the review-mode prompt or any gate. Tell the user:
+"Sprint progress is reported by `/sprint-status` — run `/sprint-status [sprint-number]`
+(or with no argument for the current sprint)." Then stop.
 
 ---
 
@@ -179,7 +161,7 @@ updated: "[YYYY-MM-DD]"
 stories:
   - id: "[epic-story, e.g. 1-1]"
     name: "[story name]"
-    file: "[production/stories/path.md]"
+    file: "[production/epics/epic-slug/story-NNN-slug.md, or empty for a GDD-fallback inline task]"
     priority: must-have        # must-have | should-have | nice-to-have
     status: ready-for-dev      # backlog | ready-for-dev | in-progress | review | done | blocked
     owner: ""

@@ -9,7 +9,7 @@ model: sonnet
 
 # Guided Onboarding
 
-This skill writes one file: `production/review-mode.txt` (review mode config set in Phase 3b).
+This skill writes two files: `production/stage.txt` (initial stage, set in Phase 3b) and `production/review-mode.txt` (review mode config, set in Phase 3c).
 
 This skill is the entry point for new users. It does NOT assume you have a game idea, an engine preference, or any prior experience. It asks first, then routes you to the right workflow.
 
@@ -167,7 +167,7 @@ The user needs creative exploration before anything else.
 
 ---
 
-## Phase 3c: Write Initial Stage File
+## Phase 3b: Write Initial Stage File
 
 After confirming the starting path (and before asking about review mode), write the initial stage to `production/stage.txt`. Create the `production/` directory if it does not exist.
 
@@ -183,7 +183,7 @@ Say: "I've set `production/stage.txt` to `[stage]` — this anchors your status 
 
 ---
 
-## Phase 3b: Set Review Mode
+## Phase 3c: Set Review Mode
 
 Check if `production/review-mode.txt` already exists.
 

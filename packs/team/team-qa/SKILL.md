@@ -169,7 +169,7 @@ After collecting all results, summarize:
 
 ### Phase 6: QA Sign-Off Report
 
-Spawn `qa-lead` via Task to produce the sign-off report using all results from Phases 4–6.
+Spawn `qa-lead` via Task to produce the sign-off report using all results from Phases 2–5 (strategy and smoke check, test cases, manual QA results and bugs filed).
 
 The sign-off report format:
 
@@ -223,10 +223,10 @@ If any spawned agent (via Task) returns BLOCKED, errors, or cannot complete:
 4. **Always produce a partial report** — output whatever was completed. Never discard work because one agent blocked.
 
 Common blockers:
-- Input file missing (story not found, GDD absent) → redirect to the skill that creates it
-- ADR status is Proposed → do not implement; run `/architecture-decision` first
-- Scope too large → split into two stories via `/create-stories`
-- Conflicting instructions between ADR and story → surface the conflict, do not guess
+- No sprint or stories found for the argument → run `/sprint-status` or `/create-stories` first
+- Story has no acceptance criteria → cannot write test cases; send it back via `/story-readiness`
+- No smoke check report → run `/smoke-check sprint` before QA (a FAIL report stops the cycle at Phase 2)
+- Build unavailable or crashes on launch → mark affected stories BLOCKED; do not record PASS without running the build
 
 ## Output
 
@@ -240,5 +240,5 @@ Verdict: **BLOCKED** — smoke check failed or critical blocker prevented cycle 
 After the final phase completes (sign-off report written or BLOCKED verdict reached), silently append to `production/session-state/active.md`:
 
 ```
-<!-- QA RUN: [date] | Sprint: [sprint identifier or "ad-hoc"] | Verdict: [PASS/FAIL/CONCERNS] | Report: production/qa/qa-[date].md -->
+<!-- QA RUN: [date] | Sprint: [sprint identifier or "ad-hoc"] | Verdict: [APPROVED/APPROVED WITH CONDITIONS/NOT APPROVED/BLOCKED] | Report: production/qa/qa-signoff-[sprint]-[date].md -->
 ```

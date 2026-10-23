@@ -87,7 +87,7 @@ Delegate (can run in parallel with Phase 3 if resources available):
 
 ### Phase 5: Go/No-Go
 Delegate to **producer**:
-- Collect sign-off from: qa-lead, release-manager, devops-engineer, security-engineer (if spawned in Phase 3), network-programmer (if spawned in Phase 3), and technical-director
+- Collect sign-off from: qa-lead, release-manager, devops-engineer, security-engineer (if spawned in Phase 3), and network-programmer (if spawned in Phase 3), plus the Phase 4 localization, performance and analytics sign-off
 - Evaluate any open issues — are they blocking or can they ship?
 - Make the go/no-go call
 - Output: release decision with rationale
@@ -143,10 +143,10 @@ If any spawned agent (via Task) returns BLOCKED, errors, or cannot complete:
 4. **Always produce a partial report** — output whatever was completed. Never discard work because one agent blocked.
 
 Common blockers:
-- Input file missing (story not found, GDD absent) → redirect to the skill that creates it
-- ADR status is Proposed → do not implement; run `/architecture-decision` first
-- Scope too large → split into two stories via `/create-stories`
-- Conflicting instructions between ADR and story → surface the conflict, do not guess
+- No QA sign-off for the release scope → run `/team-qa` first; an S1/S2 bug open blocks the quality gate
+- Release build fails or is not reproducible on a target platform → stop at Phase 3; fix the pipeline before go/no-go
+- No previous release tag (changelog has no baseline) → confirm the commit range with the user before running `/changelog`
+- A sign-off agent is unavailable (e.g. no localization-lead) → record the gap in the go/no-go input; do not report it as signed off
 
 ## File Write Protocol
 

@@ -144,9 +144,9 @@ Số skill cuối cùng: core 31, maintain 13, preprod 32, team 9 (tổng 85). B
 
 - **Dọn Godot/Unreal (lần 2)**: ví dụ trong rules chuyển sang C# (`engine-code`, `gameplay-code`, `test-standards`, `shader-code`); `smoke-check` chạy test Unity bằng batchmode; template tài liệu, agent `qa-tester`, hook `detect-gaps` và statusline quét `Assets/**/*.cs`; sửa lỗi mã hoá ký tự (mojibake) trong 10 file rule.
 
-## 8. Lỗi nội dung skill còn tồn đọng (phát hiện khi viết lại mô tả, 2026-10-23)
+## 8. Lỗi nội dung skill (phát hiện khi viết lại mô tả, 2026-10-23)
 
-Chưa sửa. Không tính các chỗ chỉ do đường dẫn `src/`, `assets/`, `tests/` (đã quyết định giữ nguyên).
+**Phần "Sai logic / mâu thuẫn" đã sửa hết** (2026-10-23), trừ `team-live-ops` vốn không có mục "Common blockers"; `team-combat` và `team-ui` giữ nguyên vì danh sách cũ phù hợp. Phần "Trùng lặp" chưa xử lý. Không tính các chỗ chỉ do đường dẫn `src/`, `assets/`, `tests/` (đã quyết định giữ nguyên).
 
 **Sai logic / mâu thuẫn**
 - `architecture-decision`: bước cuối gợi ý viết GDD sau ADR (ngược pipeline); tự chuyển story Blocked → Ready không hỏi; ADR mới luôn là Proposed nhưng không bước nào chuyển sang Accepted, trong khi `story-readiness` và `create-control-manifest` đòi Accepted.

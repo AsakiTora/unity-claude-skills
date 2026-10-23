@@ -153,7 +153,7 @@ Read the system's GDD to extract:
 - Formula variables and their bounds
 - Common test scenarios mentioned in Edge Cases
 
-Generate `Assets/Tests/Helpers/[system]_factory.cs` with factory functions
+Generate `Assets/Tests/Helpers/[System]TestFactory.cs` (e.g. `CombatTestFactory.cs`) with factory functions
 specific to that system's objects.
 
 Example pattern for a `combat` system:
@@ -189,12 +189,12 @@ Present a summary of what will be created:
 ## Test Helpers to Create
 
 Base helpers (engine: [engine]):
-- Assets/Tests/Helpers/game_assertions.cs
-- Assets/Tests/Helpers/game_factory.cs
+- Assets/Tests/Helpers/GameAssertions.cs
+- Assets/Tests/Helpers/GameFactory.cs
 [engine-specific extras]
 
 System helpers ([mode]):
-- Assets/Tests/Helpers/[system]_factory.cs  ← from [system] GDD
+- Assets/Tests/Helpers/[System]TestFactory.cs  ← from [system] GDD
 ```
 
 Ask: "May I write these helper files to `Assets/Tests/Helpers/`?"
@@ -219,7 +219,7 @@ After writing: Verdict: **COMPLETE** — helper files created.
   the code exists
 - **Helpers should reflect the GDD** — bounds and constants in helpers should
   trace to GDD Formulas sections, not invented values
-- **Ask before writing** — always confirm before creating files in `tests/`
+- **Ask before writing** — always confirm before creating files in `Assets/Tests/Helpers/`
 
 ## Next Steps
 

@@ -111,7 +111,8 @@ items pass or are explicitly marked N/A with a stated reason.
   - If `Status: Accepted` → pass.
   - If `Status: Proposed` → **BLOCKED**: the ADR may change before it is accepted,
     and the story's implementation guidance could be wrong.
-    Fix: `BLOCKED: ADR-NNNN is Proposed — wait for acceptance before implementing.`
+    Fix: `BLOCKED: ADR-NNNN is Proposed — accept it (set its Status to Accepted, or run
+    /architecture-decision retrofit [adr-path], which offers acceptance) before implementing.`
   - If the ADR file does not exist → **BLOCKED**: referenced ADR is missing.
   - Auto-pass if story has an explicit "No ADR applies" N/A note.
 - [ ] **TR-ID is valid and active**: If the story contains a `TR-[system]-NNN`
