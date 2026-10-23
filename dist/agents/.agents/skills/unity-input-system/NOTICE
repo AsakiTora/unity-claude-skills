@@ -1,0 +1,15 @@
+This skill is adapted from skills/unity/unity-input-system in awesome-gamedev-agent-skills
+Copyright 2026 Abhishek Barali and the awesome-gamedev-agent-skills contributors
+Source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Modified for this library (2026-10-23): retargeted from Unity 6.3 LTS to Unity 6.0 and
+re-centered on mobile touch/pointer input; added an API decision table (EventSystem pointer
+handlers on UI and world objects, EnhancedTouch, Input Actions/PlayerInput, legacy Input,
+Lean Touch), an Active Input Handling (Old/New/Both) breakage table, blocking world input over
+UI, and an EnhancedTouch tap/hold/drag component with Inspector thresholds; code rewritten for
+AAMonoBehaviour RegisterEvent/UnregisterEvent hooks; Input Actions and PlayerInput section
+shortened; links to skills outside this library removed; references/rebinding.md renamed to
+references/advanced.md and rewritten with world-object drag, pinch zoom/pan, swipe, legacy
+multi-touch and Lean Touch notes, plus trimmed rebinding (with cancel and dispose) and local
+multiplayer sections.
