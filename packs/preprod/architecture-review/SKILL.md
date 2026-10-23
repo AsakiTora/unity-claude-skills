@@ -28,7 +28,7 @@ Start with a summary scan, then fully read only material required by the mode:
 - ADRs and `docs/architecture/architecture.md` when present.
 - `docs/architecture/tr-registry.yaml` before assigning requirement IDs.
 - The pinned Unity version and relevant files under `docs/engine-reference/unity/` for engine/full.
-- `AGENTS.md` and relevant `.agents/` project guidance. Treat `.agents` as primary; use legacy locations only when an existing project file explicitly depends on them.
+- `CLAUDE.md` and relevant `.claude/` project guidance (docs, rules).
 - `docs/consistency-failures.md` when present; surface recurring in-scope patterns.
 - Stories under `production/epics/` for `rtm` or full reviews with stories. Discover Unity tests from test `.asmdef` files and their assembly folders, including conventional `Assets/**/Tests/**` EditMode/PlayMode layouts; treat a root `tests/` tree as optional legacy evidence.
 

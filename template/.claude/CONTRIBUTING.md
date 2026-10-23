@@ -25,9 +25,9 @@ merged here — keep those in your own repo.
 These are the things that will get your PR rejected if you miss them.
 
 **Skill files**
-- Skills are authored in `.agents/skills/<name>/SKILL.md`; matching
-  `.claude/skills/<name>/` folders are compatibility mirrors. Keep both trees
-  synchronized. Flat `.md` files are not supported.
+- Skills are authored in `.claude/skills/<name>/SKILL.md`. In the central
+  library (D:\Claude_Skill) they live in `packs/<pack>/<name>/` and are copied
+  into projects by `sync.ps1`. Flat `.md` files are not supported.
 - SKILL.md frontmatter requires `name` and `description`. Fields such as
   `argument-hint`, `allowed-tools`, `user-invocable`, and `model` are optional
   and should be included only when the workflow needs them.

@@ -1,6 +1,6 @@
 # Unity Interaction Pattern Library
 
-Use this reference only when creating or extending `design/ux/interaction-patterns.md`. It is the primary compact template. The legacy `.claude/docs/templates/interaction-pattern-library.md` may be consulted as a compatibility document for an existing extended catalog; do not load every legacy example by default.
+Use this reference only when creating or extending `design/ux/interaction-patterns.md`. It is the primary compact template. The extended `.claude/docs/templates/interaction-pattern-library.md` may be consulted as a reference for an existing extended catalog; do not load every legacy example by default.
 
 Pattern-library work is additive and catalog-driven rather than a linear screen-spec workflow.
 

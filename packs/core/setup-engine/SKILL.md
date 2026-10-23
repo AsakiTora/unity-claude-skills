@@ -22,11 +22,11 @@ Read only the selected engine details: [unity.md](references/unity.md) for Unity
 ## Setup workflow
 
 1. Establish engine/version from explicit input or project evidence. Otherwise verify the stable release from official sources and ask the user to confirm. Never guess.
-2. Read `AGENTS.md`, prepare exact Technology Stack values, show the proposal, and obtain approval before editing.
-3. If `.agents/technical-preferences.md` exists, read it and prepare a narrow update. If absent, prepare the full proposed primary file and state that it will be created. Include engine/language, naming, input/platform, testing, and specialist routing. Ask whether to set performance defaults or leave them unconfigured. Leave Forbidden Patterns and Allowed Libraries unconfigured; never add speculative dependencies.
-4. Present the exact preferences content or diff and obtain separate approval immediately before creating or updating `.agents/technical-preferences.md`. A setup approval or `AGENTS.md` approval does not authorize this file.
+2. Read `CLAUDE.md`, prepare exact Technology Stack values, show the proposal, and obtain approval before editing.
+3. If `.claude/docs/technical-preferences.md` exists, read it and prepare a narrow update. If absent, prepare the full proposed primary file and state that it will be created. Include engine/language, naming, input/platform, testing, and specialist routing. Ask whether to set performance defaults or leave them unconfigured. Leave Forbidden Patterns and Allowed Libraries unconfigured; never add speculative dependencies.
+4. Present the exact preferences content or diff and obtain separate approval immediately before creating or updating `.claude/docs/technical-preferences.md`. A setup approval or `CLAUDE.md` approval does not authorize this file.
 5. Read the versioning reference and classify risk. Before every creation or update of `VERSION.md`, show the exact proposed content or diff and obtain a fresh approval dedicated only to that write, including for LOW risk. Place the approval immediately before the write; if the proposal changes, show it again and re-approve it. For MEDIUM/HIGH, use official sources and separately obtain approval for any additional reference files.
-6. Obtain separate approval before changing the `AGENTS.md` Engine Version Reference import or specialist Version Awareness instructions.
+6. Obtain separate approval before changing the `CLAUDE.md` Engine Version Reference import or specialist Version Awareness instructions.
 7. Report the final state.
 
 Approval for one file does not authorize another. Preserve unrelated content. Ask before replacing references for another engine.
@@ -46,9 +46,9 @@ Use Gamepad for action/RPG/platformer on console, Keyboard/Mouse for strategy/po
 
 ## Version wiring
 
-References live under `docs/engine-reference/<engine>/`; MEDIUM/HIGH-risk documents include `Last verified: [date]`. Create module references only for meaningful changes. After separate approval, import `@docs/engine-reference/<engine>/VERSION.md` under `## Engine Version Reference` in `AGENTS.md`.
+References live under `docs/engine-reference/<engine>/`; MEDIUM/HIGH-risk documents include `Last verified: [date]`. Create module references only for meaningful changes. After separate approval, import `@docs/engine-reference/<engine>/VERSION.md` under `## Engine Version Reference` in `CLAUDE.md`.
 
-`AGENTS.md` and `.agents/` are the primary control plane. Treat `CLAUDE.md` and `.claude/` only as legacy compatibility surfaces: do not read or edit them unless they already exist and the user explicitly requests compatibility synchronization or migration. If `.agents/technical-preferences.md` is absent, do not silently fall back to a legacy preferences file; create the primary file through step 4. When migration is explicitly requested, read the existing legacy file, propose the primary equivalent without carrying obsolete tool/model metadata forward, and obtain separate approval for each primary or compatibility write. Compatibility synchronization must not replace the primary files.
+`CLAUDE.md` and `.claude/` are the only control plane. If `.claude/docs/technical-preferences.md` is absent, create it through step 4. Ignore `AGENTS.md`, `.agents/`, `.cursor/` and `.gemini/` unless the user explicitly asks to migrate content from them; then propose the `.claude/` equivalent without carrying obsolete tool/model metadata forward, and obtain separate approval for each write.
 
 Version Awareness tells specialists to read `VERSION.md`, check deprecations/breaking changes, and verify uncertain APIs against official current documentation.
 
@@ -62,7 +62,7 @@ Engine: [name] [version]
 Language: [language]
 Knowledge Risk: [LOW/MEDIUM/HIGH]
 Reference Docs: [created/updated/skipped]
-AGENTS.md: [updated/unchanged]
+CLAUDE.md: [updated/unchanged]
 Tech Prefs: [created/updated/unchanged]
 Agent Config: [verified/updated/unchanged]
 ```

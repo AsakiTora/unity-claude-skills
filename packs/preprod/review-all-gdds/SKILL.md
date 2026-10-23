@@ -22,7 +22,7 @@ Require at least two system GDDs. Otherwise report what is missing and stop with
 
 ## Load the Design Set
 
-Treat `.agents/` and `AGENTS.md` as the workspace instruction sources. Inspect, when present:
+Treat `CLAUDE.md` and `.claude/` as the workspace instruction sources. Inspect, when present:
 
 - `design/gdd/game-concept.md`
 - `design/gdd/game-pillars.md`

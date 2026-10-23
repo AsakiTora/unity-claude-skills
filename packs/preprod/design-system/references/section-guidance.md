@@ -1,9 +1,8 @@
 # GDD Section Guidance
 
 Load only the current section's guidance. The canonical headings and table shapes
-come from the template selected in `SKILL.md` section 3: prefer the primary
-`.agents` template and use the `.claude` template only as its documented
-compatibility fallback.
+come from the template selected in `SKILL.md` section 3
+(`.claude/docs/templates/game-design-document.md`).
 
 ## Summary and Overview
 

@@ -25,7 +25,7 @@ Required:
 Required:
 
 - Unity version is pinned in `ProjectSettings/ProjectVersion.txt`; `Packages/manifest.json` is coherent; target platforms and render/input choices are documented.
-- Technical preferences, naming conventions, and measurable performance budgets are documented under the project's current `.agents/` or `docs/` structure.
+- Technical preferences, naming conventions, and measurable performance budgets are documented under `.claude/docs/` or `docs/`.
 - Current Unity reference/version-risk documentation exists under `docs/engine-reference/`, including known deprecated APIs and high-risk domains where applicable.
 - `design/art/art-bible.md` contains at least its visual-identity foundation.
 - `docs/architecture/architecture.md` and `docs/architecture/requirements-traceability.md` exist.

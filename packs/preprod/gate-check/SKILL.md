@@ -22,7 +22,7 @@ Read [references/unity-gate-rubrics.md](references/unity-gate-rubrics.md) for th
 
 ## Evidence workflow
 
-1. Read `AGENTS.md` and treat `.agents/` as the primary agent configuration tree.
+1. Read `CLAUDE.md` and the `.claude/` docs it imports.
 2. Read `docs/consistency-failures.md` when present and increase scrutiny for unresolved entries relevant to the target phase.
 3. Verify every required artifact exists and contains substantive, non-placeholder content. Record a path and concise observation for each result.
 4. Verify quality requirements from source evidence. Never convert an unknown into a pass; label it `MANUAL CHECK NEEDED` and ask only when its answer could change the verdict.
@@ -33,7 +33,7 @@ Read [references/unity-gate-rubrics.md](references/unity-gate-rubrics.md) for th
    - Unity compilation status, test results, build reports, profiler evidence, and target-platform configuration.
 6. Use direct Unity workspace tools when available. Never invoke `unity-mcp-cli`. If the gate observes a Unity compilation failure:
    - record that evidence and lock the current gate verdict to `FAIL`;
-   - complete the mandatory `AGENTS.md` self-healing loop as a separate workspace-maintenance action;
+   - complete the mandatory `CLAUDE.md` self-healing loop as a separate workspace-maintenance action;
    - do not replace the failed observation with repaired-state evidence or revise the current verdict;
    - require a fresh user-requested gate run to assess the repaired revision.
 7. Cross-check design requirements, ADRs, control manifest, epics/stories, implementation, tests, and QA evidence where the selected gate requires traceability.

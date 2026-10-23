@@ -8,11 +8,10 @@ user-invocable: true
 # Skill Test
 
 Use this skill when auditing, shortening, or consolidating the Unity project’s
-skills. `.agents/skills` is authoritative. `.claude/skills` is a legacy
-compatibility tree used only for drift comparison.
+skills under `.claude/skills`.
 
 The validator is
-`.agents/skills/skill-test/scripts/Test-SkillTree.ps1`. It has no external
+`.claude/skills/skill-test/scripts/Test-SkillTree.ps1`. It has no external
 dependencies and does not modify the skill tree unless an inventory output is
 explicitly requested.
 
@@ -21,7 +20,7 @@ explicitly requested.
 Run from the repository root:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .agents/skills/skill-test/scripts/Test-SkillTree.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .claude/skills/skill-test/scripts/Test-SkillTree.ps1
 ```
 
 The command checks a deliberately limited frontmatter syntax, folder/name
@@ -36,8 +35,8 @@ drift are warnings during incremental cleanup.
 ## Write an Inventory
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .agents/skills/skill-test/scripts/Test-SkillTree.ps1 `
-  -InventoryPath .agents/skills/skill-test/reports/inventory.json
+powershell -NoProfile -ExecutionPolicy Bypass -File .claude/skills/skill-test/scripts/Test-SkillTree.ps1 `
+  -InventoryPath .claude/skills/skill-test/reports/inventory.json
 ```
 
 The JSON output contains the deterministic inventory, issues, duplicate groups,
@@ -47,7 +46,7 @@ requires a versioned baseline.
 ## Strict Gate
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .agents/skills/skill-test/scripts/Test-SkillTree.ps1 -Strict
+powershell -NoProfile -ExecutionPolicy Bypass -File .claude/skills/skill-test/scripts/Test-SkillTree.ps1 -Strict
 ```
 
 Strict mode also returns exit code 1 for warnings. Use it only when duplicate

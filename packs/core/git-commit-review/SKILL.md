@@ -38,7 +38,7 @@ git diff --stat HEAD
 git diff HEAD -- "Assets/_Project/Scripts/" "Assets/_SquidMinigames/_MyAssets/Scripts/" "Assets/_SquidMinigames/_MyAssets/MiniGames/*/Scripts/"
 
 # 5. Config/meta diffs if any
-git diff HEAD -- .mcp.json AGENTS.md CLAUDE.md GEMINI.md Packages/manifest.json
+git diff HEAD -- .mcp.json CLAUDE.md CLAUDE.md GEMINI.md Packages/manifest.json
 ```
 
 > **Important**: For `.unity` scene files and `.prefab` files, only check `git diff --stat`
@@ -54,7 +54,7 @@ Group changes into these categories:
 | **New Features** | New scripts, new prefabs, new components |
 | **Bug Fixes** | Logic corrections, null checks, state fixes |
 | **Refactoring** | Rename, restructure, simplify code |
-| **Config** | manifest.json, .mcp.json, AGENTS.md, .asmdef |
+| **Config** | manifest.json, .mcp.json, CLAUDE.md, .asmdef |
 | **Scene** | .unity file modifications |
 | **Assets** | Prefabs, materials, textures, models |
 

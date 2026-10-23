@@ -141,7 +141,7 @@ Before writing any `Find*`, `Camera.main`, `Adopt*`, `Resolve*`, or `GetComponen
 4. **Am I about to write a method whose only job is re-parenting or registering permanent scene objects?**  
    → YES: delete the method; fix hierarchy + SerializeField instead.
 5. **Am I about to null-check a SerializeField and then Find a fallback?**  
-   → FORBIDDEN (see also `no-defensive-null-checks.mdc`). Wire the field.
+   → FORBIDDEN (see also `no-defensive-null-checks.md`). Wire the field.
 
 ---
 

@@ -1,6 +1,6 @@
 # Screen and Flow UX Specification
 
-Use this reference only for a discrete Unity screen or multi-screen flow. It is the primary compact template. The legacy `.claude/docs/templates/ux-spec.md` may be consulted as a compatibility document when an existing spec uses its extended schema; preserve extra project-specific sections during retrofit.
+Use this reference only for a discrete Unity screen or multi-screen flow. It is the primary compact template. The extended `.claude/docs/templates/ux-spec.md` may be consulted as a reference when an existing spec uses its extended schema; preserve extra project-specific sections during retrofit.
 
 ## Authoring Order
 

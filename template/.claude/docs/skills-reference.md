@@ -1,7 +1,7 @@
 # Available Skills (Slash Commands)
 
-The repository contains 104 Unity-development skill packages. `.agents/skills`
-is the authoritative source; `.claude/skills` is its exact compatibility mirror.
+Skills are copied into each project from the central skill library by pack
+(`core`, `maintain`, `preprod`, `team`); a project only has the packs it was synced with.
 The tables below are a curated index of user-facing workflows rather than a
 second source of truth.
 

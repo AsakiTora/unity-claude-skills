@@ -7,8 +7,8 @@ user-invocable: true
 
 # Skill Improve
 
-Improve one existing skill without broadening its purpose. `.agents/skills` is
-authoritative; `.claude/skills` is an exact compatibility mirror.
+Improve one existing skill without broadening its purpose. Skills live in
+`.claude/skills`.
 
 ---
 
@@ -21,7 +21,7 @@ Usage: /skill-improve [skill-name]
 Example: /skill-improve tech-debt
 ```
 
-Verify `.agents/skills/[name]/SKILL.md` exists. If not, stop with:
+Verify `.claude/skills/[name]/SKILL.md` exists. If not, stop with:
 "Skill '[name]' not found."
 
 ---
@@ -33,7 +33,7 @@ Run the normal validator from the repository root and record its exit code,
 errors, warnings, duplicate groups, drift, and the target entrypoint line count:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .agents/skills/skill-test/scripts/Test-SkillTree.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .claude/skills/skill-test/scripts/Test-SkillTree.ps1
 ```
 
 The validator has no legacy `static`, `category`, `spec`, or `audit` modes.
@@ -72,7 +72,7 @@ After editing:
 Use strict validation only when the whole tree is expected to have no warnings:
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .agents/skills/skill-test/scripts/Test-SkillTree.ps1 -Strict
+powershell -NoProfile -ExecutionPolicy Bypass -File .claude/skills/skill-test/scripts/Test-SkillTree.ps1 -Strict
 ```
 
 If results regress, correct the change or restore only the exact content saved

@@ -1,6 +1,6 @@
 # Unity HUD Design
 
-Use this reference only for persistent gameplay overlays. It is the primary compact template. The legacy `.claude/docs/templates/hud-design.md` may be consulted as a compatibility document when an existing HUD spec uses its extended schema; preserve additional project-specific sections during retrofit.
+Use this reference only for persistent gameplay overlays. It is the primary compact template. The extended `.claude/docs/templates/hud-design.md` may be consulted as a reference when an existing HUD spec uses its extended schema; preserve additional project-specific sections during retrofit.
 
 ## Authoring Order
 

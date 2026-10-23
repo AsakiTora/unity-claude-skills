@@ -3,14 +3,12 @@
 Rules in `.claude/rules/` are automatically enforced when editing files in matching paths.
 Always-apply rules (no `paths:` frontmatter) load for every edit.
 
-Source of truth for Cursor is `.cursor/rules/*.mdc`. Keep `.agents/rules/`, `.claude/rules/`, and `.gemini/rules/` synchronized (same body; Claude/Gemini use `paths:` when scoped).
 
 ## Always apply
 
 | Rule File | Enforces |
 | ---- | ---- |
 | `ponytail.md` | Prefer the smallest viable implementation |
-| `rtk.md` | Prefix verbose shell commands with `rtk` |
 | `ccgs-studio.md` | Studio hierarchy and collaborative protocol |
 | `no-hardcoding.md` | Tunable values in Inspector/SO; constants in static holders |
 | `no-static-mono-methods.md` | No static methods on MonoBehaviour types |

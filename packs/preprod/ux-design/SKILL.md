@@ -27,7 +27,7 @@ Read relevant sources before asking design questions:
 4. Related `design/ux/*.md` navigation and flow sections.
 5. The catalog only from `design/ux/interaction-patterns.md`, when present.
 6. Visual direction from `design/art/art-bible.md` and the committed tier from `design/accessibility-requirements.md`, when present.
-7. Input methods, primary input, gamepad/touch support, and target platforms from project guidance under `AGENTS.md` or `.agents/` when configured. The legacy `.claude/docs/technical-preferences.md` may be read as a compatibility source. Ask once if no source configures these values; reuse that answer throughout the session.
+7. Input methods, primary input, gamepad/touch support, and target platforms from `CLAUDE.md` and `.claude/docs/technical-preferences.md` when configured. Ask once if no source configures these values; reuse that answer throughout the session.
 
 Present a compact context summary: target and mode, journey phase, source requirements, related specs, known patterns, accessibility tier, input methods, and assumptions. Ask whether another source should be considered before authoring.
 

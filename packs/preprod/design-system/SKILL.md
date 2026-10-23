@@ -15,10 +15,8 @@ belong in an ADR.
 ## 1. Resolve the Session
 
 Resolve review mode once: explicit `--review full|lean|solo`, then
-`production/review-mode.txt`, otherwise `lean`. Read `AGENTS.md` before project
-documents. Treat `.agents` as the primary agent/skill tree. If a required studio
-template exists only under `.claude/docs`, use it as a compatibility template; do
-not treat it as the workspace instruction authority.
+`production/review-mode.txt`, otherwise `lean`. Read `CLAUDE.md` before project
+documents. Studio templates live under `.claude/docs/templates`.
 
 Require a system name or retrofit path. If omitted, offer the highest-priority
 unfinished system from `design/gdd/systems-index.md`; if no index exists, stop and
@@ -57,9 +55,7 @@ pillar alignment, and Unity constraints. Ask whether to proceed or add a constra
 
 For a new GDD, read
 the project GDD template in full and instantiate it; prefer
-`.agents/docs/templates/game-design-document.md`, falling back to the compatibility
-template `.claude/docs/templates/game-design-document.md` when no primary template
-exists. Do not reproduce or invent a second skeleton. Set status, author, dates,
+`.claude/docs/templates/game-design-document.md`. Do not reproduce or invent a second skeleton. Set status, author, dates,
 pillar, layer, priority, and dependencies from known context. Ask permission before
 creating `design/gdd/<system-name>.md`.
 

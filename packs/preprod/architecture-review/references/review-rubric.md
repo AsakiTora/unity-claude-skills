@@ -32,7 +32,7 @@ Do not claim a test passes unless actual execution evidence is available; file e
 
 ## Cross-ADR consistency
 
-Compare ADRs for competing ownership, incompatible integration contracts, over-allocated frame budgets, dependency cycles, incompatible communication patterns, contradictory lifecycle/persistence/threading authority, and violations of the Unity boundaries in `AGENTS.md`.
+Compare ADRs for competing ownership, incompatible integration contracts, over-allocated frame budgets, dependency cycles, incompatible communication patterns, contradictory lifecycle/persistence/threading authority, and violations of the Unity boundaries in `CLAUDE.md`.
 
 For every conflict, cite both ADRs, classify the type, state the conflicting claims, explain impact, and give concrete resolution options. Collect `Depends On` relationships, flag missing or non-accepted prerequisites, detect direct and transitive cycles, and topologically order valid dependencies by Foundation, Core, then Feature/Presentation.
 
@@ -44,7 +44,7 @@ If project references are absent, flag unverifiable claims instead of using memo
 
 ## Architecture document coverage
 
-When `docs/architecture/architecture.md` exists, verify that every indexed system has a layer, data flows cover GDD communication, API boundaries support integration requirements, architecture is not orphaned from design intent, and the GameManager/GameController/UIController plus independent-manager boundaries match `AGENTS.md`.
+When `docs/architecture/architecture.md` exists, verify that every indexed system has a layer, data flows cover GDD communication, API boundaries support integration requirements, architecture is not orphaned from design intent, and the GameManager/GameController/UIController plus independent-manager boundaries match `CLAUDE.md`.
 
 ## Design revision feedback
 

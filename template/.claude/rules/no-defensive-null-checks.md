@@ -40,4 +40,4 @@ private void KillMove()
 
 Do not use this pattern for required scene refs that should have been serialized.
 
-Same-hierarchy wiring rules (SerializeField vs Find* vs GetComponent): see `unity-component-wiring.mdc`.
+Same-hierarchy wiring rules (SerializeField vs Find* vs GetComponent): see `unity-component-wiring.md`.

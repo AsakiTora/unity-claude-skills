@@ -48,8 +48,7 @@ reviews, and the Creative Director gate below.
 - `solo`: skip and report `CD-GDD-ALIGN skipped — Solo mode.`
 - `lean`: skip and report `CD-GDD-ALIGN skipped — Lean mode.`
 - `full`: read the `CD-GDD-ALIGN` gate definition from
-  `.agents/docs/director-gates.md` when present, otherwise from the compatibility
-  document `.claude/docs/director-gates.md`. Ask `creative-director` to review the
+  `.claude/docs/director-gates.md`. Ask `creative-director` to review the
   completed GDD path, game pillars, and MDA aesthetics target. Follow that
   document's standard verdict-resolution rules; do not silently accept concerns.
 

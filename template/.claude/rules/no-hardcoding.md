@@ -2,7 +2,7 @@
 
 Do not bury magic numbers, magic strings, easing formulas, durations, layer names, or button ids as literals inside `MonoBehaviour` / `AAMonoBehaviour` methods.
 
-Use Unity’s authoring model: if a designer or you might tweak it, it belongs in the **Inspector** (or a ScriptableObject). If it is a true fixed project constant, it belongs in a **dedicated non-Mono static/const holder** — not scattered across Mono classes, and not as `static` helpers on the Mono type itself (see `no-static-mono-methods.mdc`).
+Use Unity’s authoring model: if a designer or you might tweak it, it belongs in the **Inspector** (or a ScriptableObject). If it is a true fixed project constant, it belongs in a **dedicated non-Mono static/const holder** — not scattered across Mono classes, and not as `static` helpers on the Mono type itself (see `no-static-mono-methods.md`).
 
 ---
 
@@ -18,7 +18,7 @@ Prefer Unity-native types when they fit:
 | Ease / interpolation shape | `[SerializeField] AnimationCurve` (not a hand-written cubic in code) |
 | Color, gradient | `[SerializeField] Color` / `Gradient` |
 | Shared balance across many objects | `ScriptableObject` config asset |
-| Scene object links | `[SerializeField]` refs (see `unity-component-wiring.mdc`) |
+| Scene object links | `[SerializeField]` refs (see `unity-component-wiring.md`) |
 
 Expose a **complete** config surface for that feature — do not leave half the knobs as literals “for later”.
 
@@ -135,7 +135,7 @@ public class SomePanel : AAMonoBehaviour
 3. **Am I about to type `0.6f`, `"Play"`, `4f * x * x * x`, or layer `8` inside a method?**  
    → STOP. Route to (1) or (2).
 4. **Am I putting `public static` / `const` fields on a MonoBehaviour?**  
-   → FORBIDDEN. Move to a holder class (`no-static-mono-methods.mdc`).
+   → FORBIDDEN. Move to a holder class (`no-static-mono-methods.md`).
 
 ---
 
