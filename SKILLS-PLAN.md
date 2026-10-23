@@ -1,0 +1,127 @@
+# Phương án tổ chức lại skill cho các dự án Unity
+
+Nguồn khảo sát: `D:\ProjectUnity\Maintain\26.c20-fidget-trading-dumpling\.claude` (105 skill, 49 agent).
+Ngày: 2026-10-23.
+
+## 1. Hiện trạng
+
+- Mỗi dự án tự giữ một bản copy riêng của bộ skill, và các bản đã lệch nhau:
+  - `27.c09-ar-drawing` có 72 skill.
+  - `fidget-trading-dumpling` có 105 skill (có thêm `create-rule`).
+  - `DataSaveSystem` có ~104 skill.
+- Hai dự án `DataSaveSystem` và `26.c16-dumpling-trade` vẫn còn `settings.json` lỗi JSON. Hook và quy tắc deny ở hai dự án này đang tắt.
+- Bộ skill trộn từ 3 nguồn có cách làm việc khác nhau:
+  - **Claude Code Game Studios (CCGS)**, khoảng 70 skill: quy trình studio theo chuỗi GDD → ADR → epic → story → sprint.
+  - **mattpocock/skills**, khoảng 25 skill: quy trình dựa trên issue tracker, kiểu TypeScript/web.
+  - **ui-ux-pro-max**, 6 skill: thiết kế web và marketing.
+- Ở cấp user đã có thêm `superpowers` (15 skill) và `unity` (31 skill) dùng chung cho mọi dự án.
+
+## 2. Hướng đề xuất: một thư viện trung tâm, chia theo gói
+
+Dùng `D:\Claude_Skill` làm **nguồn duy nhất**. Skill được chia thành các gói. Một script đồng bộ sẽ copy đúng những gói mà từng dự án cần vào `.claude/skills` của dự án đó.
+
+```
+D:\Claude_Skill\
+  packs\
+    core\          mọi dự án Unity
+    maintain\      dự án đã phát hành / đang vận hành (thư mục Maintain)
+    preprod\       dự án mới: concept → GDD → kiến trúc → vertical slice
+    team\          điều phối nhiều agent (team-*)
+  source\          bản copy gốc, giữ nguyên để đối chiếu
+  agents\          agent dùng chung (đã bỏ Godot/Unreal)
+  hooks\  docs\  rules\  settings.json   template chung
+  sync.ps1         copy các gói đã chọn vào một dự án (chỉ khi bạn chỉ định)
+```
+
+Lợi ích:
+- Sửa skill một lần là áp dụng cho mọi dự án.
+- Dự án Maintain không phải mang theo khoảng 30 skill tiền sản xuất không dùng tới.
+- Danh sách skill ngắn hơn, nên Claude gọi đúng skill dễ hơn.
+
+## 3. Phân loại từng skill
+
+### Bỏ: không hợp Unity (8 skill)
+
+| Skill | Lý do |
+|---|---|
+| `ui-styling`, `ui-ux-pro-max` | Dành cho web (shadcn, Tailwind, React), nặng ~10MB. UI Unity đã có `unity:ui`, `unity:ui-ugui`, `unity:ui-uitk`. |
+| `slides`, `banner-design`, `brand`, `design` | Làm slide HTML, banner, logo, nhận diện thương hiệu. Nếu cần làm ảnh store hoặc ads, chỉ giữ lại `banner-design` trong gói tuỳ chọn. |
+| `create-rule` | Viết rule cho Cursor (`.cursor/rules`), không phải Claude. |
+| `wizard` | Tạo hướng dẫn Bash tương tác, ít dùng trong dự án Unity. |
+
+### Gộp hoặc đổi tên: trùng lặp
+
+| Hiện có | Trùng với | Đề xuất |
+|---|---|---|
+| `tdd` | `superpowers:test-driven-development` | Bỏ `tdd`. Ghi lệnh chạy Unity Test Framework vào `CLAUDE.md`. |
+| `diagnosing-bugs` | `superpowers:systematic-debugging` | Bỏ `diagnosing-bugs`, dùng bản của Superpowers. |
+| `grill-me`, `grilling`, `grill-with-docs` | Ba skill gần như giống nhau | Chỉ giữ `grill-with-docs`. |
+| `help`, `ask-matt`, `start`, `project-stage-detect` | Cả bốn đều làm việc "chỉ đường"; `help` còn trùng lệnh `/help` có sẵn | Gộp thành một skill `studio-start`: phát hiện giai đoạn dự án rồi gợi ý bước tiếp theo. |
+| `code-review` | Trùng lệnh `/code-review` có sẵn | Đổi tên thành `unity-code-review`. |
+| `brainstorm` | Dễ nhầm với `superpowers:brainstorming` | Đổi tên thành `game-concept`. Skill này dùng cho ý tưởng game, còn của Superpowers dùng cho thiết kế tính năng. |
+| `implement` | `dev-story` và `superpowers:executing-plans` | Bỏ `implement`. |
+| `localize` | `unity:localization` | Giữ cả hai nhưng sửa mô tả: `unity:localization` lo cài đặt package; `localize` lo quy trình (quét chuỗi, brief cho dịch giả, kiểm tra). |
+| `prototype` | Lock ghi nguồn Matt nhưng nội dung là của CCGS, dài 568 dòng | Tách phần tham chiếu ra file riêng, đưa bản chính xuống dưới 500 dòng. |
+
+### Gói `core` (mọi dự án, 27 skill)
+
+`unity-code-review`, `bug-report`, `hotfix`, `perf-profile`, `tech-debt`, `security-audit`,
+`smoke-check`, `regression-suite`, `test-setup`, `test-helpers`, `test-flakiness`, `test-evidence-review`,
+`asset-audit`, `ponytail`, `codebase-design`, `improve-codebase-architecture`, `domain-modeling`,
+`resolving-merge-conflicts`, `handoff`, `studio-start`, `setup-engine`, `skill-test`, `skill-improve`,
+`writing-for-agents`, `grill-with-docs`, `research`, `python-pipeline`
+
+### Gói `maintain` (dự án trong thư mục Maintain, 13 skill)
+
+`bug-triage`, `changelog`, `patch-notes`, `release-checklist`, `launch-checklist`, `day-one-patch`,
+`balance-check`, `localize`, `playtest-report`, `soak-test`, `quick-design`, `reverse-document`, `adopt`
+
+### Gói `preprod` (dự án mới, 32 skill)
+
+`game-concept`, `prototype`, `art-bible`, `asset-spec`, `map-systems`, `design-system`, `design-review`,
+`review-all-gdds`, `consistency-check`, `content-audit`, `propagate-design-change`, `architecture-decision`,
+`architecture-review`, `create-architecture`, `create-control-manifest`, `create-epics`, `create-stories`,
+`story-readiness`, `dev-story`, `story-done`, `vertical-slice`, `gate-check`, `sprint-plan`, `sprint-status`,
+`scope-check`, `estimate`, `milestone-review`, `retrospective`, `qa-plan`, `ux-design`, `ux-review`, `onboard`
+
+### Gói `team` (tuỳ chọn)
+
+`team-audio`, `team-combat`, `team-level`, `team-live-ops`, `team-narrative`, `team-polish`, `team-qa`, `team-release`, `team-ui`
+
+### Bỏ: gói `tracker` (không dùng issue tracker, 8 skill)
+
+`setup-matt-pocock-skills`, `to-spec`, `to-tickets`, `to-questionnaire`, `triage`, `wayfinder`, `teach`, `wait-what`
+
+### Agent
+
+- Bỏ 15 agent dành cho Godot và Unreal: `godot-*`, `ue-*`, `unreal-specialist`.
+- Giữ 34 agent còn lại.
+
+## 4. Sửa lỗi kèm theo (thực hiện trong bản ở `D:\Claude_Skill`)
+
+1. `settings.json` của template không được chứa comment `//`. Bỏ khối `SessionStart` rỗng.
+2. Tạo `docs/agent-content/security/trust-boundary.md`, hoặc bỏ link tới file này trong `research`, `triage`, `wizard`.
+3. Dọn `skills-lock.json`: bỏ 14 mục không còn trong thư mục, cập nhật nguồn cho các skill đã đổi tên.
+4. Thêm vào template `CLAUDE.md` các quy tắc Unity:
+   - lệnh chạy test EditMode;
+   - lệnh kiểm tra compile;
+   - luôn giữ file `.meta` đi kèm asset;
+   - không dùng git worktree;
+   - sửa scene và prefab qua `unity:unity-cli`.
+5. Khi đưa vào một dự án mới, chạy `/setup-engine` một lần để điền `technical-preferences.md` và tạo `docs/engine-reference/unity/`.
+
+## 5. Đã quyết định
+
+- Dùng **thư viện trung tâm** tại `D:\Claude_Skill`.
+- **Không dùng issue tracker**: bỏ hẳn gói `tracker` (8 skill).
+- **Không đụng tới các dự án hiện có** trong `D:\ProjectUnity`. Chỉ copy bộ skill gốc từ `26.c20-fidget-trading-dumpling` sang `D:\Claude_Skill` (đọc, không sửa), rồi chỉnh trên bản copy.
+
+## 6. Thứ tự thực hiện
+
+1. Copy `.claude` (skills, agents, hooks, docs, rules, settings.json) và `skills-lock.json` từ dự án gốc vào `D:\Claude_Skill\source\`. Bản này giữ nguyên để đối chiếu.
+2. Dựng `packs\` theo mục 3:
+   - bỏ 8 skill không hợp Unity, gói `tracker` và 15 agent Godot/Unreal;
+   - gộp, đổi tên các skill trùng (`studio-start`, `unity-code-review`, `game-concept`).
+3. Sửa các lỗi ở mục 4 trên bản trong `packs\` và template.
+4. Viết `sync.ps1`: copy các gói đã chọn vào thư mục `.claude` của một dự án đích, chỉ chạy khi bạn chỉ định dự án.
+5. Kiểm tra: chạy lại script lint (frontmatter, tên, link hỏng, JSON settings), sau đó thử sync vào một thư mục test trống và mở session thật.
