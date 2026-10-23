@@ -7,7 +7,7 @@ Dự án chỉ nhận đúng các gói mình cần, qua `sync.ps1`.
 
 | Thư mục | Nội dung |
 |---|---|
-| `packs/core` (33) | Mọi dự án: review code, test, bug, hotfix, perf, setup-engine, điều hướng (`/start`, `/studio-help`) |
+| `packs/core` (36) | Mọi dự án: review code, test, bug, hotfix, perf, setup-engine, điều hướng (`/start`, `/studio-help`) |
 | `packs/maintain` (13) | Dự án đã phát hành: patch notes, changelog, release, balance, localize |
 | `packs/preprod` (32) | Dự án mới: concept → GDD → kiến trúc → epic/story → sprint → vertical slice |
 | `packs/team` (9) | Điều phối nhiều agent (`team-*`) |
@@ -49,7 +49,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File packs\core\skill-test\script
 
 ## Mã nguồn bên thứ ba
 
-- `packs/core/unity-project-check/scripts/check_unity_project.py` (giữ nguyên) và `packs/core/game-feel` (đã chỉnh cho Unity, DOTween, AAMonoBehaviour) lấy từ [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills), Apache License 2.0. Mỗi thư mục có `LICENSE` và `NOTICE` ghi nguồn và thay đổi; giữ nguyên hai file này khi copy.
+- `packs/core/unity-project-check/scripts/check_unity_project.py` (giữ nguyên), cùng `game-feel`, `unity-input-system`, `unity-animation`, `puzzle` trong `packs/core/` (đã viết lại cho Unity, DOTween, AAMonoBehaviour) lấy từ [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills), Apache License 2.0. Mỗi thư mục có `LICENSE` và `NOTICE` ghi nguồn và thay đổi; giữ nguyên hai file này khi copy.
 
 ## Skill dùng chung ở cấp user (không nằm trong thư viện)
 

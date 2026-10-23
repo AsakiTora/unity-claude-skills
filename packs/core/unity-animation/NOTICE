@@ -1,0 +1,14 @@
+This skill is adapted from skills/unity/unity-animation in awesome-gamedev-agent-skills
+Copyright 2026 Abhishek Barali and the awesome-gamedev-agent-skills contributors
+Source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Modified for this library (2026-10-23): retargeted from Unity 6.3 LTS to Unity 6.0; added a
+DOTween vs Animator vs Timeline decision section; code rewritten for AAMonoBehaviour, a
+static AnimHashes holder and SerializeField-wired Animator; coroutine waits replaced with
+Animation Events, StateMachineBehaviour and UniTask (with the stale state-info pitfall);
+CrossFade duration corrected to normalized time; added Animator settings (update and culling
+modes, keepAnimatorStateOnDisable, Write Defaults), mobile performance, 2D sprite-frame and
+DOTween-on-Animator sections; links to skills outside this library removed;
+references/blend-trees-and-ik.md rewritten for Unity with Override Controllers and foot
+placement steps added.

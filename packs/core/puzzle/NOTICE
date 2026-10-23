@@ -1,0 +1,13 @@
+This skill is adapted from skills/genres/puzzle in awesome-gamedev-agent-skills
+Copyright 2026 Abhishek Barali and the awesome-gamedev-agent-skills contributors
+Source: https://github.com/gamedev-skills/awesome-gamedev-agent-skills
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Modified for this library (2026-10-23): Unity-only; all Python pseudocode rewritten as C#
+with a pure C# board model (no UnityEngine dependency), a presenter that locks input, and an
+AAMonoBehaviour view that replays Matched/Fell/Spawned events as a DOTween Sequence awaited
+with UniTask; seeded System.Random with rewindable draws for exact snapshot undo; command
+undo for sokoban; merge and coloring/paint-by-number sections added; level data moved to
+ScriptableObjects and progress to the project's existing save system; EditMode NUnit test
+examples added; links to skills outside this library removed; references/board-and-resolution.md
+rewritten for Unity.
