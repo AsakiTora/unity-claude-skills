@@ -27,7 +27,7 @@ Behavioral, operational, and architectural standards for AI Agents and developer
   * Override lifecycle methods only when logic exists: `Awake()`, `LoadComponents()` (via `Reset()`, Editor only), `RegisterEvent()` (via `OnEnable()`), `InitInstance()` then `PostEvent()` (via `Start()`), `UnregisterEvent()` (via `OnDisable()`). Call order, pitfalls and singleton rules: `.claude/rules/aa-base-classes.md`.
   * **No Empty Overrides:** Never leave empty lifecycle methods in code.
 * **`AAMonoSingleton<T>`:** Use for shared managers/controllers. Toggle `_isPersistent` for `DontDestroyOnLoad`.
-* **`AAPanel`:** Base class for UI screens. Handles show/hide states and DOTween fade transitions (`DOFade`).
+* **`AAPanel` / `AAPopup`:** Base classes for UI screens and dialogs, shown through `UIManager`. Structure and show/open flow: `.claude/rules/aa-base-classes.md`.
 * **Event Channels (ScriptableObjects):** Use for cross-system communication (e.g., Gameplay <-> UI). For local parent-child or intra-prefab messaging, use direct references or local C# Actions/UnityEvents instead of creating extra SO assets.
 
 ### 2.2. Architectural Boundaries & MVP

@@ -3,11 +3,11 @@ paths:
   - "Assets/**/*.cs"
 ---
 
-# AA Base Classes — `AAMonoBehaviour` and `AAMonoSingleton<T>`
+# AA Base Classes — `AAMonoBehaviour`, `AAMonoSingleton<T>`, `AAPanel`, `AAPopup`
 
 Facts below come from the base class source. Before relying on a detail, open the
-project's own copy (`Assets/**/AAMonoBehaviour.cs`, `Assets/**/AAMonoSingleton.cs`):
-`AAMonoSingleton` exists in more than one variant across projects.
+project's own copy (`Assets/**/AAMonoBehaviour.cs`, `AAMonoSingleton.cs`, `AAPanel.cs`,
+`AAPopup.cs`, `UIManager.cs`): all but `AAMonoBehaviour` exist in several variants across projects.
 
 ## 1. `AAMonoBehaviour` call order
 
@@ -75,7 +75,60 @@ Rules:
   persistent singletons at the scene root.
 - Singletons are for managers and services, not for game state (see `gameplay-code.md`).
 
-## 3. Enter Play Mode without domain reload
+## 3. `AAPanel` — full-screen screens, scene objects
+
+Panels and popups are driven by `UIManager` (an `AAMonoSingleton`). Details differ between
+projects; the contract below holds in every variant checked.
+
+- **Structure:** root has `Canvas`, `CanvasGroup`, `GraphicRaycaster` (required) and the
+  `AAPanel` subclass; all visible content sits under the **first child**, which becomes `_panel`
+  (Reset fills `_canvas`, `_canvasGroup`, `_panel`).
+- **Registration:** `UIManager` registers panels with `FindObjectsByType<AAPanel>` in its
+  `Awake` and on every `sceneLoaded`, **excluding inactive objects**, keyed by
+  `GetPanelTypeName()` (class name). So:
+  - keep the panel root GameObject **active** in the scene; hiding only toggles `_panel`,
+    the canvas and the CanvasGroup. Never `SetActive(false)` the root — it is skipped at
+    registration and its `OnDisable` drops the `_onShow`/`_onHide` listeners;
+  - one panel per class per scene (a second one only logs "already registered");
+  - a panel instantiated at runtime must call `UIManager.Instance.RegisterPanel(this)`.
+- **Show/hide through `UIManager`**, not by calling `Show()` on the panel:
+  - `UIManager.Instance.ShowPanel<T>(p => p.Setup(data))` — `onInit` runs before `Show`, so
+    pass data there; it hides every other registered panel and pushes `T` on the panel stack
+    (`cache: false` to skip the stack).
+  - `HidePanel<T>(rollback: true)` pops the stack and re-shows the previous panel; inside a
+    panel use `Close<T>()` (runs `ResetValue()` first).
+- **Refresh content** in `OnPrepareShow()` / `OnPrepareHide()` (raised at the start of
+  `Show`/`Hide`), not in `OnEnable` — the component stays enabled while hidden.
+- Fades use `SetUpdate(true)` (unscaled time), so panels animate while `Time.timeScale` is 0.
+- Scene unload clears the registry and both stacks; panels of the next scene re-register.
+
+## 4. `AAPopup` — dialogs, prefabs instantiated on demand
+
+- **Structure:** prefab root has `Canvas` + `CanvasGroup` and the `AAPopup` subclass;
+  **child 0** = background `Image` (dim), **child 1** = popup content (Reset fills
+  `_background`, `_popup`). `Awake` reads `Canvas` with `GetComponent`, so the root needs one,
+  and overwrites the background color with `_backgroundColor`.
+- **Registration:** create an `SOPopup` asset (menu `AASO/SOPopup`) pointing at the prefab and
+  add it to `UIManager`'s popup list. Popups are keyed by class name.
+- **Open through `UIManager`:** `UIManager.Instance.OpenPopup<T>(rollback)` closes the current
+  popup, instantiates `T` under `UIManager` on first use and reuses it afterwards, then pushes
+  it on the popup stack. With `rollback: true` the previous popup re-opens when `T` closes.
+  Do not `Instantiate` popups yourself; do not set `WasCreated` / `BackStack`.
+- **Close** with `Close()` (or `OnClick_Close()`), never `SetActive(false)` — `Close` raises
+  `OnClosed`, which lets `UIManager` pop the stack and restore the previous popup.
+- **`OnOpened` / `OnClosed` are one-shot:** each is cleared right after it fires. `OnOpened`
+  fires inside `OpenPopup`, before it returns, so subscribing to it on the returned popup is
+  too late. Subscribe to `OnClosed` after every `OpenPopup` call:
+
+  ```csharp
+  var popup = _UIManager.OpenPopup<RewardPopup>();
+  popup.Setup(reward);
+  popup.OnClosed += HandleRewardClosed; // cleared after it fires; re-subscribe next open
+  ```
+
+- `Open()` is ignored while the popup is already open; fades use unscaled time.
+
+## 5. Enter Play Mode without domain reload
 
 These projects enable Enter Play Mode Options with domain reload disabled, so static fields
 keep their values between Play sessions in the Editor. `_shuttingDown` stays `true` after
