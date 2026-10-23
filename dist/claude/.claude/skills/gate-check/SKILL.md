@@ -31,7 +31,7 @@ Read [references/unity-gate-rubrics.md](references/unity-gate-rubrics.md) for th
    - runtime code under `Assets/`, assembly definitions, scenes, prefabs, and addressable/resource configuration as applicable;
    - EditMode and PlayMode tests in the project's actual test assemblies;
    - Unity compilation status, test results, build reports, profiler evidence, and target-platform configuration.
-6. Use direct Unity workspace tools when available. Never invoke `unity-mcp-cli`. If the gate observes a Unity compilation failure:
+6. Use the Unity MCP tools (`read_console`, `run_tests`, `refresh_unity`; see the Unity Development Guide) when available, otherwise the batchmode commands in `CLAUDE.md`. If the gate observes a Unity compilation failure:
    - record that evidence and lock the current gate verdict to `FAIL`;
    - complete the mandatory `CLAUDE.md` self-healing loop as a separate workspace-maintenance action;
    - do not replace the failed observation with repaired-state evidence or revise the current verdict;

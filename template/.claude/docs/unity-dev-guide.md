@@ -10,13 +10,13 @@ Behavioral, operational, and architectural standards for AI Agents and developer
 * **Planning & Scopes:** State assumptions before minor edits. For major architectural changes (Singletons, DataManager, Scene roots), provide a detailed plan before coding.
 * **Surgical Modifications:** Touch only mandatory files and lines. Use C# Allman style `{}` and match exact folder namespaces (e.g. `AA.UI`). Do not edit third-party code in `Assets/Plugins/`.
 * **Simplicity:** see `.claude/rules/ponytail.md`. No abstractions for single-use code (extract helpers only when reused 2–3 times).
-* **Native MCP Execution:** Call workspace MCP tools directly via native execution. Do NOT use `unity-mcp-cli`.
-* **Self-Healing Loop:** If compilation fails on asset refresh, proactively inspect logs (`console-get-logs`, `dotnet build`, or `Editor.log`), surgically fix the exact compile errors, and verify down to 0 errors.
+* **Unity MCP (MCP for Unity by CoplayDev, server `UnityMCP`):** When the Editor is open and the server is registered for this project (Window → MCP for Unity → Configure), call its tools directly instead of shelling out to a CLI. Main tools: `read_console` (action `get` with `types: ["error","warning"]`, or `clear`), `refresh_unity` (refresh assets, optional compile), `manage_editor` (`play` / `pause` / `stop`), `run_tests` (`mode`: `EditMode`/`PlayMode`, then poll `get_test_job`), `manage_scene` / `manage_gameobject` / `manage_components` / `manage_prefabs` for scene and prefab edits, `execute_menu_item`. If the tools are not available, say so and use the batchmode commands in `CLAUDE.md`.
+* **Self-Healing Loop:** If compilation fails after an asset refresh, inspect the errors (`read_console`, `Editor.log`, or batchmode compile output), surgically fix the exact compile errors, and verify down to 0 errors.
 * **Verification Workflow:**
-  1. Check console logs for 0 errors/warnings.
-  2. Run automated tests via MCP if applicable.
-  3. Enter Play Mode (`editor-application-set-state`), simulate gameplay flow, catch runtime exceptions, then stop Play Mode.
-  4. Capture screenshots for UI/visual changes.
+  1. `refresh_unity`, then `read_console` — 0 errors; review new warnings.
+  2. `run_tests` (EditMode; PlayMode when the change needs a scene or frame loop).
+  3. `manage_editor` `play`, exercise the gameplay flow, `read_console` for runtime exceptions, then `manage_editor` `stop`.
+  4. Screenshot UI/visual changes (`manage_scene` or `manage_camera`, action `screenshot`).
 
 ---
 
