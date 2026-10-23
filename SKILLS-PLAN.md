@@ -125,3 +125,20 @@ Lợi ích:
 3. Sửa các lỗi ở mục 4 trên bản trong `packs\` và template.
 4. Viết `sync.ps1`: copy các gói đã chọn vào thư mục `.claude` của một dự án đích, chỉ chạy khi bạn chỉ định dự án.
 5. Kiểm tra: chạy lại script lint (frontmatter, tên, link hỏng, JSON settings), sau đó thử sync vào một thư mục test trống và mở session thật.
+
+## 7. Kết quả thực hiện (2026-10-23)
+
+Đã dựng xong. Khác với phương án ban đầu:
+
+- **Chỉ dùng Claude Code**: `.claude/` và `CLAUDE.md` là nguồn duy nhất. Đã bỏ các chỉ dẫn coi `.agents/` là nguồn chính. `AGENTS.md` chuyển thành `.claude/docs/unity-dev-guide.md` và được import trong `CLAUDE.md`.
+- **Không gộp `help`/`start`/`project-stage-detect` thành một skill**: ba skill làm việc khác nhau (gợi ý bước tiếp theo, onboarding, audit toàn dự án). Gộp lại sẽ ra một skill quá dài. Chỉ đổi `help` thành `studio-help` và bỏ `ask-matt`.
+- **Giữ `grilling`**: `grill-with-docs` và `improve-codebase-architecture` gọi tới nó. Chỉ bỏ `grill-me`.
+- **Thêm `git-commit-review`** (có trong `.agents/skills` của dự án gốc) vào gói `core`.
+- **Test đặt trong `Assets/Tests/`** (`EditMode`, `PlayMode`, `Helpers`) thay vì `tests/unit` và `tests/integration`. Unity không compile code ngoài `Assets/`.
+- **`setup-engine` chỉ cấu hình Unity**; đã bỏ phần chọn engine và hướng dẫn cho Godot/Unreal.
+- **`prototype`** tách còn 389 dòng (+ `references/paths.md`, `references/spike-mode.md`), và bỏ `isolation: worktree`.
+- **Bỏ rule `rtk.md`** (hook của Cursor). Các tham chiếu `.mdc` đổi thành `.md`.
+- **Hook `.sh` chuyển sang LF**. Bản gốc dùng CRLF.
+
+Số skill cuối cùng: core 31, maintain 13, preprod 32, team 9 (tổng 85). Bỏ 22. Agent: 34.
+
