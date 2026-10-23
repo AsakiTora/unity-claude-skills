@@ -13,7 +13,7 @@ Dự án chỉ nhận đúng các gói mình cần, qua `sync.ps1`.
 | `packs/team` (9) | Điều phối nhiều agent (`team-*`) |
 | `template/` | `CLAUDE.md` và `.claude/` (34 agent Unity, hooks, rules, docs, `settings.json`) |
 | `source/` | Bản gốc copy từ `26.c20-fidget-trading-dumpling`, chỉ để đối chiếu. Không sửa. |
-| `tools/` | Script đã dùng để dựng thư viện (chạy một lần) |
+| `tools/` | Script hỗ trợ chỉ có trên máy (không đưa lên git, xem `.gitignore`) |
 
 ## Đưa vào một dự án
 
@@ -45,7 +45,7 @@ Sửa trực tiếp trong `packs/` hoặc `template/`, rồi kiểm tra:
 powershell -NoProfile -ExecutionPolicy Bypass -File packs\core\skill-test\scripts\Test-SkillTree.ps1 -SkillsRoot <thư mục .claude\skills đã sync>
 ```
 
-`tools/build_library.py` chỉ dùng để dựng lần đầu. Chạy lại với `--force` sẽ xoá mọi chỉnh sửa trong `packs/` và `template/`.
+Thư mục `tools/` (không đưa lên git) chứa script hỗ trợ trên máy dựng thư viện, ví dụ `measure_always_loaded.sh` đo lượng rule và docs nạp sẵn mỗi phiên.
 
 ## Mã nguồn bên thứ ba
 
